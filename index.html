@@ -383,7 +383,8 @@ const val = id => document.getElementById(id).value.trim();
 
 /* ---------- 자동으로 첫 화면 ---------- */
 let idle;
-function touch(){ clearTimeout(idle); idle = setTimeout(() => { if (!busy) { closeOverlay(); goHome(); } }, AUTO_HOME_SECONDS*1000); }
+function touch(){ clearTimeout(idle); idle = setTimeout(() => { if (busy || !deviceKey()) return; closeOverlay(); goHome(); }, AUTO_HOME_SECONDS*1000); }
+document.addEventListener('input', touch); document.addEventListener('pointerdown', touch);
 
 /* ---------- 시작 ---------- */
 window.addEventListener('online', () => { updateFoot(); syncQueue(); loadEmployees(); });
