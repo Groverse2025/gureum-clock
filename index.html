@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f4eee4">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>GUREUM CAFE - Staff Time Clock</title>
+<style>
+:root{--cream:#f5efe5;--paper:#fffdf8;--ink:#2f3440;--muted:#7d8597;--line:#e3e6ee;
+  --blue:#4c8df6;--green:#1f9d5a;--red:#d9363e;--brown:#80664e;--shadow:0 10px 30px #3a2a1514}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",Arial,"Noto Sans KR",sans-serif;color:var(--ink);
+  background:radial-gradient(ellipse at 15% 0%,#fffaf0 0,transparent 45%),radial-gradient(ellipse at 90% 95%,#e8dcc8 0,transparent 45%),var(--cream);
+  user-select:none}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:960px;margin:auto;padding:16px}
+header{display:flex;align-items:center;gap:16px;padding:8px 8px 18px}
+.logo{width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:#cdbba3;display:grid;place-items:center;
+  color:#fff;font:bold 30px Georgia,serif;box-shadow:var(--shadow)}
+.brand{flex:1}.brand h1{margin:0;font-size:30px;letter-spacing:2px}.brand p{margin:4px 0 0;letter-spacing:4px;font-size:13px;color:#555}
+.lang{border:0;border-radius:30px;padding:12px 18px;background:#ffffffcc;box-shadow:var(--shadow);font-weight:600}
+.card{background:#fffffff2;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow)}
+.hidden{display:none!important}
+h2{text-align:center;margin:0;font-size:36px}.sub{text-align:center;color:var(--muted);margin:6px 0 20px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.emp{position:relative;border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 6px;text-align:center}
+.emp svg{width:36px;height:36px;fill:#8a93a8}.emp b{display:block;font-size:16px;margin-top:6px}.emp small{color:var(--muted)}
+.emp.sel{background:var(--blue);border-color:var(--blue);color:#fff}.emp.sel svg{fill:#fff}.emp.sel small{color:#e6efff}
+.emp.sel:after{content:"✓";position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--blue);
+  border:3px solid #fff;color:#fff;font-size:14px;line-height:20px}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.pinlabel{text-align:center;font-weight:700;font-size:20px}
+.dots{display:flex;justify-content:center;gap:22px;margin:14px 0}
+.dot{width:40px;height:40px;border-radius:50%;background:#c9cedb}.dot.on{background:var(--ink)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:360px;margin:0 auto}
+.key{height:58px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:24px}
+.key:active{background:#eef1f7}
+.actions{display:flex;gap:16px;margin-top:22px}
+.act{flex:1;min-height:120px;border:0;border-radius:20px;color:#fff;font-weight:800;font-size:30px;line-height:1.15;box-shadow:0 8px 16px #0002}
+.act small{display:block;font-size:14px;font-weight:600;margin-top:4px}.act span{display:block;font-size:26px}
+.in{background:linear-gradient(#2fb46c,var(--green))}.out{background:linear-gradient(#ea4b52,var(--red))}
+.act:disabled{opacity:.45}
+.links{display:flex;justify-content:center;gap:18px;margin-top:16px}
+.link{border:0;background:none;color:var(--brown);text-decoration:underline;font-size:15px}
+.msg{margin:14px 0 0;padding:14px;border-radius:12px;background:#f3ecdf;text-align:center;font-size:17px;white-space:pre-wrap}
+.msg.err{background:#fbe5e3;color:#a3322b}.msg.ok{background:#e3f4e8;color:#1f6b3d}
+.foot{text-align:center;color:#6b7280;font-size:13px;margin-top:16px}
+.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
+.field input{width:100%;padding:14px;border:1px solid #d6d9e2;border-radius:12px;font-size:20px}
+.btn{border:0;border-radius:12px;padding:15px 18px;font-weight:700;background:var(--brown);color:#fff}
+.btn2{border:0;border-radius:12px;padding:15px 18px;font-weight:700;background:#ece6dc;color:var(--brown)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.overlay{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}
+.box{background:#fff;border-radius:22px;padding:22px;width:min(560px,100%);text-align:center}
+video{width:100%;border-radius:16px;background:#111;transform:scaleX(-1)}
+.count{font-size:64px;font-weight:800;color:var(--blue);margin:8px 0}
+.done{font-size:30px;font-weight:800}.done .t{font-size:54px;color:var(--green)}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}h2{font-size:28px}.act{font-size:22px;min-height:100px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">G</div>
+    <div class="brand"><h1>GUREUM CAFE</h1><p>STAFF TIME CLOCK</p></div>
+    <button class="lang" onclick="toggleLang()">🌐 EN | 한글</button>
+  </header>
+
+  <!-- 직원 선택 + PIN + 출퇴근 -->
+  <section id="home" class="card">
+    <h2 data-t="who"></h2>
+    <p class="sub" data-t="select"></p>
+    <div id="grid" class="grid"></div>
+    <hr>
+    <div class="pinlabel" data-t="pin"></div>
+    <div class="dots" id="dots"></div>
+    <div class="keypad" id="keypad"></div>
+    <div class="actions">
+      <button class="act in" id="btnIn" onclick="punch('CHECK_IN')">CHECK IN<span>출근</span><small>START WORK</small></button>
+      <button class="act out" id="btnOut" onclick="punch('CHECK_OUT')">CHECK OUT<span>퇴근</span><small>END WORK</small></button>
+    </div>
+    <div id="homeMsg" class="msg hidden"></div>
+    <div class="links">
+      <button class="link" onclick="showSetup()" data-t="first"></button>
+      <button class="link" onclick="showChange()" data-t="change"></button>
+    </div>
+  </section>
+
+  <!-- 처음 PIN 만들기 -->
+  <section id="setup" class="card hidden">
+    <h2 data-t="first"></h2><p class="sub" data-t="setupSub"></p>
+    <div class="field"><label data-t="emp"></label><input id="sEmp" readonly></div>
+    <div class="field"><label data-t="code"></label><input id="sCode" autocomplete="off" maxlength="12" style="text-transform:uppercase"></div>
+    <div class="field"><label data-t="newPin"></label><input id="sPin" type="password" inputmode="numeric" maxlength="4"></div>
+    <div class="field"><label data-t="newPin2"></label><input id="sPin2" type="password" inputmode="numeric" maxlength="4"></div>
+    <div class="row"><button class="btn2" onclick="goHome()" data-t="back"></button><button class="btn" onclick="doSetup()" data-t="save"></button></div>
+    <div id="setupMsg" class="msg hidden"></div>
+  </section>
+
+  <!-- PIN 바꾸기 -->
+  <section id="change" class="card hidden">
+    <h2 data-t="change"></h2><p class="sub" id="cEmp"></p>
+    <div class="field"><label data-t="curPin"></label><input id="cCur" type="password" inputmode="numeric" maxlength="4"></div>
+    <div class="field"><label data-t="newPin"></label><input id="cNew" type="password" inputmode="numeric" maxlength="4"></div>
+    <div class="field"><label data-t="newPin2"></label><input id="cNew2" type="password" inputmode="numeric" maxlength="4"></div>
+    <div class="row"><button class="btn2" onclick="goHome()" data-t="back"></button><button class="btn" onclick="doChange()" data-t="save"></button></div>
+    <div id="changeMsg" class="msg hidden"></div>
+  </section>
+
+  <!-- 태블릿 등록 (관리자) -->
+  <section id="device" class="card hidden">
+    <h2 data-t="devTitle"></h2><p class="sub" data-t="devSub"></p>
+    <div class="field"><label data-t="adminPw"></label><input id="dPw" type="password"></div>
+    <div class="field"><label data-t="devName"></label><input id="dName" value="TAB-01"></div>
+    <button class="btn" style="width:100%" onclick="doRegister()" data-t="register"></button>
+    <div id="devMsg" class="msg hidden"></div>
+  </section>
+
+  <div class="foot">
+    <span data-t="privacy"></span><br>
+    <span id="queueInfo"></span> · <span id="netInfo"></span> · <span id="devInfo"></span>
+    <button class="link" onclick="showDevice()" data-t="devLink"></button>
+  </div>
+</div>
+
+<div id="overlay" class="overlay hidden"><div class="box" id="overlayBox"></div></div>
+
+<script>
+/* =====================================================
+ * 설정: Apps Script 배포 후 받은 '웹 앱 URL'을 여기에 붙여 넣기
+ * ===================================================== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbzqjSbr3-Fzr6wtlintOn5-YAZq2tVhI2pi6r1YFah6Yihzrzs8sCbaBFeBvclQYGSk/exec';
+const AUTO_HOME_SECONDS = 20;     // 아무것도 안 누르면 첫 화면으로
+const SYNC_EVERY_SECONDS = 60;    // 미전송 기록 다시 보내기 간격
+
+/* ---------- 언어 ---------- */
+const T = {
+  en:{who:'Who are you?',select:'Select your name below',pin:'Enter your personal PIN',first:'First-time PIN setup',
+      change:'Change PIN',setupSub:'Enter the registration code from your manager.',emp:'Employee',code:'Registration code',
+      newPin:'New 4-digit PIN',newPin2:'Confirm new PIN',curPin:'Current PIN',back:'Back',save:'Save',
+      devTitle:'Register this tablet',devSub:'Manager only. Only registered tablets can record attendance.',
+      adminPw:'Administrator password',devName:'Tablet name (e.g. TAB-01)',register:'Register this tablet',devLink:'Tablet setup',
+      privacy:'A photo is taken at check-in and check-out to confirm attendance.',
+      pickName:'Please select your name first.',pin4:'Please enter your 4-digit PIN.',checking:'Checking…',
+      look:'Look at the camera',saving:'Saving…',inDone:'Checked in',outDone:'Checked out',
+      offlineSaved:'No internet. Saved on this tablet.\nIt will be sent automatically.',
+      yes:'Yes, record',no:'Cancel',camErr:'Camera is not available. Please tell your manager.',
+      queued:n=>'Unsent: '+n,online:'Online',offline:'Offline',noDevice:'Tablet not registered',
+      regDone:'Registered. This tablet can now record attendance.',setupDone:'PIN created. You can now check in.',
+      changeDone:'PIN changed.',mismatch:'The two PINs do not match.',netErr:'Connection problem. Please try again.'},
+  ko:{who:'누구세요?',select:'아래에서 이름을 선택하세요',pin:'개인 PIN을 입력하세요',first:'처음 PIN 만들기',
+      change:'PIN 바꾸기',setupSub:'관리자에게 받은 등록코드를 입력하세요.',emp:'직원',code:'등록코드',
+      newPin:'새 PIN 4자리',newPin2:'새 PIN 한 번 더',curPin:'지금 PIN',back:'뒤로',save:'저장',
+      devTitle:'이 태블릿 등록',devSub:'관리자만. 등록된 태블릿에서만 출퇴근을 기록할 수 있습니다.',
+      adminPw:'관리자 비밀번호',devName:'태블릿 이름 (예: TAB-01)',register:'이 태블릿 등록',devLink:'태블릿 설정',
+      privacy:'출퇴근 확인을 위해 출근·퇴근 때 사진을 촬영합니다.',
+      pickName:'먼저 이름을 선택하세요.',pin4:'PIN 4자리를 입력하세요.',checking:'확인 중…',
+      look:'카메라를 봐 주세요',saving:'저장 중…',inDone:'출근 완료',outDone:'퇴근 완료',
+      offlineSaved:'인터넷이 끊겨 태블릿에 저장했습니다.\n연결되면 자동으로 보냅니다.',
+      yes:'네, 기록',no:'취소',camErr:'카메라를 쓸 수 없습니다. 관리자에게 알려 주세요.',
+      queued:n=>'미전송 '+n+'건',online:'온라인',offline:'오프라인',noDevice:'등록 안 된 태블릿',
+      regDone:'등록했습니다. 이제 이 태블릿에서 출퇴근을 기록할 수 있습니다.',setupDone:'PIN을 만들었습니다. 이제 출근할 수 있어요.',
+      changeDone:'PIN을 바꿨습니다.',mismatch:'두 PIN이 다릅니다.',netErr:'연결 문제입니다. 다시 시도해 주세요.'}
+};
+let lang = localStorage.getItem('lang') || 'en';
+const t = k => T[lang][k];
+function paint(){ document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t)); document.documentElement.lang = lang; updateFoot(); }
+function toggleLang(){ lang = lang === 'en' ? 'ko' : 'en'; localStorage.setItem('lang', lang); paint(); }
+
+/* ---------- 서버 호출 (한 곳) ---------- */
+const deviceKey = () => localStorage.getItem('deviceKey') || '';
+class NetError extends Error {}
+async function api(fn, ...args){
+  let res;
+  try {
+    res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+                                 body: JSON.stringify({ fn, deviceKey: deviceKey(), args }) });
+  } catch (e) { throw new NetError(t('netErr')); }
+  if (!res.ok) throw new NetError(t('netErr'));
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.message);
+  return out.data;
+}
+
+/* ---------- 필리핀 시각 'yyyy-MM-dd HH:mm:ss' ---------- */
+function manilaNow(){ return new Date(Date.now() + 8*3600e3).toISOString().slice(0,19).replace('T',' '); }
+function newRecordId(){
+  const d = manilaNow().replace(/[-: ]/g,'');
+  const r = Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2,'0')).join('');
+  return 'R-' + d.slice(0,8) + '-' + d.slice(8,14) + '-' + (localStorage.getItem('deviceName')||'TAB') + '-' + r;
+}
+
+/* ---------- 미전송 보관함 (IndexedDB: 사진이 커서 localStorage 대신) ---------- */
+const db = new Promise((ok, no) => {
+  const r = indexedDB.open('gureum_clock', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('queue', { keyPath:'recordId' });
+  r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+});
+async function store(mode){ return (await db).transaction('queue', mode).objectStore('queue'); }
+const req2p = r => new Promise((ok,no)=>{ r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); });
+async function qAll(){ return req2p((await store('readonly')).getAll()); }
+async function qPut(x){ return req2p((await store('readwrite')).put(x)); }
+async function qDel(id){ return req2p((await store('readwrite')).delete(id)); }
+
+let syncing = false;
+async function syncQueue(){
+  if (syncing || !navigator.onLine || !deviceKey()) return;
+  syncing = true;
+  try {
+    const items = (await qAll()).filter(x => !x.rejected).slice(0, 10);
+    if (!items.length) return;
+    const r = await api('syncOfflineRecords', deviceKey(),
+      items.map(x => ({ employeeId:x.employeeId, pin:x.pin, recordType:x.recordType, recordedAt:x.recordedAt,
+                        recordId:x.recordId, photoBase64:x.photoBase64, note:'' })));
+    for (const res of r.results) {
+      const item = items.find(x => x.recordId === res.recordId);
+      if (!item) continue;
+      if (res.status === 'REJECTED') { item.rejected = res.message; item.pin = ''; await qPut(item); }  // PIN은 남기지 않음
+      else await qDel(res.recordId);
+    }
+    if (items.length === 10) setTimeout(syncQueue, 1000);
+  } catch (e) { /* 다음 차례에 다시 */ }
+  finally { syncing = false; updateFoot(); }
+}
+
+async function updateFoot(){
+  const all = await qAll().catch(() => []);
+  document.getElementById('queueInfo').textContent = t('queued')(all.length) +
+    (all.some(x => x.rejected) ? ' ⚠' : '');
+  document.getElementById('netInfo').textContent = navigator.onLine ? t('online') : t('offline');
+  document.getElementById('devInfo').textContent = deviceKey() ? (localStorage.getItem('deviceName')||'') : t('noDevice');
+}
+
+/* ---------- 직원 목록 ---------- */
+let employees = JSON.parse(localStorage.getItem('employees') || '[]');
+let selected = null, pin = '';
+const ICON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="5"/><path d="M2 23c0-6 4.5-9 10-9s10 3 10 9z"/></svg>';
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function drawGrid(){
+  document.getElementById('grid').innerHTML = employees.map(e =>
+    `<button class="emp ${selected && selected.employeeId===e.employeeId ? 'sel':''}" onclick="pick('${esc(e.employeeId)}')">
+       ${ICON}<b>${esc(e.employeeName)}</b><small>${esc(e.employeeId)}</small></button>`).join('');
+}
+async function loadEmployees(){
+  try {
+    employees = await api('getEmployeeList');
+    localStorage.setItem('employees', JSON.stringify(employees));   // 오프라인 때 쓰려고 보관
+  } catch (e) { if (!(e instanceof NetError)) say('homeMsg', e.message, 'err'); }
+  drawGrid();
+}
+function pick(id){ selected = employees.find(e => e.employeeId === id); pin = ''; drawDots(); drawGrid(); hide('homeMsg'); touch(); }
+
+/* ---------- PIN 키패드 ---------- */
+function drawDots(){ document.getElementById('dots').innerHTML = [0,1,2,3].map(i => `<span class="dot ${i<pin.length?'on':''}"></span>`).join(''); }
+function drawKeys(){
+  document.getElementById('keypad').innerHTML = ['1','2','3','4','5','6','7','8','9','C','0','⌫'].map(k =>
+    `<button class="key" onclick="key('${k}')">${k}</button>`).join('');
+}
+function key(k){ touch(); if (k==='C') pin=''; else if (k==='⌫') pin=pin.slice(0,-1); else if (pin.length<4) pin+=k; drawDots(); }
+
+/* ---------- 출퇴근 ---------- */
+let busy = false;
+async function punch(type){
+  touch();
+  if (busy) return;
+  if (!deviceKey()) return showDevice();
+  if (!selected) return say('homeMsg', t('pickName'), 'err');
+  if (pin.length !== 4) return say('homeMsg', t('pin4'), 'err');
+  busy = true; setButtons(false);
+  const who = selected, myPin = pin;
+  try {
+    let token = null;
+    if (navigator.onLine) {
+      say('homeMsg', t('checking'));
+      try {
+        const v = await api('verifyEmployeePin', who.employeeId, myPin);
+        if (!v.success) { say('homeMsg', v.message, 'err'); pin=''; drawDots(); return; }
+        token = v.token;
+      } catch (e) { if (!(e instanceof NetError)) throw e; }   // 인터넷 끊김 → 아래 오프라인 저장
+    }
+    const photo = await takePhoto();
+    if (!photo) return;
+    const recordId = newRecordId(), at = manilaNow();
+    if (token) {
+      say('homeMsg', t('saving'));
+      try {
+        let r = await api('recordAttendance', token, type, photo, deviceKey(), '', recordId, false);
+        if (r.needConfirm) {
+          if (!(await ask(r.message))) { api('logoutEmployeeSession', token).catch(()=>{}); hide('homeMsg'); return; }
+          r = await api('recordAttendance', token, type, photo, deviceKey(), '', recordId, true);
+        }
+        if (!r.success) return say('homeMsg', r.message, 'err');
+        return showDone(type, who, r.recordedAt);
+      } catch (e) { if (!(e instanceof NetError)) throw e; }
+    }
+    // 오프라인: 태블릿에 저장, 연결되면 서버가 PIN 확인 후 기록
+    await qPut({ recordId, employeeId: who.employeeId, pin: myPin, recordType: type, recordedAt: at, photoBase64: photo });
+    showDone(type, who, at, true);
+  } catch (e) {
+    say('homeMsg', e.message, 'err');
+  } finally {
+    busy = false; setButtons(true); updateFoot();
+  }
+}
+function setButtons(on){ document.getElementById('btnIn').disabled = !on; document.getElementById('btnOut').disabled = !on; }
+
+/* ---------- 카메라: 3초 뒤 자동 촬영, 640px JPEG로 줄임 ---------- */
+async function takePhoto(){
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user', width:{ideal:640} }, audio:false }); }
+  catch (e) { say('homeMsg', t('camErr'), 'err'); return null; }
+  openOverlay(`<div style="font-size:22px;font-weight:700">${t('look')}</div><video id="cam" autoplay playsinline muted></video><div class="count" id="cnt">3</div>`);
+  const v = document.getElementById('cam'); v.srcObject = stream;
+  await new Promise(r => v.onloadedmetadata = r);
+  for (let i = 3; i > 0; i--) { document.getElementById('cnt').textContent = i; await new Promise(r => setTimeout(r, 1000)); }
+  const w = 640, h = Math.round(v.videoHeight * w / v.videoWidth);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  c.getContext('2d').drawImage(v, 0, 0, w, h);
+  stream.getTracks().forEach(tr => tr.stop());
+  closeOverlay();
+  return c.toDataURL('image/jpeg', 0.7);
+}
+
+/* ---------- 확인 창 / 완료 화면 ---------- */
+function ask(message){
+  return new Promise(ok => {
+    openOverlay(`<p style="font-size:22px">${esc(message)}</p><div class="row">
+      <button class="btn2" id="aNo">${t('no')}</button><button class="btn" id="aYes">${t('yes')}</button></div>`);
+    document.getElementById('aNo').onclick = () => { closeOverlay(); ok(false); };
+    document.getElementById('aYes').onclick = () => { closeOverlay(); ok(true); };
+  });
+}
+function showDone(type, who, at, offline){
+  openOverlay(`<div class="done">${esc(who.employeeName)}<br>${type==='CHECK_IN'?t('inDone'):t('outDone')}
+    <div class="t">${esc(String(at).slice(11,16))}</div></div>${offline?`<p class="msg">${t('offlineSaved')}</p>`:''}`);
+  setTimeout(() => { closeOverlay(); goHome(); }, offline ? 4000 : 2500);
+}
+function openOverlay(html){ document.getElementById('overlayBox').innerHTML = html; document.getElementById('overlay').classList.remove('hidden'); }
+function closeOverlay(){ document.getElementById('overlay').classList.add('hidden'); }
+
+/* ---------- 화면 전환 ---------- */
+function only(id){ ['home','setup','change','device'].forEach(s => document.getElementById(s).classList.toggle('hidden', s !== id)); touch(); }
+function goHome(){ selected = null; pin = ''; drawDots(); drawGrid(); hide('homeMsg'); only('home');
+  document.querySelectorAll('input[type=password]').forEach(i => i.value = ''); }
+function say(id, text, cls){ const el = document.getElementById(id); el.textContent = text; el.className = 'msg ' + (cls||''); }
+function hide(id){ document.getElementById(id).className = 'msg hidden'; }
+
+function showSetup(){ if (!selected) return say('homeMsg', t('pickName'), 'err');
+  document.getElementById('sEmp').value = selected.employeeName + ' (' + selected.employeeId + ')'; hide('setupMsg'); only('setup'); }
+async function doSetup(){
+  const p1 = val('sPin'), p2 = val('sPin2');
+  if (p1 !== p2) return say('setupMsg', t('mismatch'), 'err');
+  try { const r = await api('setupEmployeePin', selected.employeeId, val('sCode').toUpperCase(), p1, p2);
+        say('setupMsg', t('setupDone'), 'ok'); setTimeout(goHome, 2000); }
+  catch (e) { say('setupMsg', e.message, 'err'); }
+}
+function showChange(){ if (!selected) return say('homeMsg', t('pickName'), 'err');
+  document.getElementById('cEmp').textContent = selected.employeeName; hide('changeMsg'); only('change'); }
+async function doChange(){
+  const cur = val('cCur'), n1 = val('cNew'), n2 = val('cNew2');
+  if (n1 !== n2) return say('changeMsg', t('mismatch'), 'err');
+  try {
+    const v = await api('verifyEmployeePin', selected.employeeId, cur);
+    if (!v.success) return say('changeMsg', v.message, 'err');
+    await api('changeEmployeePin', v.token, cur, n1, n2);
+    say('changeMsg', t('changeDone'), 'ok'); setTimeout(goHome, 2000);
+  } catch (e) { say('changeMsg', e.message, 'err'); }
+}
+function showDevice(){ hide('devMsg'); only('device'); }
+async function doRegister(){
+  try {
+    const a = await api('verifyAdminPassword', val('dPw'));
+    if (!a.success) return say('devMsg', a.message, 'err');
+    const r = await api('registerDevice', a.token, val('dName'));
+    localStorage.setItem('deviceKey', r.deviceKey); localStorage.setItem('deviceName', r.deviceName);
+    api('logoutAdmin', a.token).catch(()=>{});
+    say('devMsg', t('regDone'), 'ok'); await loadEmployees(); setTimeout(goHome, 2000);
+  } catch (e) { say('devMsg', e.message, 'err'); }
+}
+const val = id => document.getElementById(id).value.trim();
+
+/* ---------- 자동으로 첫 화면 ---------- */
+let idle;
+function touch(){ clearTimeout(idle); idle = setTimeout(() => { if (!busy) { closeOverlay(); goHome(); } }, AUTO_HOME_SECONDS*1000); }
+
+/* ---------- 시작 ---------- */
+window.addEventListener('online', () => { updateFoot(); syncQueue(); loadEmployees(); });
+window.addEventListener('offline', updateFoot);
+setInterval(syncQueue, SYNC_EVERY_SECONDS*1000);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+drawKeys(); drawDots(); drawGrid(); paint();
+(async () => {
+  if (!deviceKey()) { showDevice(); return; }
+  try { const d = await api('checkDevice', deviceKey());
+        if (!d.valid) { localStorage.removeItem('deviceKey'); showDevice(); return; } } catch (e) {}
+  await loadEmployees(); syncQueue();
+})();
+</script>
+</body>
+</html>
