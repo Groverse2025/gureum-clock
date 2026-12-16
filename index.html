@@ -144,7 +144,7 @@ const T = {
       adminPw:'Administrator password',devName:'Tablet name (e.g. TAB-01)',register:'Register this tablet',devLink:'Tablet setup',
       privacy:'A photo is taken at check-in and check-out to confirm attendance.',
       pickName:'Please select your name first.',pin4:'Please enter your 4-digit PIN.',checking:'Checking…',
-      look:'Look at the camera',saving:'Saving…',inDone:'Checked in',outDone:'Checked out',
+      look:'Look at the camera',snap:'Take photo',usePhoto:'Use this photo',retake:'Retake',saving:'Saving…',inDone:'Checked in',outDone:'Checked out',
       offlineSaved:'No internet. Saved on this tablet.\nIt will be sent automatically.',
       yes:'Yes, record',no:'Cancel',camErr:'Camera is not available. Please tell your manager.',
       queued:n=>'Unsent: '+n,online:'Online',offline:'Offline',noDevice:'Tablet not registered',
@@ -157,7 +157,7 @@ const T = {
       adminPw:'관리자 비밀번호',devName:'태블릿 이름 (예: TAB-01)',register:'이 태블릿 등록',devLink:'태블릿 설정',
       privacy:'출퇴근 확인을 위해 출근·퇴근 때 사진을 촬영합니다.',
       pickName:'먼저 이름을 선택하세요.',pin4:'PIN 4자리를 입력하세요.',checking:'확인 중…',
-      look:'카메라를 봐 주세요',saving:'저장 중…',inDone:'출근 완료',outDone:'퇴근 완료',
+      look:'카메라를 봐 주세요',snap:'사진 찍기',usePhoto:'이 사진으로',retake:'다시 찍기',saving:'저장 중…',inDone:'출근 완료',outDone:'퇴근 완료',
       offlineSaved:'인터넷이 끊겨 태블릿에 저장했습니다.\n연결되면 자동으로 보냅니다.',
       yes:'네, 기록',no:'취소',camErr:'카메라를 쓸 수 없습니다. 관리자에게 알려 주세요.',
       queued:n=>'미전송 '+n+'건',online:'온라인',offline:'오프라인',noDevice:'등록 안 된 태블릿',
@@ -306,21 +306,36 @@ async function punch(type){
 }
 function setButtons(on){ document.getElementById('btnIn').disabled = !on; document.getElementById('btnOut').disabled = !on; }
 
-/* ---------- 카메라: 3초 뒤 자동 촬영, 640px JPEG로 줄임 ---------- */
+/* ---------- 카메라: 직원이 [사진 찍기]를 눌러 촬영 → 확인 후 사용(다시 찍기 가능), 640px JPEG ---------- */
 async function takePhoto(){
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user', width:{ideal:640} }, audio:false }); }
   catch (e) { say('homeMsg', t('camErr'), 'err'); return null; }
-  openOverlay(`<div style="font-size:22px;font-weight:700">${t('look')}</div><video id="cam" autoplay playsinline muted></video><div class="count" id="cnt">3</div>`);
-  const v = document.getElementById('cam'); v.srcObject = stream;
+  openOverlay(`<div style="font-size:22px;font-weight:700">${t('look')}</div><video id="cam" autoplay playsinline muted></video>
+    <img id="shot" class="hidden" alt="" style="max-width:100%;border-radius:12px">
+    <div class="row"><button class="btn2" id="cLeft">${t('no')}</button><button class="btn" id="cRight">${t('snap')}</button></div>`);
+  const $ = id => document.getElementById(id), v = $('cam');
+  v.srcObject = stream;
   await new Promise(r => v.onloadedmetadata = r);
-  for (let i = 3; i > 0; i--) { document.getElementById('cnt').textContent = i; await new Promise(r => setTimeout(r, 1000)); }
-  const w = 640, h = Math.round(v.videoHeight * w / v.videoWidth);
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  c.getContext('2d').drawImage(v, 0, 0, w, h);
+  const grab = () => { const w = 640, h = Math.round(v.videoHeight * w / v.videoWidth);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(v, 0, 0, w, h); return c.toDataURL('image/jpeg', 0.7); };
+  const photo = await new Promise(done => {
+    let shot = null;
+    const live = () => { shot = null; $('shot').classList.add('hidden'); v.classList.remove('hidden');
+      $('cRight').textContent = t('snap'); $('cLeft').textContent = t('no'); $('cLeft').onclick = () => done(null); };
+    $('cRight').onclick = () => {
+      if (shot) return done(shot);
+      shot = grab(); $('shot').src = shot; $('shot').classList.remove('hidden'); v.classList.add('hidden');
+      $('cRight').textContent = t('usePhoto'); $('cLeft').textContent = t('retake'); $('cLeft').onclick = live;
+    };
+    live();
+    setTimeout(() => done(null), 60000);   // 1분 동안 안 누르면 취소
+  });
   stream.getTracks().forEach(tr => tr.stop());
   closeOverlay();
-  return c.toDataURL('image/jpeg', 0.7);
+  if (!photo) hide('homeMsg');
+  return photo;
 }
 
 /* ---------- 확인 창 / 완료 화면 ---------- */
