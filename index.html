@@ -546,6 +546,9 @@ const val = id => document.getElementById(id).value.trim();
 let idle;
 function touch(){ clearTimeout(idle); idle = setTimeout(() => { if (busy || !deviceKey()) return; closeOverlay(); goHome(); }, AUTO_HOME_SECONDS*1000); }
 document.addEventListener('input', touch); document.addEventListener('pointerdown', touch);
+// 태블릿 뒤로가기: 앱이 닫히지 않고 첫 화면(이름 고르기)으로 돌아감
+history.pushState({ g: 1 }, '');
+window.addEventListener('popstate', () => { history.pushState({ g: 1 }, ''); if (busy || !deviceKey()) return; closeOverlay(); goHome(); });
 
 /* ---------- 시작 ---------- */
 window.addEventListener('online', () => { updateFoot(); syncQueue(); loadEmployees(); loadRules(); });

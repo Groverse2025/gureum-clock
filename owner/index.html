@@ -126,6 +126,7 @@ input[type=date]{width:100%;padding:10px;border:1px solid var(--line);border-rad
       </div>
       <div class="tiles" style="margin-top:12px" id="evSum"></div>
       <button class="small" style="width:100%;min-height:52px;margin-top:14px;font-size:17px" onclick="addEvalSheet()" data-t="evAdd"></button>
+      <button class="small" style="width:100%;min-height:46px;margin-top:10px;font-size:16px;background:var(--card);color:var(--ink);border:1px solid var(--line)" onclick="pinCode(false)" data-t="pinBtn"></button>
     </div>
     <div class="card"><h2 data-t="evList"></h2><div id="evList"></div><p class="muted" data-t="evNote"></p></div>
   </section>
@@ -160,7 +161,7 @@ const REFRESH_SECONDS = 60;
 
 /* ---------- 언어 (사장님 기본 한국어) ---------- */
 const T = {
-  ko: { loginSub:'사장님 전용 화면입니다. 처음 한 번만 로그인하면 돼요.', name:'이름', pw:'사장님 비밀번호', login:'로그인',
+  ko: { loginSub:'업체 관리자 전용 화면입니다. 처음 한 번만 로그인하면 돼요.', name:'이름', pw:'업체 관리자 비밀번호', login:'로그인',
     waiting:'승인 기다리는 연장', missed:'놓친 연장 (요청 없이 더 일함)', missedSub:'요청 없이 예정보다 늦게 퇴근한 날이에요. 일한 시간이 맞으면 [인정]을 눌러 주세요.',
     today:'오늘 출근 현황', working:'근무 중', meal:'식사 중', left:'퇴근', late:'지각', tToday:'오늘', tStats:'통계', tAlerts:'알림',
     stats:'직원별 통계', emp:'직원', days:'근무일', lateCnt:'지각', noOut:'퇴근 미기록', otOk:'연장 인정',
@@ -171,15 +172,17 @@ const T = {
     saved:'저장했습니다', pushOn:'휴대폰 알림 켜기', pushWhy:'연장 요청이 오면 휴대폰에 바로 알림이 와요. 누르면 이 화면이 열려 [승인] 한 번으로 끝나요.',
     pushIos:'아이폰은 먼저 Safari 공유 버튼 → [홈 화면에 추가] 후, 홈 화면 아이콘으로 열어야 알림을 켤 수 있어요.',
     pushDone:'알림이 켜져 있어요', pushNotReady:'휴대폰 알림은 Groverse 가 곧 준비해 드릴게요.', pushDenied:'알림이 차단돼 있어요. 휴대폰 설정 > 알림에서 이 앱을 허용해 주세요.',
-    done:'처리됨', status:{APPROVED:'승인됨',REJECTED:'거절됨',PENDING:'대기'}, kinds:{OT_REQUEST:'연장 요청',NO_CHECKOUT:'퇴근 미기록'},
+    done:'처리됨', status:{APPROVED:'승인됨',REJECTED:'거절됨',PENDING:'대기'}, kinds:{OT_REQUEST:'연장 요청',NO_CHECKOUT:'퇴근 미기록',PIN_CODE:'PIN 등록코드'},
     state:{IN:'근무 중',BREAK:'식사 중',OUT:'퇴근',NONE:'아직 안 옴'},
     tapEmp:'직원 이름을 누르면 평가 화면으로 가요.', back:'통계로', evTotal:'이번 달 평가 점수', evAdd:'+ 평가 넣기', evList:'평가 기록',
     evNote:'지각·퇴근 미기록은 자동으로 들어가요. 평가는 급여와 상관없는 기록이에요.',
     auto:'자동', autoItem:{LATE:'지각',NO_CHECKOUT:'퇴근 미기록'}, lateMin:m=>m+'분', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
     remove:'빼기', removed:(w,r)=>'뺌: '+r, removeWhy:'빼는 이유 (예: 진단서 냄, 잘못 누름)',
     pickItem:'항목 고르기', whatHappened:'무슨 일이 있었나요? (사실만 한 줄)', save:'저장', needItem:'항목을 고르세요', needNote:'한 줄 적어 주세요',
-    sumDays:'근무일', sumLate:'지각', sumNoOut:'퇴근 미기록', sumOt:'연장 인정' },
-  en: { loginSub:'Owner screen. Log in once on this phone.', name:'Your name', pw:'Owner password', login:'Log in',
+    sumDays:'근무일', sumLate:'지각', sumNoOut:'퇴근 미기록', sumOt:'연장 인정',
+    pinBtn:'직원 PIN 등록코드 받기', pinHas:n=>n+' 님은 이미 PIN이 있어요. PIN을 잊었으면 초기화하고 새 코드를 받으세요.', pinReset:'초기화 + 새 코드', backExit:'한 번 더 누르면 종료돼요',
+    pinHow:m=>'태블릿에서 이름을 누르고 [First-time PIN setup]에 이 코드를 넣으면 돼요. '+m+'분 동안 쓸 수 있어요.', close:'닫기' },
+  en: { loginSub:'Business manager screen. Log in once on this phone.', name:'Your name', pw:'Business manager password', login:'Log in',
     waiting:'Overtime waiting for you', missed:'Missed overtime (stayed late, no request)', missedSub:'They left later than scheduled without a request. If the time is right, tap [Accept].',
     today:"Today's attendance", working:'Working', meal:'On meal', left:'Left', late:'Late', tToday:'Today', tStats:'Stats', tAlerts:'Alerts',
     stats:'Staff stats', emp:'Staff', days:'Days', lateCnt:'Late', noOut:'No check-out', otOk:'OT ok',
@@ -190,14 +193,16 @@ const T = {
     saved:'Saved', pushOn:'Turn on phone alerts', pushWhy:'Get an alert when staff ask for overtime. Tap it and approve with one tap.',
     pushIos:'iPhone: tap Share → [Add to Home Screen] in Safari first, then open from the home screen icon.',
     pushDone:'Alerts are on', pushNotReady:'Groverse will set up phone alerts for you soon.', pushDenied:'Alerts are blocked. Allow them in phone Settings > Notifications.',
-    done:'Done', status:{APPROVED:'Approved',REJECTED:'Declined',PENDING:'Waiting'}, kinds:{OT_REQUEST:'Overtime request',NO_CHECKOUT:'No check-out'},
+    done:'Done', status:{APPROVED:'Approved',REJECTED:'Declined',PENDING:'Waiting'}, kinds:{OT_REQUEST:'Overtime request',NO_CHECKOUT:'No check-out',PIN_CODE:'PIN code'},
     state:{IN:'Working',BREAK:'On meal',OUT:'Left',NONE:'Not in yet'},
     tapEmp:'Tap a name to open their evaluation.', back:'Stats', evTotal:'Points this month', evAdd:'+ Add evaluation', evList:'Evaluation log',
     evNote:'Late and missing check-out are added automatically. Points do not affect pay.',
     auto:'auto', autoItem:{LATE:'Late',NO_CHECKOUT:'No check-out'}, lateMin:m=>m+' min', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
     remove:'Remove', removed:(w,r)=>'Removed: '+r, removeWhy:'Reason (e.g. medical paper, tapped by mistake)',
     pickItem:'Pick an item', whatHappened:'What happened? (facts, one line)', save:'Save', needItem:'Pick an item', needNote:'Write one line',
-    sumDays:'Days', sumLate:'Late', sumNoOut:'No check-out', sumOt:'OT ok' }
+    sumDays:'Days', sumLate:'Late', sumNoOut:'No check-out', sumOt:'OT ok',
+    pinBtn:'Get staff PIN code', pinHas:n=>n+' already has a PIN. If they forgot it, reset and get a new code.', pinReset:'Reset + new code', backExit:'Press back again to exit',
+    pinHow:m=>'On the tablet, tap the name, then [First-time PIN setup] and enter this code. Valid for '+m+' min.', close:'Close' }
 };
 let lang = localStorage.getItem('ownerLang') || 'ko';
 const t = k => T[lang][k];
@@ -335,6 +340,22 @@ function renderEval(){
   }).join('') || `<p class="muted">${t('none')}</p>`;
   $('evList').querySelectorAll('[data-rm]').forEach(b => b.onclick = ev => { ev.stopPropagation(); removeEvalSheet(b.dataset.rm); });
 }
+async function pinCode(reset){
+  const v = evNow; if (!v) return;
+  try {
+    const r = await api('ownerPinCode', token, v.employeeId, !!reset);
+    if (r.needReset) {
+      $('sheetBox').innerHTML = `<div class="big">${esc(r.employeeName)}</div><p>${esc(t('pinHas')(r.employeeName))}</p>
+        <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" onclick="pinCode(true)">${esc(t('pinReset'))}</button></div>`;
+      $('sheet').classList.remove('hidden'); return;
+    }
+    $('sheetBox').innerHTML = `<div class="big">${esc(r.employeeName)}</div>
+      <div style="font:800 40px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:4px;text-align:center;margin:18px 0;user-select:all">${esc(r.registrationCode)}</div>
+      <p class="muted">${esc(t('pinHow')(r.expiresInMinutes))}</p>
+      <div class="btns"><button class="yes" onclick="closeSheet()">${esc(t('close'))}</button></div>`;
+    $('sheet').classList.remove('hidden');
+  } catch (e) { toast(e.message); }
+}
 function addEvalSheet(){
   const v = evNow; let pick = '';
   const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
@@ -371,6 +392,22 @@ function tab(p){
   if (p === 'stats') loadStats();
   window.scrollTo(0, 0);
 }
+
+/* ---------- 안드로이드 뒤로가기: 열린 창 → 평가 화면 → 다른 탭 → 첫 화면에서 "한 번 더 누르면 종료" ---------- */
+let backTimer = null;
+function backGuard(){ history.pushState({ g: 1 }, ''); }
+backGuard();
+window.addEventListener('popstate', () => {
+  const shown = id => $(id) && !$(id).classList.contains('hidden');
+  if (shown('sheet')) { closeSheet(); return backGuard(); }
+  if (shown('appView')) {
+    if (shown('p-eval')) { tab('stats'); return backGuard(); }
+    if (!shown('p-today')) { tab('today'); return backGuard(); }
+  }
+  if (backTimer) return;                      // 2초 안에 또 누름 → 그대로 종료
+  toast(t('backExit'));
+  backTimer = setTimeout(() => { backTimer = null; backGuard(); }, 2000);
+});
 
 /* ---------- 휴대폰 알림 (Firebase, 무료) ---------- */
 const fbReady = () => FIREBASE_CONFIG.apiKey !== 'PASTE' && VAPID_KEY !== 'PASTE';
