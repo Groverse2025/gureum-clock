@@ -553,6 +553,12 @@ setInterval(tickClock, 15000); tickClock();
 window.addEventListener('offline', updateFoot);
 setInterval(syncQueue, SYNC_EVERY_SECONDS*1000);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+// 설치된 앱(홈 화면)으로 열렸을 때 첫 터치에 전체 화면으로 (태블릿 키오스크). 안 되는 기기는 그냥 넘어감.
+document.addEventListener('pointerdown', () => {
+  const app = matchMedia('(display-mode: standalone)').matches;
+  if (app && !document.fullscreenElement && document.documentElement.requestFullscreen)
+    document.documentElement.requestFullscreen().catch(() => {});
+}, { passive: true });
 drawKeys(); drawDots(); drawGrid(); paint();
 (async () => {
   if (!deviceKey()) { showDevice(); return; }
