@@ -1,5 +1,5 @@
 // 화면 파일만 저장해 두어 인터넷이 끊겨도 앱이 열리게 함. 서버 요청(기록)은 저장하지 않음.
-const CACHE = 'gureum-clock-v1';
+const CACHE = 'gureum-clock-v2';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
