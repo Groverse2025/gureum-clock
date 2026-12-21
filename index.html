@@ -384,8 +384,14 @@ function startChoices(){
     const near = fixed.filter(x => Math.abs(x - now) <= 240 || Math.abs(x - now) >= 1200);
     return (near.length ? near : fixed).slice(0, 11).map(m2hm);
   }
+  // 지각·늦은 출근이 많으니 지금보다 이른 시각을 더 많이 (기본 -3시간 ~ +1시간), 업체의 가장 늦은 예정 출근(기본 13:00) 뒤는 숨김
   const step = Number(rules.startStepMinutes) || 30, base = Math.floor(now / step) * step;
-  return [-3,-2,-1,0,1,2,3,4].map(k => m2hm(base + k * step));
+  const before = rules.startBeforeMinutes ?? 180, after = rules.startAfterMinutes ?? 60;
+  const latest = hm2m(rules.startLatest === undefined ? '13:00' : (rules.startLatest || '23:59'));
+  let ks = []; for (let k = -Math.floor(before / step); k <= Math.floor(after / step); k++) ks.push(base + k * step);
+  ks = ks.filter(m => m >= 0 && (latest === null || m <= latest));
+  if (!ks.length && latest !== null) for (let k = 3; k >= 0; k--) ks.push(Math.floor(latest / step) * step - k * step);   // 늦은 밤: 가장 늦은 시각 쪽 4개
+  return ks.filter(m => m >= 0).map(m2hm);
 }
 const PICK_TIMEOUT_MS = 60000;   // 고르는 화면에서 1분 동안 아무것도 안 누르면 취소(기록 안 함)
 function timed(done, v){ const tm = setTimeout(() => { closeOverlay(); done(v); }, PICK_TIMEOUT_MS); return x => { clearTimeout(tm); done(x); }; }
