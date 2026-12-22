@@ -92,6 +92,7 @@ input[type=date]{width:100%;padding:10px;border:1px solid var(--line);border-rad
 
   <section id="p-today">
     <div class="card" id="reqCard"><h2 data-t="waiting"></h2><div id="reqList"></div></div>
+    <div class="card hidden" id="mealCard"><h2 data-t="mealTitle"></h2><p class="muted" data-t="mealSub"></p><div id="mealList"></div></div>
     <div class="card hidden" id="ncCard"><h2 data-t="ncTitle"></h2><p class="muted" data-t="ncSub"></p><div id="ncList"></div></div>
     <div class="card" id="missCard"><h2 data-t="missed"></h2><p class="muted" data-t="missedSub"></p><div id="missList"></div></div>
     <div class="card">
@@ -164,7 +165,7 @@ const REFRESH_SECONDS = 60;
 const T = {
   ko: { loginSub:'업체 관리자 전용 화면입니다. 처음 한 번만 로그인하면 돼요.', name:'이름', pw:'업체 관리자 비밀번호', login:'로그인',
     waiting:'승인 대기 중인 연장 요청', missed:'요청 없이 더 일한 날', missedSub:'연장 요청 없이 예정보다 늦게 퇴근한 날이에요. 일한 시간이 맞으면 [인정]을 눌러 주세요.',
-    today:'오늘 출근 현황', working:'근무 중', meal:'식사 중', left:'퇴근', late:'지각', tToday:'오늘', tStats:'통계', tAlerts:'알림',
+    today:'오늘 출근 현황', working:'근무 중', meal:'휴식 중', left:'퇴근', late:'지각', tToday:'오늘', tStats:'통계', tAlerts:'알림',
     stats:'직원별 통계', emp:'직원', days:'근무일', lateCnt:'지각', noOut:'퇴근 미기록', otOk:'연장 인정',
     statNote:'급여 금액은 Groverse 가 정리해 드려요.', alerts:'최근 알림', logout:'로그아웃',
     approve:'승인', decline:'거절', accept:'인정', untilOut:'퇴근할 때까지 (실제 근무)', min:m=>m+'분', allActual:a=>'실제 근무 전부 (+'+a+'분)',
@@ -173,22 +174,25 @@ const T = {
     saved:'저장했어요', pushOn:'휴대폰 알림 켜기', pushWhy:'연장 요청이 오면 휴대폰에 바로 알림이 와요. 누르면 이 화면이 열려 [승인] 한 번으로 끝나요.',
     pushIos:'아이폰은 먼저 Safari 공유 버튼 → [홈 화면에 추가] 후, 홈 화면 아이콘으로 열어야 알림을 켤 수 있어요.',
     pushDone:'알림이 켜져 있어요', pushNotReady:'휴대폰 알림은 Groverse 가 곧 준비해 드릴게요.', pushDenied:'알림이 차단돼 있어요. 휴대폰 설정 > 알림에서 이 앱을 허용해 주세요.',
-    done:'처리됨', status:{APPROVED:'승인됨',REJECTED:'거절됨',PENDING:'대기'}, kinds:{OT_REQUEST:'연장 요청',NO_CHECKOUT:'퇴근 미기록',PIN_CODE:'PIN 등록코드',MISSING_CHECKOUT:'퇴근 미기록'},
-    state:{IN:'근무 중',BREAK:'식사 중',OUT:'퇴근',NONE:'미출근'},
+    done:'처리됨', status:{APPROVED:'승인됨',REJECTED:'거절됨',PENDING:'대기'}, kinds:{OT_REQUEST:'연장 요청',NO_CHECKOUT:'퇴근 미기록',BREAK_BACK:'휴식 복귀',BREAK_LATE:'휴식 미복귀',PIN_CODE:'PIN 등록코드',MISSING_CHECKOUT:'퇴근 미기록'},
+    state:{IN:'근무 중',BREAK:'휴식 중',OUT:'퇴근',NONE:'미출근'},
     tapEmp:'직원 이름을 누르면 평가 화면으로 가요.', back:'통계로 돌아가기', evTotal:'이번 달 평가 점수', evAdd:'+ 평가 추가', evList:'평가 기록',
     evNote:'지각·퇴근 미기록은 자동으로 들어가요. 평가는 급여와 상관없는 기록이에요.',
-    auto:'자동', autoItem:{LATE:'지각',NO_CHECKOUT:'퇴근 미기록'}, lateMin:m=>m+'분', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
+    auto:'자동', autoItem:{LATE:'지각',NO_CHECKOUT:'퇴근 미기록',BREAK_OVER:'휴식 초과'}, lateMin:m=>m+'분', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
     remove:'평가 취소', removed:(w,r)=>'취소됨: '+r, removeWhy:'취소 이유 (예: 진단서 제출, 잘못 누름)',
     pickItem:'항목 고르기', whatHappened:'무슨 일이 있었나요? (있었던 일만 짧게)', save:'저장', needItem:'항목을 고르세요', needNote:'내용을 짧게 적어 주세요',
     sumDays:'근무일', sumLate:'지각', sumNoOut:'퇴근 미기록', sumOt:'연장 인정',
     pinBtn:'직원 PIN 등록코드 받기', pinHas:n=>n+' 님은 이미 PIN이 있어요. PIN을 잊었으면 초기화하고 새 코드를 받으세요.', pinReset:'PIN 초기화하고 새 코드 받기',
+    mealTitle:'짧게 일한 날 휴식 시간', mealSub:'휴식 기록이 없는 짧은 근무예요. 그날 휴식 시간을 어떻게 할지 골라 주시면 받을 시간이 바로 정해져요.',
+    mealStay:(a,b,h)=>a+'–'+b+' · '+h+' 머묾', mealDeduct:h=>'휴식 '+h+' 뺌', mealFree:'휴식 없이 일함', backBy:h=>h+'까지 복귀', mealPaid:h=>'받을 시간 '+h,
+    mealDone:h=>'저장했어요 · 받을 시간 '+h, hm:m=>{const h=Math.floor(m/60),x=m%60;return h?(h+'시간'+(x?' '+x+'분':'')):x+'분';},
     ncTitle:'퇴근 기록이 없는 날', ncSub:'실제 퇴근 시각을 넣어 주세요. 예정보다 늦으면 연장으로 인정돼요.', ncBtn:'퇴근 시각 넣기',
     ncAsk:'실제 퇴근 시각', closeAt:h=>'영업 종료 '+h, ncSug:'예정 퇴근과 영업 종료 중 이른 시각을 넣어 두었어요. 실제와 다르면 바꿔 주세요.',
     ncOt:m=>'예정보다 '+m+'분 더 일했어요 → 저장하면 연장으로 인정돼요.', ncOtDone:'연장 인정', backExit:'한 번 더 누르면 종료돼요',
     pinHow:m=>'태블릿에서 이름을 누르고 [First-time PIN setup]에 이 코드를 넣으면 돼요. '+m+'분 동안 쓸 수 있어요.', close:'닫기' },
   en: { loginSub:'Business manager screen. Log in once on this phone.', name:'Your name', pw:'Business manager password', login:'Log in',
     waiting:'Overtime waiting for you', missed:'Missed overtime (stayed late, no request)', missedSub:'They left later than scheduled without a request. If the time is right, tap [Accept].',
-    today:"Today's attendance", working:'Working', meal:'On meal', left:'Left', late:'Late', tToday:'Today', tStats:'Stats', tAlerts:'Alerts',
+    today:"Today's attendance", working:'Working', meal:'On break', left:'Left', late:'Late', tToday:'Today', tStats:'Stats', tAlerts:'Alerts',
     stats:'Staff stats', emp:'Staff', days:'Days', lateCnt:'Late', noOut:'No check-out', otOk:'OT ok',
     statNote:'Groverse prepares the pay amounts for you.', alerts:'Recent alerts', logout:'Log out',
     approve:'Approve', decline:'Decline', accept:'Accept', untilOut:'Until check-out (actual)', min:m=>m+' min', allActual:a=>'All actual (+'+a+' min)',
@@ -197,15 +201,18 @@ const T = {
     saved:'Saved', pushOn:'Turn on phone alerts', pushWhy:'Get an alert when staff ask for overtime. Tap it and approve with one tap.',
     pushIos:'iPhone: tap Share → [Add to Home Screen] in Safari first, then open from the home screen icon.',
     pushDone:'Alerts are on', pushNotReady:'Groverse will set up phone alerts for you soon.', pushDenied:'Alerts are blocked. Allow them in phone Settings > Notifications.',
-    done:'Done', status:{APPROVED:'Approved',REJECTED:'Declined',PENDING:'Waiting'}, kinds:{OT_REQUEST:'Overtime request',NO_CHECKOUT:'No check-out',PIN_CODE:'PIN code'},
-    state:{IN:'Working',BREAK:'On meal',OUT:'Left',NONE:'Not in yet'},
+    done:'Done', status:{APPROVED:'Approved',REJECTED:'Declined',PENDING:'Waiting'}, kinds:{OT_REQUEST:'Overtime request',NO_CHECKOUT:'No check-out',BREAK_BACK:'Back from break',BREAK_LATE:'Not back from break',PIN_CODE:'PIN code'},
+    state:{IN:'Working',BREAK:'On break',OUT:'Left',NONE:'Not in yet'},
     tapEmp:'Tap a name to open their evaluation.', back:'Stats', evTotal:'Points this month', evAdd:'+ Add evaluation', evList:'Evaluation log',
     evNote:'Late and missing check-out are added automatically. Points do not affect pay.',
-    auto:'auto', autoItem:{LATE:'Late',NO_CHECKOUT:'No check-out'}, lateMin:m=>m+' min', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
+    auto:'auto', autoItem:{LATE:'Late',NO_CHECKOUT:'No check-out',BREAK_OVER:'Break over time'}, lateMin:m=>m+' min', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
     remove:'Cancel this', removed:(w,r)=>'Canceled: '+r, removeWhy:'Reason (e.g. medical paper, tapped by mistake)',
     pickItem:'Pick an item', whatHappened:'What happened? (facts, one line)', save:'Save', needItem:'Pick an item', needNote:'Write one line',
     sumDays:'Days', sumLate:'Late', sumNoOut:'No check-out', sumOt:'OT ok',
     pinBtn:'Get staff PIN code', pinHas:n=>n+' already has a PIN. If they forgot it, reset and get a new code.', pinReset:'Reset + new code',
+    mealTitle:'Break time on short days', mealSub:'Short shifts with no break record. Choose how to count the break time and the paid time is set right away.',
+    mealStay:(a,b,h)=>a+'–'+b+' · '+h+' at work', mealDeduct:h=>'Deduct '+h+' break', mealFree:'Worked without break', backBy:h=>'back by '+h, mealPaid:h=>'Paid '+h,
+    mealDone:h=>'Saved · paid '+h, hm:m=>{const h=Math.floor(m/60),x=m%60;return h?(h+' h'+(x?' '+x+' min':'')):x+' min';},
     ncTitle:'No check-out', ncSub:'Enter the real check-out time. If it is later than scheduled, it counts as overtime.', ncBtn:'Enter time',
     ncAsk:'Real check-out time', closeAt:h=>'Closing '+h, ncSug:'We filled in the earlier of scheduled end and closing time. Change it if different.',
     ncOt:m=>m+' min after scheduled end → saved as approved overtime.', ncOtDone:'OT approved', backExit:'Press back again to exit',
@@ -256,7 +263,13 @@ function render(){
   $('bizName').textContent = home.business; $('nowTxt').textContent = home.now.slice(0, 16);
   const c = home.counts; $('cIn').textContent = c.working; $('cMeal').textContent = c.meal; $('cOut').textContent = c.out; $('cLate').textContent = c.late;
   const nc = home.noCheckout || [];
-  const nb = home.pending.length + home.missed.length + nc.length;
+  const sd = home.shortDays || [];
+  const nb = home.pending.length + home.missed.length + nc.length + sd.length;
+  $('mealCard').classList.toggle('hidden', !sd.length);
+  $('mealList').innerHTML = sd.map(m => `<div class="req"><div class="who">${esc(m.name)} <small class="muted">${esc(m.workDate.slice(5))}</small></div>
+      <div class="meta">${esc(t('mealStay')(m.firstIn, m.lastOut, t('hm')(m.stay)))}</div>
+      <div class="btns"><button class="${m.dflt === 'DEDUCT' ? 'yes' : 'no'}" onclick="mealPick('${esc(m.employeeId)}','${esc(m.workDate)}','DEDUCT')">${esc(t('mealDeduct')(t('hm')(m.meal)))}<br><small>${esc(t('mealPaid')(t('hm')(m.paidDeduct)))}</small></button>
+      <button class="${m.dflt === 'FREE' ? 'yes' : 'no'}" onclick="mealPick('${esc(m.employeeId)}','${esc(m.workDate)}','FREE')">${esc(t('mealFree'))}<br><small>${esc(t('mealPaid')(t('hm')(m.paidFree)))}</small></button></div></div>`).join('');
   $('navBadge').textContent = nb; $('navBadge').classList.toggle('hidden', !nb);
   $('reqCard').classList.toggle('hidden', !home.pending.length);
   $('reqList').innerHTML = home.pending.map(o => reqHtml(o)).join('');
@@ -269,7 +282,7 @@ function render(){
       <small>${esc(m.workDate.slice(5))} · ${esc(t('stayed')(m.plannedEnd, m.lastOut, m.afterEndMinutes))}</small></div>
       <button class="small" onclick="acceptMissed('${esc(m.employeeId)}','${esc(m.workDate)}',${Number(m.afterEndMinutes)})">${t('accept')}</button></div>`).join('');
   $('staffList').innerHTML = home.staff.map(s => `<div class="row tap" data-emp="${esc(s.employeeId)}"><div class="n"><b>${esc(s.name)}</b>
-      <small>${s.plannedStart ? esc(s.plannedStart + '–' + s.plannedEnd) : ''}${s.otherTime ? ' · ' + t('other') : ''}${s.firstIn ? ' · ' + esc(t('inSince')(s.firstIn)) : ''}</small></div>
+      <small>${s.plannedStart ? esc(s.plannedStart + '–' + s.plannedEnd) : ''}${s.otherTime ? ' · ' + t('other') : ''}${s.firstIn ? ' · ' + esc(t('inSince')(s.firstIn)) : ''}${s.backBy ? ' · ' + esc(t('backBy')(s.backBy)) : ''}</small></div>
       ${s.lateMinutes ? `<span class="pill late">${esc(t('lateBadge')(s.lateMinutes))}</span>` : ''}
       <span class="pill ${({IN:'in',BREAK:'meal',OUT:'out'})[s.state] || ''}">${esc(t('state')[s.state] || s.state)}</span></div>`).join('') || `<p class="muted">${t('none')}</p>`;
   $('alertList').innerHTML = home.alerts.map(a => `<div class="row"><div class="n"><b>${esc((t('kinds')[a.kind]) || a.kind)}</b>
@@ -302,6 +315,14 @@ function acceptMissed(emp, wd, after){
   $('mxGo').onclick = async () => { try { await api('ownerApproveLater', token, emp, wd, $('mx').value); closeSheet(); toast(t('saved') + ' ✓'); refresh(); } catch (e) { toast(e.message); } };
 }
 function closeSheet(){ $('sheet').classList.add('hidden'); }
+
+/* 짧은 근무일 휴식: 고르면 받을 시간 바로 보여 줌 */
+async function mealPick(emp, wd, choice){
+  try { const r = await api('ownerMealChoice', token, emp, wd, choice);
+        if (home && home.shortDays) home.shortDays = home.shortDays.filter(x => !(x.employeeId === emp && x.workDate === wd));
+        render(); toast(t('mealDone')(t('hm')(r.paid)) + ' ✓'); }
+  catch (e) { toast(e.message); }
+}
 
 /* 퇴근 미기록 → 실제 퇴근 시각 넣기 (예정 퇴근과 영업 종료 중 이른 시각을 먼저 넣어 둠, 바꿀 수 있음) */
 function fixOut(emp, wd){
@@ -378,7 +399,7 @@ function renderEval(){
   $('evSum').innerHTML = [[S.days,'sumDays'],[S.late,'sumLate'],[S.noCheckout,'sumNoOut'],[S.otApproved,'sumOt']]
     .map(([n,k],i) => `<div class="tile${i === 1 && n ? ' warn' : ''}"><b>${n}</b><span>${esc(t(k))}</span></div>`).join('');
   $('evList').innerHTML = v.items.map(x => {
-    const name = x.source === 'AUTO' ? (t('autoItem')[x.item] || x.item) + (x.item === 'LATE' ? ' ' + t('lateMin')(x.detail) : '') : x.item;
+    const name = x.source === 'AUTO' ? (t('autoItem')[x.item] || x.item) + ((x.item === 'LATE' || x.item === 'BREAK_OVER') ? ' ' + t('lateMin')(x.detail) : '') : x.item;
     const sub = x.source === 'AUTO' ? x.date.slice(5) + ' · ' + t('auto') : x.date.slice(5) + ' · ' + x.note;
     const by = '';   // 누가 넣었는지는 Groverse 관리 쪽 기록에만 (사장님 화면엔 안 보임)
     const cx = x.canceled ? `<small style="color:var(--bad)">${esc(t('removed')(x.canceled.by, x.canceled.reason))}</small>` : '';
