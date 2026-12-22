@@ -92,6 +92,7 @@ input[type=date]{width:100%;padding:10px;border:1px solid var(--line);border-rad
 
   <section id="p-today">
     <div class="card" id="reqCard"><h2 data-t="waiting"></h2><div id="reqList"></div></div>
+    <div class="card hidden" id="ncCard"><h2 data-t="ncTitle"></h2><p class="muted" data-t="ncSub"></p><div id="ncList"></div></div>
     <div class="card" id="missCard"><h2 data-t="missed"></h2><p class="muted" data-t="missedSub"></p><div id="missList"></div></div>
     <div class="card">
       <h2 data-t="today"></h2>
@@ -172,7 +173,7 @@ const T = {
     saved:'저장했어요', pushOn:'휴대폰 알림 켜기', pushWhy:'연장 요청이 오면 휴대폰에 바로 알림이 와요. 누르면 이 화면이 열려 [승인] 한 번으로 끝나요.',
     pushIos:'아이폰은 먼저 Safari 공유 버튼 → [홈 화면에 추가] 후, 홈 화면 아이콘으로 열어야 알림을 켤 수 있어요.',
     pushDone:'알림이 켜져 있어요', pushNotReady:'휴대폰 알림은 Groverse 가 곧 준비해 드릴게요.', pushDenied:'알림이 차단돼 있어요. 휴대폰 설정 > 알림에서 이 앱을 허용해 주세요.',
-    done:'처리됨', status:{APPROVED:'승인됨',REJECTED:'거절됨',PENDING:'대기'}, kinds:{OT_REQUEST:'연장 요청',NO_CHECKOUT:'퇴근 미기록',PIN_CODE:'PIN 등록코드'},
+    done:'처리됨', status:{APPROVED:'승인됨',REJECTED:'거절됨',PENDING:'대기'}, kinds:{OT_REQUEST:'연장 요청',NO_CHECKOUT:'퇴근 미기록',PIN_CODE:'PIN 등록코드',MISSING_CHECKOUT:'퇴근 미기록'},
     state:{IN:'근무 중',BREAK:'식사 중',OUT:'퇴근',NONE:'미출근'},
     tapEmp:'직원 이름을 누르면 평가 화면으로 가요.', back:'통계로 돌아가기', evTotal:'이번 달 평가 점수', evAdd:'+ 평가 추가', evList:'평가 기록',
     evNote:'지각·퇴근 미기록은 자동으로 들어가요. 평가는 급여와 상관없는 기록이에요.',
@@ -180,7 +181,10 @@ const T = {
     remove:'평가 취소', removed:(w,r)=>'취소됨: '+r, removeWhy:'취소 이유 (예: 진단서 제출, 잘못 누름)',
     pickItem:'항목 고르기', whatHappened:'무슨 일이 있었나요? (있었던 일만 짧게)', save:'저장', needItem:'항목을 고르세요', needNote:'내용을 짧게 적어 주세요',
     sumDays:'근무일', sumLate:'지각', sumNoOut:'퇴근 미기록', sumOt:'연장 인정',
-    pinBtn:'직원 PIN 등록코드 받기', pinHas:n=>n+' 님은 이미 PIN이 있어요. PIN을 잊었으면 초기화하고 새 코드를 받으세요.', pinReset:'PIN 초기화하고 새 코드 받기', backExit:'한 번 더 누르면 종료돼요',
+    pinBtn:'직원 PIN 등록코드 받기', pinHas:n=>n+' 님은 이미 PIN이 있어요. PIN을 잊었으면 초기화하고 새 코드를 받으세요.', pinReset:'PIN 초기화하고 새 코드 받기',
+    ncTitle:'퇴근 기록이 없는 날', ncSub:'실제 퇴근 시각을 넣어 주세요. 예정보다 늦으면 연장으로 인정돼요.', ncBtn:'퇴근 시각 넣기',
+    ncAsk:'실제 퇴근 시각', closeAt:h=>'영업 종료 '+h, ncSug:'예정 퇴근과 영업 종료 중 이른 시각을 넣어 두었어요. 실제와 다르면 바꿔 주세요.',
+    ncOt:m=>'예정보다 '+m+'분 더 일했어요 → 저장하면 연장으로 인정돼요.', ncOtDone:'연장 인정', backExit:'한 번 더 누르면 종료돼요',
     pinHow:m=>'태블릿에서 이름을 누르고 [First-time PIN setup]에 이 코드를 넣으면 돼요. '+m+'분 동안 쓸 수 있어요.', close:'닫기' },
   en: { loginSub:'Business manager screen. Log in once on this phone.', name:'Your name', pw:'Business manager password', login:'Log in',
     waiting:'Overtime waiting for you', missed:'Missed overtime (stayed late, no request)', missedSub:'They left later than scheduled without a request. If the time is right, tap [Accept].',
@@ -201,7 +205,10 @@ const T = {
     remove:'Cancel this', removed:(w,r)=>'Canceled: '+r, removeWhy:'Reason (e.g. medical paper, tapped by mistake)',
     pickItem:'Pick an item', whatHappened:'What happened? (facts, one line)', save:'Save', needItem:'Pick an item', needNote:'Write one line',
     sumDays:'Days', sumLate:'Late', sumNoOut:'No check-out', sumOt:'OT ok',
-    pinBtn:'Get staff PIN code', pinHas:n=>n+' already has a PIN. If they forgot it, reset and get a new code.', pinReset:'Reset + new code', backExit:'Press back again to exit',
+    pinBtn:'Get staff PIN code', pinHas:n=>n+' already has a PIN. If they forgot it, reset and get a new code.', pinReset:'Reset + new code',
+    ncTitle:'No check-out', ncSub:'Enter the real check-out time. If it is later than scheduled, it counts as overtime.', ncBtn:'Enter time',
+    ncAsk:'Real check-out time', closeAt:h=>'Closing '+h, ncSug:'We filled in the earlier of scheduled end and closing time. Change it if different.',
+    ncOt:m=>m+' min after scheduled end → saved as approved overtime.', ncOtDone:'OT approved', backExit:'Press back again to exit',
     pinHow:m=>'On the tablet, tap the name, then [First-time PIN setup] and enter this code. Valid for '+m+' min.', close:'Close' }
 };
 let lang = localStorage.getItem('ownerLang') || 'ko';
@@ -222,7 +229,7 @@ function toast(m){ const el = document.getElementById('toast'); el.textContent =
 const $ = id => document.getElementById(id);
 
 /* ---------- 로그인 ---------- */
-function showLogin(){ token = ''; localStorage.removeItem('ownerToken');
+function showLogin(){ token = ''; localStorage.removeItem('ownerToken'); localStorage.removeItem('ownerHomeCache'); home = null;
   ['hdr','appView','navBar'].forEach(i => $(i).classList.add('hidden')); $('loginView').classList.remove('hidden'); }
 async function login(){
   $('lErr').textContent = '';
@@ -238,16 +245,25 @@ async function logout(){ try { await api('ownerLogout', token); } catch (e) {} s
 /* ---------- 홈 ---------- */
 let home = null;
 async function refresh(){
-  try { home = await api('ownerHome', token); render(); openDeepLink(); } catch (e) { if (token) toast(e.message); }
+  // 12/22: 마지막으로 받은 화면을 먼저 바로 보여 주고(저장해 둔 것), 새 자료는 뒤에서 받아 바꿈
+  if (!home) { try { const c = JSON.parse(localStorage.getItem('ownerHomeCache') || 'null'); if (c && c.token === token) { home = c.home; render(); } } catch (e) {} }
+  try { home = await api('ownerHome', token); render(); openDeepLink();
+        try { localStorage.setItem('ownerHomeCache', JSON.stringify({ token: token, home: home })); } catch (e) {} }
+  catch (e) { if (token) toast(e.message); }
 }
 function render(){
   if (!home) return;
   $('bizName').textContent = home.business; $('nowTxt').textContent = home.now.slice(0, 16);
   const c = home.counts; $('cIn').textContent = c.working; $('cMeal').textContent = c.meal; $('cOut').textContent = c.out; $('cLate').textContent = c.late;
-  const nb = home.pending.length + home.missed.length;
+  const nc = home.noCheckout || [];
+  const nb = home.pending.length + home.missed.length + nc.length;
   $('navBadge').textContent = nb; $('navBadge').classList.toggle('hidden', !nb);
   $('reqCard').classList.toggle('hidden', !home.pending.length);
   $('reqList').innerHTML = home.pending.map(o => reqHtml(o)).join('');
+  $('ncCard').classList.toggle('hidden', !nc.length);
+  $('ncList').innerHTML = nc.map(m => `<div class="row"><div class="n"><b>${esc(m.name)}</b>
+      <small>${esc(m.workDate.slice(5))} · ${esc(t('inSince')(m.firstIn))}${m.plannedEnd ? ' · ' + esc(t('endAt')(m.plannedEnd)) : ''}</small></div>
+      <button class="small" onclick="fixOut('${esc(m.employeeId)}','${esc(m.workDate)}')">${t('ncBtn')}</button></div>`).join('');
   $('missCard').classList.toggle('hidden', !home.missed.length);
   $('missList').innerHTML = home.missed.map(m => `<div class="row"><div class="n"><b>${esc(m.name)}</b>
       <small>${esc(m.workDate.slice(5))} · ${esc(t('stayed')(m.plannedEnd, m.lastOut, m.afterEndMinutes))}</small></div>
@@ -287,12 +303,44 @@ function acceptMissed(emp, wd, after){
 }
 function closeSheet(){ $('sheet').classList.add('hidden'); }
 
+/* 퇴근 미기록 → 실제 퇴근 시각 넣기 (예정 퇴근과 영업 종료 중 이른 시각을 먼저 넣어 둠, 바꿀 수 있음) */
+function fixOut(emp, wd){
+  const m = ((home && home.noCheckout) || []).find(x => x.employeeId === emp && x.workDate === wd);
+  if (!m) { $('sheetBox').innerHTML = `<div class="big">${t('done')}</div><div class="btns"><button class="yes" onclick="closeSheet()">OK</button></div>`; $('sheet').classList.remove('hidden'); return; }
+  const hints = [t('inSince')(m.firstIn)];
+  if (m.plannedEnd) hints.push(t('endAt')(m.plannedEnd));
+  if (m.closeTime) hints.push(t('closeAt')(m.closeTime));
+  $('sheetBox').innerHTML = `<div class="big">${esc(m.name)}</div><p class="muted">${esc(m.workDate)} · ${esc(hints.join(' · '))}</p>
+    <label class="muted">${esc(t('ncAsk'))}</label>
+    <input type="time" id="ncTime" value="${esc(m.suggest || '')}" style="font-size:28px;font-weight:800;width:100%;padding:10px;margin:6px 0 4px">
+    <p class="muted" id="ncHint"></p>
+    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="ncGo">${esc(t('save'))}</button></div>`;
+  $('sheet').classList.remove('hidden');
+  const hm = v => { const x = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return x ? +x[1] * 60 + +x[2] : null; };
+  const show = () => {
+    const v = hm($('ncTime').value), end = hm(m.plannedEnd), inm = hm(m.firstIn);
+    if (v === null) { $('ncHint').textContent = ''; return; }
+    const rel = x => ((x - inm) % 1440 + 1440) % 1440 || 1440;      // 출근 뒤 몇 분 (자정 넘김 처리)
+    const extra = end !== null && inm !== null ? rel(v) - rel(end) : null;
+    const notice = (home && home.otNoticeMinutes) || 5;
+    $('ncHint').textContent = extra !== null && extra > notice ? t('ncOt')(extra) : (m.suggest && $('ncTime').value === m.suggest ? t('ncSug') : '');
+  };
+  $('ncTime').oninput = show; show();
+  $('ncGo').onclick = async () => {
+    const v = $('ncTime').value; if (!v) return toast(t('ncAsk'));
+    try { const r = await api('ownerFixCheckout', token, emp, wd, v, '');
+          closeSheet(); toast(t('saved') + ' ✓' + (r.ot === 'APPROVED' ? ' · ' + t('ncOtDone') : '')); refresh(); }
+    catch (e) { toast(e.message); }
+  };
+}
+
 /* 알림을 누르고 들어오면 (?ot=…) 그 요청만 크게: [승인] 한 번 */
 let deepDone = false;
 function openDeepLink(){
-  const id = new URLSearchParams(location.search).get('ot');
-  if (!id || deepDone || !home) return;
+  const q = new URLSearchParams(location.search), id = q.get('ot'), nc = q.get('nc');
+  if ((!id && !nc) || deepDone || !home) return;
   deepDone = true; history.replaceState(null, '', location.pathname);
+  if (nc) { const [emp, wd] = nc.split('|'); return fixOut(emp, wd); }   // 퇴근 미기록 알림을 누르고 들어옴
   const o = home.pending.find(x => x.RequestID === id);
   $('sheetBox').innerHTML = o ? reqHtml(o, true) : `<div class="big">${t('done')}</div><p class="muted">${esc(id)}</p>
     <div class="btns"><button class="yes" onclick="closeSheet()">OK</button></div>`;
