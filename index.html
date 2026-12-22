@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 직원 화면(태블릿) 버전 v1.0.15 (2026-12-22) — 이 줄이 보이면 새 파일이에요 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -83,6 +84,10 @@ video{width:100%;border-radius:16px;background:#111;transform:scaleX(-1)}
 @media(max-width:899px){.side{margin-top:20px;border-top:2px solid var(--line2);padding-top:18px}}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}h2{font-size:26px}.act{font-size:22px;min-height:96px}
   .times{grid-template-columns:repeat(3,1fr)}.pick{grid-template-columns:repeat(2,1fr)}.pick.m{grid-template-columns:repeat(2,1fr)}.act2{font-size:16px}}
+.fbbtn{position:relative;padding:10px 14px}.fbdot{position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#E0574F;border:2px solid #fff}
+.fbbox{max-width:620px;width:100%}.fbkinds{display:flex;gap:10px;margin:12px 0}.fbkinds button{flex:1;min-height:64px;font-size:18px}
+.fbkinds button.sel{outline:4px solid var(--gold,#C9A24A)}#fbText{width:100%;box-sizing:border-box;font-size:20px;padding:14px;border-radius:12px;border:2px solid var(--line);margin-bottom:12px}
+.fberr{font-size:14px;color:#E0574F;margin-bottom:8px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -92,6 +97,7 @@ video{width:100%;border-radius:16px;background:#111;transform:scaleX(-1)}
     <div class="brand"><h1>GUREUM CAFE</h1><p>STAFF TIME CLOCK</p></div>
     <div class="clock" id="clock"></div>
     <button class="lang" onclick="toggleLang()">🌐 EN | 한글</button>
+    <button class="lang fbbtn hidden" id="fbBtn" onclick="fbOpen()"><span data-t="fbBtn"></span><i id="fbDot" class="fbdot hidden"></i></button>
   </header>
 
   <!-- 직원 선택 + PIN + 출퇴근 -->
@@ -163,6 +169,15 @@ video{width:100%;border-radius:16px;background:#111;transform:scaleX(-1)}
 </div>
 
 <div id="overlay" class="overlay hidden"><div class="box" id="overlayBox"></div></div>
+<!-- v1.0.15 의견 창구 (출퇴근 버튼을 가리지 않게 위 작은 버튼 → 누를 때만 열림) -->
+<div id="fbPanel" class="overlay hidden" style="z-index:12"><div class="box fbbox">
+  <h2 data-t="fbTitle"></h2><p class="sub" data-t="fbSub"></p>
+  <div class="fbkinds"><button class="btn2" data-fk="BROKEN" data-t="fbBroken"></button><button class="btn2" data-fk="HARD" data-t="fbHard"></button><button class="btn2" data-fk="IDEA" data-t="fbIdea"></button></div>
+  <div id="fbErr" class="fberr hidden"></div>
+  <input id="fbText" maxlength="1000" autocomplete="off">
+  <div class="row"><button class="btn2" onclick="fbCloseP()" data-t="back"></button><button class="btn" id="fbSend" onclick="fbSend()" data-t="fbSend"></button></div>
+  <p class="sub" id="fbQ"></p>
+</div></div>
 
 <script>
 /* =====================================================
@@ -186,6 +201,7 @@ const T = {
       yes:'Yes, record',no:'Cancel',camErr:'Camera is not available. Please tell your manager.',
       queued:n=>'Unsent: '+n,online:'Online',offline:'Offline',noDevice:'Tablet not registered',
       regDone:'Registered. This tablet can now record attendance.',setupDone:'PIN created. You can now check in.',
+      fbBtn:'💬 Feedback',fbTitle:'Tell us (Groverse)',fbSub:'Pick one, write one line in any language (English, Tagalog, Bisaya, 한국어…). You can also leave it empty.',fbBroken:'Not working',fbHard:'Hard to use',fbIdea:'Idea',fbSend:'Send',fbPh:'One line (optional)',fbErrTxt:'Error just now:',fbThanks:'Thank you! Groverse will check.',fbSaved:'Saved on this tablet. Will send when online.',fbQueued:n=>n+' not sent yet — will send later',fbPick:'Pick one: Not working / Hard to use / Idea',
       changeDone:'PIN changed.',mismatch:'The two PINs do not match.',netErr:'Connection problem. Please try again.',
       bIn:'CHECK IN',bInS:'Start work · 출근',bOut:'CHECK OUT',bOutS:'End work · 퇴근',bMo:'Break',bMoS:'휴식',
       bMi:'Back from break',bMiS:'휴식 복귀',bOt:'Overtime request',bOtS:'연장 요청',
@@ -209,6 +225,7 @@ const T = {
       yes:'네, 기록',no:'취소',camErr:'카메라를 쓸 수 없습니다. 관리자에게 알려 주세요.',
       queued:n=>'미전송 '+n+'건',online:'온라인',offline:'오프라인',noDevice:'등록 안 된 태블릿',
       regDone:'등록했습니다. 이제 이 태블릿에서 출퇴근을 기록할 수 있습니다.',setupDone:'PIN을 만들었습니다. 이제 출근할 수 있어요.',
+      fbBtn:'💬 의견',fbTitle:'의견 보내기 (Groverse)',fbSub:'하나 고르고 아무 언어로 한 줄 적어 주세요. 비워도 돼요.',fbBroken:'안 돼요',fbHard:'불편해요',fbIdea:'있으면 좋겠어요',fbSend:'보내기',fbPh:'한 줄 (안 적어도 돼요)',fbErrTxt:'방금 난 오류:',fbThanks:'고마워요! Groverse 가 확인할게요.',fbSaved:'태블릿에 저장했어요. 인터넷이 되면 보내요.',fbQueued:n=>'보내지 못한 의견 '+n+'개 — 나중에 보내요',fbPick:'안 돼요 / 불편해요 / 있으면 좋겠어요 중 하나를 골라 주세요',
       changeDone:'PIN을 바꿨습니다.',mismatch:'두 PIN이 다릅니다.',netErr:'연결 문제입니다. 다시 시도해 주세요.',
       bIn:'출근',bInS:'CHECK IN',bOut:'퇴근',bOutS:'CHECK OUT',bMo:'휴식',bMoS:'Break',
       bMi:'휴식 복귀',bMiS:'Back from break',bOt:'연장 요청',bOtS:'늦게 남기 전에',
@@ -633,6 +650,55 @@ window.addEventListener('popstate', () => { history.pushState({ g: 1 }, ''); if 
 
 /* ---------- 시작 ---------- */
 window.addEventListener('online', () => { updateFoot(); syncQueue(); loadEmployees(); loadRules(); loadBreaks(); });
+/* ---------- v1.0.15 의견 창구 (12/22 사용자: 완성 전까지 늘 띄워 두고 바로 받기) ----------
+   머리글 오른쪽 작은 버튼 (출퇴근 버튼을 가리지 않음, 열 때만 창). 오류가 나면 버튼에 빨간 점 + 오류 문구를 붙여 둠.
+   화면·버전·시각·역할(직원)·기기 이름만 붙임 (PIN·사진은 안 붙임). 못 보내면 태블릿에 모아 두었다가 다음에 같이 */
+const KIOSK_VER = 'kiosk v1.0.15';
+let fbKind = '', fbLastErr = '';
+const fbQueue = () => { try { return JSON.parse(localStorage.getItem('fbQueue') || '[]'); } catch (e) { return []; } };
+function fbShowBtn(){ const on = !!deviceKey() && localStorage.getItem('fbOn') !== 'N'; document.getElementById('fbBtn').classList.toggle('hidden', !on); }
+function fbScreen(){ const v = ['home','setup','change','device'].find(x => !document.getElementById(x).classList.contains('hidden')) || '?';
+  return v + (document.getElementById('overlay').classList.contains('hidden') ? '' : ' + popup') + (lang === 'ko' ? ' (KO)' : ''); }
+function fbOpen(){
+  fbKind = ''; document.querySelectorAll('[data-fk]').forEach(b => b.classList.remove('sel'));
+  document.getElementById('fbText').value = ''; document.getElementById('fbText').placeholder = t('fbPh');
+  const e = document.getElementById('fbErr'); e.textContent = fbLastErr ? t('fbErrTxt') + ' ' + fbLastErr : ''; e.classList.toggle('hidden', !fbLastErr);
+  const q = fbQueue().length, qe = document.getElementById('fbQ'); qe.textContent = q ? t('fbQueued')(q) : ''; qe.style.color = '';
+  document.getElementById('fbPanel').dataset.screen = fbScreen();
+  document.getElementById('fbPanel').classList.remove('hidden');
+}
+function fbCloseP(){ document.getElementById('fbPanel').classList.add('hidden'); }
+async function fbPost(list){
+  const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ fn: 'sendFeedback', args: [{ deviceKey: deviceKey() }, list] }) });
+  const out = await res.json(); if (!out.ok) throw new Error(out.message);
+  if (out.data && out.data.on === false) { localStorage.setItem('fbOn', 'N'); fbShowBtn(); }
+  return out.data;
+}
+async function fbSend(){
+  if (!fbKind) { const q = document.getElementById('fbQ'); q.textContent = t('fbPick'); q.style.color = '#E0574F'; return; }
+  const item = { kind: fbKind, text: document.getElementById('fbText').value.trim(), error: fbLastErr,
+                 screen: document.getElementById('fbPanel').dataset.screen || fbScreen(), version: KIOSK_VER, at: manilaNow() };
+  const q = fbQueue().concat([item]).slice(-50); localStorage.setItem('fbQueue', JSON.stringify(q));
+  fbCloseP(); fbLastErr = ''; document.getElementById('fbDot').classList.add('hidden');
+  try { await fbPost(q); localStorage.setItem('fbQueue', JSON.stringify(fbQueue().slice(q.length))); alertMsg(t('fbThanks')); }
+  catch (e) { alertMsg(t('fbSaved')); }
+}
+function alertMsg(m){ const el = document.getElementById('homeMsg'); if (!el) return; el.textContent = m; el.className = 'msg'; clearTimeout(alertMsg.t); alertMsg.t = setTimeout(() => el.classList.add('hidden'), 4000); }
+async function fbFlush(){
+  const q = fbQueue(); if (!q.length || !navigator.onLine || !deviceKey()) return;
+  try { await fbPost(q); localStorage.setItem('fbQueue', JSON.stringify(fbQueue().slice(q.length))); } catch (e) {}
+}
+async function fbConfig(){ try { const r = await api('feedbackConfig'); localStorage.setItem('fbOn', r && r.on === false ? 'N' : 'Y'); } catch (e) {} fbShowBtn(); }
+function fbOnError(msg){ msg = String(msg || '').slice(0, 300); if (!msg) return; fbLastErr = msg; document.getElementById('fbDot').classList.remove('hidden'); }
+window.addEventListener('error', e => fbOnError(e.message));
+window.addEventListener('unhandledrejection', e => { const r = e.reason; if (!(r instanceof NetError)) fbOnError(r && (r.message || r)); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-fk]'); if (!b) return;
+  fbKind = b.dataset.fk; document.querySelectorAll('[data-fk]').forEach(x => x.classList.toggle('sel', x === b)); });
+document.addEventListener('keydown', e => { if (e.target && e.target.id === 'fbText' && e.key === 'Enter') { e.preventDefault(); fbSend(); } });
+window.addEventListener('online', fbFlush);
+setTimeout(() => { fbShowBtn(); fbConfig(); fbFlush(); }, 4000);   // 첫 화면이 다 뜬 뒤 (출퇴근을 느리게 하지 않게)
+fbShowBtn();
+
 setInterval(loadBreaks, 120000);   // 다른 태블릿에서 찍은 휴식도 2분마다 맞춤
 setInterval(tickClock, 15000); tickClock();
 window.addEventListener('offline', updateFoot);
