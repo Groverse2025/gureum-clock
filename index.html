@@ -191,7 +191,7 @@ const T = {
       bMi:'Back from break',bMiS:'휴식 복귀',bOt:'Overtime request',bOtS:'연장 요청',
       planTitle:"Today's scheduled start",planSub:'Tap the start time agreed for today.',other:'Other time',otherNote:'Other time is checked by the manager.',
       ok:'OK',cancel:'Cancel',back:'Back',moDone:'Break started',miDone:'Back from break',endAt:e=>'Scheduled end '+e,
-      backBy:h=>'Back by '+h,backNote:m=>'Break left today: '+m+' min. Please press [Back from break] by this time.',
+      doneOk:'OK',backBy:h=>'Back by '+h,backNote:m=>'Break left today: '+m+' min. Please press [Back from break] by this time.',
       noLeft:'You have used all of today\'s break time. Minutes away now are deducted.',
       onBreak:'On break',tookMin:m=>'Break: '+m+' min',leftMin:m=>'Break left today: '+m+' min',overMin:m=>m+' min over',
       otTitle:'Request overtime',otSub:e=>'Scheduled end: '+(e||'-'),reason:'Reason',minutes:'Minutes',send:'Send request',
@@ -214,7 +214,7 @@ const T = {
       bMi:'휴식 복귀',bMiS:'Back from break',bOt:'연장 요청',bOtS:'늦게 남기 전에',
       planTitle:'오늘 예정 출근',planSub:'오늘 정한 출근 시각을 누르세요.',other:'다른 시각',otherNote:'다른 시각은 관리자가 확인합니다.',
       ok:'확인',cancel:'취소',back:'뒤로',moDone:'휴식 시작',miDone:'휴식 복귀',endAt:e=>'예정 퇴근 '+e,
-      backBy:h=>h+'까지 복귀',backNote:m=>'오늘 남은 휴식은 '+m+'분이에요. 이 시각까지 [휴식 복귀]를 눌러 주세요.',
+      doneOk:'확인',backBy:h=>h+'까지 복귀',backNote:m=>'오늘 남은 휴식은 '+m+'분이에요. 이 시각까지 [휴식 복귀]를 눌러 주세요.',
       noLeft:'오늘 휴식 시간을 다 썼어요. 지금부터 쉬는 시간은 급여에서 빠져요.',
       onBreak:'휴식 중',tookMin:m=>'이번 휴식 '+m+'분',leftMin:m=>'오늘 남은 휴식 '+m+'분',overMin:m=>m+'분 지남',
       otTitle:'연장 요청',otSub:e=>'예정 퇴근: '+(e||'-'),reason:'사유',minutes:'연장 시간',send:'요청 보내기',
@@ -411,7 +411,7 @@ async function punch(type){
       try {
         let r = await api('recordAttendance', token, type, photo, deviceKey(), '', recordId, false, extra);
         if (r.needConfirm) {
-          const go = r.notice ? await showNotice(r) : await ask(r.message);
+          const go = r.notice ? await showNotice(r) : await ask((lang === 'en' && r.messageEn) || r.message);
           if (!go) { api('logoutEmployeeSession', token).catch(()=>{}); hide('homeMsg'); return; }
           r = await api('recordAttendance', token, type, photo, deviceKey(), '', recordId, true, extra);
         }
@@ -571,9 +571,14 @@ function showDone(type, who, at, offline, plannedEnd, backBy, prev, r){
   }
   openOverlay(`<div class="done">${esc(who.employeeName)}<br>${t(L)}
     <div class="t">${esc(String(at).slice(11,16))}</div>${type==='CHECK_IN' && plannedEnd ? `<small>${esc(t('endAt')(plannedEnd))}</small>` : ''}${extraHtml}</div>
-    ${offline?`<p class="msg">${t('offlineSaved')}</p>`:''}`);
-  setTimeout(() => { closeOverlay(); goHome(); }, type === 'MEAL_OUT' ? 6000 : (offline ? 4000 : 2500));
+    ${offline?`<p class="msg">${t('offlineSaved')}</p>`:''}
+    <div class="row"><button class="btn" id="doneOk">${t('doneOk')}</button></div>`);
+  // v1.0.8 (12/22 사용자): 복귀 시각을 볼 시간이 부족 → 휴식 15초, 휴식 복귀 8초. [확인] 누르면 바로 닫힘(다음 직원 안 기다림)
+  const my = ++doneSeq, close = () => { if (my !== doneSeq) return; doneSeq++; closeOverlay(); goHome(); };
+  document.getElementById('doneOk').onclick = close;
+  setTimeout(close, type === 'MEAL_OUT' ? 15000 : type === 'MEAL_IN' ? 8000 : (offline ? 4000 : 2500));
 }
+let doneSeq = 0;
 function openOverlay(html, wide){ const b = document.getElementById('overlayBox'); b.className = 'box' + (wide ? ' wide' : ''); b.innerHTML = html; document.getElementById('overlay').classList.remove('hidden'); }
 function closeOverlay(){ document.getElementById('overlay').classList.add('hidden'); }
 
