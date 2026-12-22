@@ -1,580 +1,531 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#2B3038">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F1E6">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<title>GUREUM CAFE - Staff Time Clock</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<title>GUREUM CAFE · Owner</title>
 <style>
-/* 2차 디자인: Gemini 태블릿 시안(2026-12-21) — 짙은 슬레이트 + 금색. 색은 아래 :root 값만 바꾸면 됨 */
-:root{--bg:#2B3038;--panel:#3B424D;--tile:#464E5B;--tile2:#313741;--line:#5E6878;--line2:#505968;
-  --ink:#F2F4F7;--muted:#B8C0CC;--gold:#9E7428;--gold2:#D4AF63;--goldtxt:#E2C686;--green:#2F8F5B;--red:#B5524C;--shadow:0 18px 44px #0006}
+/* 사장님 휴대폰 화면: 크림색 바탕 (전체 색 조정은 나중에 — 아래 :root 값만 바꾸면 됨) */
+:root{--bg:#F7F1E6;--card:#FFFCF5;--ink:#3E3128;--muted:#8C7B6B;--line:#E8DDCC;--gold:#9E7428;--gold2:#C39A5A;
+  --ok:#3F7D53;--okbg:#E3F0E4;--bad:#A94F4A;--badbg:#F6E3DF;--warnbg:#F7EBD2;--warn:#8A6428}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;font-family:-apple-system,"Segoe UI",Roboto,Arial,"Noto Sans KR",sans-serif;color:var(--ink);
-  background:var(--bg);user-select:none;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans KR",Arial,sans-serif;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 button,input,select{font:inherit}button{cursor:pointer}
-.app{max-width:1100px;margin:auto;padding:16px}
-header{display:flex;align-items:center;gap:16px;padding:6px 8px 16px;border-bottom:2px solid var(--line2);margin-bottom:18px}
-.logo{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold2);display:grid;place-items:center;color:var(--gold2);font:bold 26px Georgia,serif}
-.brand{flex:1}.brand h1{margin:0;font-size:24px;letter-spacing:3px;color:#C49A45}.brand p{margin:2px 0 0;letter-spacing:4px;font-size:12px;color:var(--muted)}
-.clock{font-size:24px;font-weight:700}
-.lang{border:2px solid var(--line);border-radius:30px;padding:10px 16px;background:var(--tile);color:var(--ink);font-weight:600}
-.card{background:var(--panel);border:1px solid var(--line2);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
 .hidden{display:none!important}
-h2{text-align:center;margin:0;font-size:32px}.sub{text-align:center;color:var(--muted);margin:6px 0 18px;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.emp{position:relative;border:2px solid var(--line);border-radius:14px;background:var(--tile);color:var(--ink);padding:14px 6px;text-align:center}
-.emp svg{width:34px;height:34px;fill:#9AA4B4}.emp b{display:block;font-size:17px;margin-top:6px}.emp small{color:var(--muted)}
-.emp.sel{background:var(--gold);border-color:var(--gold2)}.emp.sel svg{fill:#fff}.emp.sel small{color:#F3E6C8}
-hr{border:0;border-top:2px solid var(--line2);margin:20px 0}
-.pinlabel{text-align:center;font-weight:700;font-size:20px}
-.dots{display:flex;justify-content:center;gap:22px;margin:14px 0}
-.dot{width:36px;height:36px;border-radius:50%;background:var(--tile2);border:2px solid var(--line)}.dot.on{background:var(--gold2);border-color:var(--gold2)}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:380px;margin:0 auto}
-.key{height:62px;border:2px solid var(--line);border-radius:14px;background:var(--tile);color:var(--ink);font-size:26px;font-weight:600}
-.key:active{background:var(--tile2)}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
-.act{min-height:112px;border:0;border-radius:20px;color:#fff;font-weight:800;font-size:30px;line-height:1.15}
-.act small{display:block;font-size:15px;font-weight:600;margin-top:4px;opacity:.9}
-.in{background:var(--green)}.out{background:var(--red)}
-.sub3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.act2{min-height:76px;border:2px solid var(--line);border-radius:16px;background:var(--tile);color:var(--ink);font-size:20px;font-weight:700}
-.act2 small{display:block;font-size:13px;color:var(--muted);font-weight:500}
-.act2.ot{border-color:var(--gold);color:var(--goldtxt)}
-.act:disabled,.act2:disabled{opacity:.45}
-.links{display:flex;justify-content:center;gap:18px;margin-top:16px}
-.link{border:0;background:none;color:var(--goldtxt);text-decoration:underline;font-size:15px}
-.msg{margin:14px 0 0;padding:14px;border-radius:12px;background:var(--tile2);text-align:center;font-size:17px;white-space:pre-wrap}
-.msg.err{background:#5A3434;color:#FFD9D4}.msg.ok{background:#2E4A3A;color:#CFF1DC}
-.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:16px}
-.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
-.field input,.field select{width:100%;padding:14px;border:2px solid var(--line);border-radius:12px;font-size:20px;background:var(--tile2);color:var(--ink)}
-.btn{border:0;border-radius:14px;padding:16px 22px;min-height:64px;font-weight:700;font-size:20px;background:var(--gold);color:#fff}
-.btn2{border:2px solid var(--line);border-radius:14px;padding:16px 22px;min-height:64px;font-weight:600;font-size:20px;background:var(--tile);color:var(--ink)}
-.row{display:flex;gap:12px;margin-top:16px}.row>*{flex:1}
-.overlay{position:fixed;inset:0;background:#141820e6;display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}
-.box{background:var(--panel);border:1px solid var(--line2);border-radius:22px;padding:24px;width:min(560px,100%);text-align:center;max-height:94vh;overflow:auto}
-.box.wide{width:min(980px,100%);text-align:left}
-.box h3{margin:0 0 4px;font-size:30px}.box .sub{text-align:left;margin:0 0 10px}
-.times{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
-.tbtn{min-height:84px;border-radius:16px;border:2px solid var(--line);background:var(--tile);color:var(--ink);font-size:30px;font-weight:700}
-.tbtn.other{font-size:20px;border-style:dashed;border-color:var(--gold);color:var(--goldtxt);background:var(--tile2)}
-.tbtn.sel,.pbtn.sel{background:var(--gold);border-color:var(--gold2);color:#fff}
-.lbl{font-size:18px;font-weight:700;color:var(--gold2);letter-spacing:1px;text-transform:uppercase;margin:18px 0 10px}
-.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.pick.m{grid-template-columns:repeat(4,1fr)}.pbtn.open{grid-column:1/-1}
-.pbtn{min-height:72px;border-radius:14px;border:2px solid var(--line);background:var(--tile);color:var(--ink);font-size:20px;font-weight:600;padding:8px}
-.notice{border:2px solid var(--gold);background:var(--tile2)}
-.badge{width:72px;height:72px;border-radius:50%;background:var(--gold);color:#fff;font-size:40px;font-weight:800;display:grid;place-items:center;margin:0 auto 14px}
-.nmsg{font-size:26px;font-weight:700;line-height:1.35;white-space:pre-wrap}.nmeta{color:var(--muted);font-size:18px;margin-top:10px}
-video{width:100%;border-radius:16px;background:#111;transform:scaleX(-1)}
-.done{font-size:30px;font-weight:800}.done .t{font-size:54px;color:var(--gold2)}.done small{display:block;font-size:18px;color:var(--muted);font-weight:500;margin-top:6px}
-/* 가로 태블릿: 왼쪽 이름, 오른쪽 PIN·버튼 (스크롤 없이 한 화면) */
-@media(min-width:900px){.homegrid{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:start}
-  .homegrid .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.side{border-left:2px solid var(--line2);padding-left:24px}
-  .key{height:54px}.dots{margin:8px 0 12px}.dot{width:30px;height:30px}.actions{margin-top:16px;gap:12px}.act{min-height:96px;font-size:26px}
-  .act2{min-height:68px;font-size:17px}.sub3{gap:10px}}
-@media(max-width:899px){.side{margin-top:20px;border-top:2px solid var(--line2);padding-top:18px}}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}h2{font-size:26px}.act{font-size:22px;min-height:96px}
-  .times{grid-template-columns:repeat(3,1fr)}.pick{grid-template-columns:repeat(2,1fr)}.pick.m{grid-template-columns:repeat(2,1fr)}.act2{font-size:16px}}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.brand{flex:1}.brand b{display:block;font-size:17px;letter-spacing:2px;color:var(--gold)}.brand small{color:var(--muted);font-size:12px}
+.lang{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;color:var(--ink);font-size:13px}
+main{max-width:560px;margin:auto;padding:12px 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #604b3908}
+h2{font-size:17px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{background:var(--bg);border-radius:14px;padding:10px 6px;text-align:center}.tile b{display:block;font-size:24px}.tile span{font-size:12px;color:var(--muted)}
+.tile.warn b{color:var(--bad)}
+.req{border:2px solid var(--gold2);border-radius:16px;padding:14px;margin-bottom:10px;background:#FFF8EA}
+.req .who{font-size:19px;font-weight:700}.req .what{font-size:16px;margin:4px 0}.req .meta{font-size:13px;color:var(--muted)}
+.btns{display:flex;gap:10px;margin-top:12px}.btns button{flex:1;min-height:54px;border-radius:14px;font-size:18px;font-weight:700;border:0}
+.yes{background:var(--gold);color:#fff}.no{background:var(--card);color:var(--ink);border:1px solid var(--line)!important}
+select.min{width:100%;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row .n{flex:1}.row .n b{display:block}.row .n small{color:var(--muted)}
+.pill{display:inline-block;padding:4px 9px;border-radius:20px;font-size:12px;background:var(--bg)}
+.pill.in{background:var(--okbg);color:var(--ok)}.pill.meal{background:var(--warnbg);color:var(--warn)}.pill.out{background:#ECE7E0;color:var(--muted)}
+.pill.late{background:var(--badbg);color:var(--bad)}
+.small{min-height:40px;padding:0 14px;border-radius:12px;border:0;background:var(--gold);color:#fff;font-weight:700}
+.banner{background:var(--warnbg);border-radius:14px;padding:12px;margin-bottom:12px;font-size:14px}
+.banner button{margin-top:8px;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--gold);color:#fff;font-weight:700;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;background:none;padding:10px 0 12px;color:var(--muted);font-size:12px}
+nav button b{display:block;font-size:20px;font-weight:400}nav button.on{color:var(--gold);font-weight:700}
+.badge{background:var(--bad);color:#fff;border-radius:10px;padding:0 6px;font-size:11px;margin-left:2px}
+.login{max-width:380px;margin:12vh auto;padding:0 16px}
+.login input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;font-size:17px;margin:6px 0 12px;background:#fff}
+.login button{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--gold);color:#fff;font-size:18px;font-weight:700}
+.err{color:var(--bad);font-size:14px;margin-top:10px}
+.toast{position:fixed;left:16px;right:16px;bottom:90px;background:var(--ink);color:#fff;border-radius:14px;padding:14px;z-index:9;text-align:center}
+.sheet{position:fixed;inset:0;background:#2a1f16aa;display:flex;align-items:flex-end;z-index:8}
+.sheet .box{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-width:560px;margin:auto}
+.tap{cursor:pointer}.tap:active{background:#f3ead9}
+tr.tap td:first-child{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.chev{color:var(--muted);font-size:18px}
+.score{font-size:34px;font-weight:800}.score.neg{color:var(--bad)}.score.pos{color:var(--ok)}
+.ev{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}.ev:last-child{border:0}
+.ev .pt{min-width:42px;text-align:center;font-weight:800;border-radius:10px;padding:4px 0}
+.pt.neg{background:var(--badbg);color:var(--bad)}.pt.pos{background:var(--okbg);color:var(--ok)}
+.ev .n{flex:1}.ev .n small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.ev.cx .n b,.ev.cx .pt{text-decoration:line-through;opacity:.55}
+.link{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:13px;padding:4px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.items button{min-height:52px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:14px;padding:6px;line-height:1.25}
+.items button.neg{border-color:#e7c6bf}.items button.pos{border-color:#c8dfcb}.items button.sel{outline:3px solid var(--gold);border-color:var(--gold)}
+textarea{width:100%;min-height:70px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;margin-top:10px}
+input[type=date]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:10px;font-size:15px}
+.sheet .box{max-height:92vh;overflow:auto}
+.sheet .big{font-size:22px;font-weight:800}.sheet .btns button{min-height:62px;font-size:20px}
 </style>
 </head>
 <body>
-<div class="app">
-  <header>
-    <div class="logo">G</div>
-    <div class="brand"><h1>GUREUM CAFE</h1><p>STAFF TIME CLOCK</p></div>
-    <div class="clock" id="clock"></div>
-    <button class="lang" onclick="toggleLang()">🌐 EN | 한글</button>
-  </header>
+<header class="hidden" id="hdr">
+  <div class="brand"><b id="bizName"></b><small id="nowTxt"></small></div>
+  <button class="lang" onclick="toggleLang()">EN / 한</button>
+</header>
 
-  <!-- 직원 선택 + PIN + 출퇴근 -->
-  <section id="home" class="card">
-   <div class="homegrid">
-   <div>
-    <h2 data-t="who"></h2>
-    <p class="sub" data-t="select"></p>
-    <div id="grid" class="grid"></div>
-   </div>
-   <div class="side">
-    <div class="pinlabel" data-t="pin"></div>
-    <div class="dots" id="dots"></div>
-    <div class="keypad" id="keypad"></div>
-    <div class="actions">
-      <button class="act in" id="btnIn" onclick="punch('CHECK_IN')"><span data-t="bIn"></span><small data-t="bInS"></small></button>
-      <button class="act out" id="btnOut" onclick="punch('CHECK_OUT')"><span data-t="bOut"></span><small data-t="bOutS"></small></button>
-    </div>
-    <div class="sub3">
-      <button class="act2" id="btnMo" onclick="punch('MEAL_OUT')"><span data-t="bMo"></span><small data-t="bMoS"></small></button>
-      <button class="act2" id="btnMi" onclick="punch('MEAL_IN')"><span data-t="bMi"></span><small data-t="bMiS"></small></button>
-      <button class="act2 ot" id="btnOt" onclick="punch('OT')"><span data-t="bOt"></span><small data-t="bOtS"></small></button>
-    </div>
-   </div>
-   </div>
-    <div id="homeMsg" class="msg hidden"></div>
-    <div class="links">
-      <button class="link" onclick="showSetup()" data-t="first"></button>
-      <button class="link" onclick="showChange()" data-t="change"></button>
+<section id="loginView" class="login hidden">
+  <h2 style="font-size:24px;text-align:center;color:var(--gold);letter-spacing:2px">GUREUM CAFE</h2>
+  <p class="muted" style="text-align:center" data-t="loginSub"></p>
+  <label class="muted" data-t="name"></label><input id="lName" maxlength="30" placeholder="Mr Kim">
+  <label class="muted" data-t="pw"></label><input id="lPw" type="password" autocomplete="current-password">
+  <button onclick="login()" data-t="login"></button>
+  <div id="lErr" class="err"></div>
+</section>
+
+<main id="appView" class="hidden">
+  <div id="pushBanner" class="banner hidden"></div>
+
+  <section id="p-today">
+    <div class="card" id="reqCard"><h2 data-t="waiting"></h2><div id="reqList"></div></div>
+    <div class="card hidden" id="mealCard"><h2 data-t="mealTitle"></h2><p class="muted" data-t="mealSub"></p><div id="mealList"></div></div>
+    <div class="card hidden" id="ncCard"><h2 data-t="ncTitle"></h2><p class="muted" data-t="ncSub"></p><div id="ncList"></div></div>
+    <div class="card" id="missCard"><h2 data-t="missed"></h2><p class="muted" data-t="missedSub"></p><div id="missList"></div></div>
+    <div class="card">
+      <h2 data-t="today"></h2>
+      <div class="tiles">
+        <div class="tile"><b id="cIn">0</b><span data-t="working"></span></div>
+        <div class="tile"><b id="cMeal">0</b><span data-t="meal"></span></div>
+        <div class="tile"><b id="cOut">0</b><span data-t="left"></span></div>
+        <div class="tile warn"><b id="cLate">0</b><span data-t="late"></span></div>
+      </div>
+      <div id="staffList" style="margin-top:10px"></div>
     </div>
   </section>
 
-  <!-- 처음 PIN 만들기 -->
-  <section id="setup" class="card hidden">
-    <h2 data-t="first"></h2><p class="sub" data-t="setupSub"></p>
-    <div class="field"><label data-t="emp"></label><input id="sEmp" readonly></div>
-    <div class="field"><label data-t="code"></label><input id="sCode" autocomplete="off" maxlength="12" style="text-transform:uppercase"></div>
-    <div class="field"><label data-t="newPin"></label><input id="sPin" type="password" inputmode="numeric" maxlength="4"></div>
-    <div class="field"><label data-t="newPin2"></label><input id="sPin2" type="password" inputmode="numeric" maxlength="4"></div>
-    <div class="row"><button class="btn2" onclick="goHome()" data-t="back"></button><button class="btn" onclick="doSetup()" data-t="save"></button></div>
-    <div id="setupMsg" class="msg hidden"></div>
+  <section id="p-stats" class="hidden">
+    <div class="card">
+      <h2 data-t="stats"></h2>
+      <select id="ym" class="min" onchange="loadStats()"></select>
+      <div style="overflow-x:auto;margin-top:10px"><table>
+        <thead><tr><th data-t="emp"></th><th data-t="days"></th><th data-t="lateCnt"></th><th data-t="noOut"></th><th data-t="otOk"></th></tr></thead>
+        <tbody id="statBody"></tbody></table></div>
+      <p class="muted" data-t="tapEmp"></p>
+      <p class="muted" data-t="statNote"></p>
+    </div>
   </section>
 
-  <!-- PIN 바꾸기 -->
-  <section id="change" class="card hidden">
-    <h2 data-t="change"></h2><p class="sub" id="cEmp"></p>
-    <div class="field"><label data-t="curPin"></label><input id="cCur" type="password" inputmode="numeric" maxlength="4"></div>
-    <div class="field"><label data-t="newPin"></label><input id="cNew" type="password" inputmode="numeric" maxlength="4"></div>
-    <div class="field"><label data-t="newPin2"></label><input id="cNew2" type="password" inputmode="numeric" maxlength="4"></div>
-    <div class="row"><button class="btn2" onclick="goHome()" data-t="back"></button><button class="btn" onclick="doChange()" data-t="save"></button></div>
-    <div id="changeMsg" class="msg hidden"></div>
+  <section id="p-eval" class="hidden">
+    <div class="card">
+      <button class="link" onclick="tab('stats')">‹ <span data-t="back"></span></button>
+      <div style="display:flex;align-items:flex-end;gap:12px;margin-top:6px">
+        <div style="flex:1"><h2 id="evName" style="margin:0"></h2><span class="muted" id="evYm"></span></div>
+        <div style="text-align:right"><div class="score" id="evScore">0</div><span class="muted" data-t="evTotal"></span></div>
+      </div>
+      <div class="tiles" style="margin-top:12px" id="evSum"></div>
+      <button class="small" style="width:100%;min-height:52px;margin-top:14px;font-size:17px" onclick="addEvalSheet()" data-t="evAdd"></button>
+      <button class="small" style="width:100%;min-height:46px;margin-top:10px;font-size:16px;background:var(--card);color:var(--ink);border:1px solid var(--line)" onclick="pinCode(false)" data-t="pinBtn"></button>
+    </div>
+    <div class="card"><h2 data-t="evList"></h2><div id="evList"></div><p class="muted" data-t="evNote"></p></div>
   </section>
 
-  <!-- 태블릿 등록 (관리자) -->
-  <section id="device" class="card hidden">
-    <h2 data-t="devTitle"></h2><p class="sub" data-t="devSub"></p>
-    <div class="field"><label data-t="adminPw"></label><input id="dPw" type="password"></div>
-    <div class="field"><label data-t="devName"></label><input id="dName" value="TAB-01"></div>
-    <button class="btn" style="width:100%" onclick="doRegister()" data-t="register"></button>
-    <div id="devMsg" class="msg hidden"></div>
+  <section id="p-alerts" class="hidden">
+    <div class="card"><h2 data-t="alerts"></h2><div id="alertList"></div></div>
+    <div class="card"><button class="no" style="width:100%;min-height:48px;border-radius:12px" onclick="logout()" data-t="logout"></button></div>
   </section>
+</main>
 
-  <div class="foot">
-    <span data-t="privacy"></span><br>
-    <span id="queueInfo"></span> · <span id="netInfo"></span> · <span id="devInfo"></span>
-    <button class="link" onclick="showDevice()" data-t="devLink"></button>
-  </div>
-</div>
-
-<div id="overlay" class="overlay hidden"><div class="box" id="overlayBox"></div></div>
+<nav id="navBar" class="hidden">
+  <button class="on" data-p="today" onclick="tab('today')"><b>⌂</b><span data-t="tToday"></span><span id="navBadge" class="badge hidden"></span></button>
+  <button data-p="stats" onclick="tab('stats')"><b>▤</b><span data-t="tStats"></span></button>
+  <button data-p="alerts" onclick="tab('alerts')"><b>🔔</b><span data-t="tAlerts"></span></button>
+</nav>
+<div id="sheet" class="sheet hidden"><div class="box" id="sheetBox"></div></div>
+<div id="toast" class="toast hidden"></div>
 
 <script>
 /* =====================================================
- * 설정: Apps Script 배포 후 받은 '웹 앱 URL'을 여기에 붙여 넣기
+ * 설정 (6단계에서 넣기)
+ *  API_URL         : 근태 앱 웹 앱 주소 (직원 화면 index.html 과 같은 주소)
+ *  FIREBASE_CONFIG : Firebase 콘솔 > 프로젝트 설정 > 내 앱(웹) 의 firebaseConfig (공개 값, 비밀 아님)
+ *  VAPID_KEY       : Firebase 콘솔 > 프로젝트 설정 > 클라우드 메시징 > 웹 푸시 인증서 '키 쌍' (공개 키)
+ *  firebase-messaging-sw.js 에도 같은 FIREBASE_CONFIG 를 넣을 것
  * ===================================================== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbzqjSbr3-Fzr6wtlintOn5-YAZq2tVhI2pi6r1YFah6Yihzrzs8sCbaBFeBvclQYGSk/exec';
-const AUTO_HOME_SECONDS = 20;     // 아무것도 안 누르면 첫 화면으로
-const SYNC_EVERY_SECONDS = 60;    // 미전송 기록 다시 보내기 간격
+const FIREBASE_CONFIG = { apiKey: 'AIzaSyABr5lArasu0iNhY8-efkbEyChopnWMRSc', authDomain: 'groverse-attendance.firebaseapp.com', projectId: 'groverse-attendance', messagingSenderId: '69108684868', appId: '1:69108684868:web:e71863482578b73d848411' };
+const VAPID_KEY = 'BFMds0DExYKYGpUQ9jbFBMakm7drwpKVTe0iFAcj3390KPj9_u3AgkuZWDJCkjhAsD8iOAC3l9uP3M50ILTmkdU';
+const FB_VER = '10.12.2';
+const REFRESH_SECONDS = 60;
 
-/* ---------- 언어 ---------- */
+/* ---------- 언어 (사장님 기본 한국어) ---------- */
 const T = {
-  en:{who:'Who are you?',select:'Select your name below',pin:'Enter your personal PIN',first:'First-time PIN setup',
-      change:'Change PIN',setupSub:'Enter the registration code from your manager.',emp:'Employee',code:'Registration code',
-      newPin:'New 4-digit PIN',newPin2:'Confirm new PIN',curPin:'Current PIN',back:'Back',save:'Save',
-      devTitle:'Register this tablet',devSub:'Manager only. Only registered tablets can record attendance.',
-      adminPw:'Administrator password',devName:'Tablet name (e.g. TAB-01)',register:'Register this tablet',devLink:'Tablet setup',
-      privacy:'A photo is taken at check-in and check-out to confirm attendance.',
-      pickName:'Please select your name first.',pin4:'Please enter your 4-digit PIN.',checking:'Checking…',
-      look:'Look at the camera',snap:'Take photo',usePhoto:'Use this photo',retake:'Retake',saving:'Saving…',inDone:'Checked in',outDone:'Checked out',
-      offlineSaved:'No internet. Saved on this tablet.\nIt will be sent automatically.',
-      yes:'Yes, record',no:'Cancel',camErr:'Camera is not available. Please tell your manager.',
-      queued:n=>'Unsent: '+n,online:'Online',offline:'Offline',noDevice:'Tablet not registered',
-      regDone:'Registered. This tablet can now record attendance.',setupDone:'PIN created. You can now check in.',
-      changeDone:'PIN changed.',mismatch:'The two PINs do not match.',netErr:'Connection problem. Please try again.',
-      bIn:'CHECK IN',bInS:'Start work · 출근',bOut:'CHECK OUT',bOutS:'End work · 퇴근',bMo:'Meal out',bMoS:'식사 외출',
-      bMi:'Meal back',bMiS:'식사 복귀',bOt:'Overtime request',bOtS:'연장 요청',
-      planTitle:"Today's scheduled start",planSub:'Tap the start time agreed for today.',other:'Other time',otherNote:'Other time is checked by the manager.',
-      ok:'OK',cancel:'Cancel',back:'Back',moDone:'Meal out',miDone:'Meal back',endAt:e=>'Scheduled end '+e,
-      otTitle:'Request overtime',otSub:e=>'Scheduled end: '+(e||'-'),reason:'Reason',minutes:'Minutes',send:'Send request',
-      otSent:'Request sent.\nWait for your manager to approve.\nIf there is no answer, it will be checked later.',otNeedNet:'Overtime request needs internet.',
-      pickBoth:'Choose a reason and minutes.',untilOut:'Until I check out (actual time)',untilOutShort:'until check-out',min:m=>m+' min',noticeOut:'Check out anyway',hour:'Hour',minute:'Minute',useTime:'Use this time'},
-  ko:{who:'누구세요?',select:'아래에서 이름을 선택하세요',pin:'개인 PIN을 입력하세요',first:'처음 PIN 만들기',
-      change:'PIN 바꾸기',setupSub:'관리자에게 받은 등록코드를 입력하세요.',emp:'직원',code:'등록코드',
-      newPin:'새 PIN 4자리',newPin2:'새 PIN 한 번 더',curPin:'지금 PIN',back:'뒤로',save:'저장',
-      devTitle:'이 태블릿 등록',devSub:'관리자만. 등록된 태블릿에서만 출퇴근을 기록할 수 있습니다.',
-      adminPw:'관리자 비밀번호',devName:'태블릿 이름 (예: TAB-01)',register:'이 태블릿 등록',devLink:'태블릿 설정',
-      privacy:'출퇴근 확인을 위해 출근·퇴근 때 사진을 촬영합니다.',
-      pickName:'먼저 이름을 선택하세요.',pin4:'PIN 4자리를 입력하세요.',checking:'확인 중…',
-      look:'카메라를 봐 주세요',snap:'사진 찍기',usePhoto:'이 사진으로',retake:'다시 찍기',saving:'저장 중…',inDone:'출근 완료',outDone:'퇴근 완료',
-      offlineSaved:'인터넷이 끊겨 태블릿에 저장했습니다.\n연결되면 자동으로 보냅니다.',
-      yes:'네, 기록',no:'취소',camErr:'카메라를 쓸 수 없습니다. 관리자에게 알려 주세요.',
-      queued:n=>'미전송 '+n+'건',online:'온라인',offline:'오프라인',noDevice:'등록 안 된 태블릿',
-      regDone:'등록했습니다. 이제 이 태블릿에서 출퇴근을 기록할 수 있습니다.',setupDone:'PIN을 만들었습니다. 이제 출근할 수 있어요.',
-      changeDone:'PIN을 바꿨습니다.',mismatch:'두 PIN이 다릅니다.',netErr:'연결 문제입니다. 다시 시도해 주세요.',
-      bIn:'출근',bInS:'CHECK IN',bOut:'퇴근',bOutS:'CHECK OUT',bMo:'식사 외출',bMoS:'Meal out',
-      bMi:'식사 복귀',bMiS:'Meal back',bOt:'연장 요청',bOtS:'늦게 남기 전에',
-      planTitle:'오늘 예정 출근',planSub:'오늘 정한 출근 시각을 누르세요.',other:'다른 시각',otherNote:'다른 시각은 관리자가 확인합니다.',
-      ok:'확인',cancel:'취소',back:'뒤로',moDone:'식사 외출',miDone:'식사 복귀',endAt:e=>'예정 퇴근 '+e,
-      otTitle:'연장 요청',otSub:e=>'예정 퇴근: '+(e||'-'),reason:'사유',minutes:'연장 시간',send:'요청 보내기',
-      otSent:'요청을 보냈습니다.\n업체 관리자 승인을 기다리세요.\n응답이 없으면 나중에 확인 후 결정합니다.',otNeedNet:'연장 요청은 인터넷이 필요합니다.',
-      pickBoth:'사유와 시간을 고르세요.',untilOut:'퇴근 찍을 때까지 (실제 일한 만큼)',untilOutShort:'퇴근 찍을 때까지',min:m=>m+'분',noticeOut:'그래도 퇴근',hour:'시',minute:'분',useTime:'이 시각으로'}
+  ko: { loginSub:'업체 관리자 전용 화면입니다. 처음 한 번만 로그인하면 돼요.', name:'이름', pw:'업체 관리자 비밀번호', login:'로그인',
+    waiting:'승인 대기 중인 연장 요청', missed:'요청 없이 더 일한 날', missedSub:'연장 요청 없이 예정보다 늦게 퇴근한 날이에요. 일한 시간이 맞으면 [인정]을 눌러 주세요.',
+    today:'오늘 출근 현황', working:'근무 중', meal:'휴식 중', left:'퇴근', late:'지각', tToday:'오늘', tStats:'통계', tAlerts:'알림',
+    stats:'직원별 통계', emp:'직원', days:'근무일', lateCnt:'지각', noOut:'퇴근 미기록', otOk:'연장 인정',
+    statNote:'급여 금액은 Groverse 가 정리해 드려요.', alerts:'최근 알림', logout:'로그아웃',
+    approve:'승인', decline:'거절', accept:'인정', untilOut:'퇴근할 때까지 (실제 근무)', min:m=>m+'분', allActual:a=>'실제 근무 전부 (+'+a+'분)',
+    reqWhat:(m)=> m ? '+'+m+'분 연장' : '퇴근할 때까지 연장', endAt:e=>'예정 퇴근 '+(e||'-'), asked:t=>'요청 '+t,
+    none:'없음', notYet:'미출근', inSince:t=>t+' 출근', lateBadge:m=>m+'분 지각', other:'다른 시각', stayed:(e,o,a)=>'예정 '+e+' → 퇴근 '+o+' (+'+a+'분)',
+    saved:'저장했어요', pushOn:'휴대폰 알림 켜기', pushWhy:'연장 요청이 오면 휴대폰에 바로 알림이 와요. 누르면 이 화면이 열려 [승인] 한 번으로 끝나요.',
+    pushIos:'아이폰은 먼저 Safari 공유 버튼 → [홈 화면에 추가] 후, 홈 화면 아이콘으로 열어야 알림을 켤 수 있어요.',
+    pushDone:'알림이 켜져 있어요', pushNotReady:'휴대폰 알림은 Groverse 가 곧 준비해 드릴게요.', pushDenied:'알림이 차단돼 있어요. 휴대폰 설정 > 알림에서 이 앱을 허용해 주세요.',
+    done:'처리됨', status:{APPROVED:'승인됨',REJECTED:'거절됨',PENDING:'대기'}, kinds:{OT_REQUEST:'연장 요청',NO_CHECKOUT:'퇴근 미기록',BREAK_BACK:'휴식 복귀',BREAK_LATE:'휴식 미복귀',PIN_CODE:'PIN 등록코드',MISSING_CHECKOUT:'퇴근 미기록'},
+    state:{IN:'근무 중',BREAK:'휴식 중',OUT:'퇴근',NONE:'미출근'},
+    tapEmp:'직원 이름을 누르면 평가 화면으로 가요.', back:'통계로 돌아가기', evTotal:'이번 달 평가 점수', evAdd:'+ 평가 추가', evList:'평가 기록',
+    evNote:'지각·퇴근 미기록은 자동으로 들어가요. 평가는 급여와 상관없는 기록이에요.',
+    auto:'자동', autoItem:{LATE:'지각',NO_CHECKOUT:'퇴근 미기록',BREAK_OVER:'휴식 초과'}, lateMin:m=>m+'분', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
+    remove:'평가 취소', removed:(w,r)=>'취소됨: '+r, removeWhy:'취소 이유 (예: 진단서 제출, 잘못 누름)',
+    pickItem:'항목 고르기', whatHappened:'무슨 일이 있었나요? (있었던 일만 짧게)', save:'저장', needItem:'항목을 고르세요', needNote:'내용을 짧게 적어 주세요',
+    sumDays:'근무일', sumLate:'지각', sumNoOut:'퇴근 미기록', sumOt:'연장 인정',
+    pinBtn:'직원 PIN 등록코드 받기', pinHas:n=>n+' 님은 이미 PIN이 있어요. PIN을 잊었으면 초기화하고 새 코드를 받으세요.', pinReset:'PIN 초기화하고 새 코드 받기',
+    mealTitle:'짧게 일한 날 휴식 시간', mealSub:'휴식 기록이 없는 짧은 근무예요. 그날 휴식 시간을 어떻게 할지 골라 주시면 받을 시간이 바로 정해져요.',
+    mealStay:(a,b,h)=>a+'–'+b+' · '+h+' 머묾', mealDeduct:h=>'휴식 '+h+' 뺌', mealFree:'휴식 없이 일함', backBy:h=>h+'까지 복귀', mealPaid:h=>'받을 시간 '+h,
+    mealDone:h=>'저장했어요 · 받을 시간 '+h, hm:m=>{const h=Math.floor(m/60),x=m%60;return h?(h+'시간'+(x?' '+x+'분':'')):x+'분';},
+    ncTitle:'퇴근 기록이 없는 날', ncSub:'실제 퇴근 시각을 넣어 주세요. 예정보다 늦으면 연장으로 인정돼요.', ncBtn:'퇴근 시각 넣기',
+    ncAsk:'실제 퇴근 시각', closeAt:h=>'영업 종료 '+h, ncSug:'예정 퇴근과 영업 종료 중 이른 시각을 넣어 두었어요. 실제와 다르면 바꿔 주세요.',
+    ncOt:m=>'예정보다 '+m+'분 더 일했어요 → 저장하면 연장으로 인정돼요.', ncOtDone:'연장 인정', backExit:'한 번 더 누르면 종료돼요',
+    pinHow:m=>'태블릿에서 이름을 누르고 [First-time PIN setup]에 이 코드를 넣으면 돼요. '+m+'분 동안 쓸 수 있어요.', close:'닫기' },
+  en: { loginSub:'Business manager screen. Log in once on this phone.', name:'Your name', pw:'Business manager password', login:'Log in',
+    waiting:'Overtime waiting for you', missed:'Missed overtime (stayed late, no request)', missedSub:'They left later than scheduled without a request. If the time is right, tap [Accept].',
+    today:"Today's attendance", working:'Working', meal:'On break', left:'Left', late:'Late', tToday:'Today', tStats:'Stats', tAlerts:'Alerts',
+    stats:'Staff stats', emp:'Staff', days:'Days', lateCnt:'Late', noOut:'No check-out', otOk:'OT ok',
+    statNote:'Groverse prepares the pay amounts for you.', alerts:'Recent alerts', logout:'Log out',
+    approve:'Approve', decline:'Decline', accept:'Accept', untilOut:'Until check-out (actual)', min:m=>m+' min', allActual:a=>'All actual (+'+a+' min)',
+    reqWhat:(m)=> m ? '+'+m+' min overtime' : 'Overtime until check-out', endAt:e=>'Scheduled end '+(e||'-'), asked:t=>'Asked '+t,
+    none:'None', notYet:'Not in yet', inSince:t=>'In '+t, lateBadge:m=>m+' min late', other:'other time', stayed:(e,o,a)=>'End '+e+' → out '+o+' (+'+a+' min)',
+    saved:'Saved', pushOn:'Turn on phone alerts', pushWhy:'Get an alert when staff ask for overtime. Tap it and approve with one tap.',
+    pushIos:'iPhone: tap Share → [Add to Home Screen] in Safari first, then open from the home screen icon.',
+    pushDone:'Alerts are on', pushNotReady:'Groverse will set up phone alerts for you soon.', pushDenied:'Alerts are blocked. Allow them in phone Settings > Notifications.',
+    done:'Done', status:{APPROVED:'Approved',REJECTED:'Declined',PENDING:'Waiting'}, kinds:{OT_REQUEST:'Overtime request',NO_CHECKOUT:'No check-out',BREAK_BACK:'Back from break',BREAK_LATE:'Not back from break',PIN_CODE:'PIN code'},
+    state:{IN:'Working',BREAK:'On break',OUT:'Left',NONE:'Not in yet'},
+    tapEmp:'Tap a name to open their evaluation.', back:'Stats', evTotal:'Points this month', evAdd:'+ Add evaluation', evList:'Evaluation log',
+    evNote:'Late and missing check-out are added automatically. Points do not affect pay.',
+    auto:'auto', autoItem:{LATE:'Late',NO_CHECKOUT:'No check-out',BREAK_OVER:'Break over time'}, lateMin:m=>m+' min', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
+    remove:'Cancel this', removed:(w,r)=>'Canceled: '+r, removeWhy:'Reason (e.g. medical paper, tapped by mistake)',
+    pickItem:'Pick an item', whatHappened:'What happened? (facts, one line)', save:'Save', needItem:'Pick an item', needNote:'Write one line',
+    sumDays:'Days', sumLate:'Late', sumNoOut:'No check-out', sumOt:'OT ok',
+    pinBtn:'Get staff PIN code', pinHas:n=>n+' already has a PIN. If they forgot it, reset and get a new code.', pinReset:'Reset + new code',
+    mealTitle:'Break time on short days', mealSub:'Short shifts with no break record. Choose how to count the break time and the paid time is set right away.',
+    mealStay:(a,b,h)=>a+'–'+b+' · '+h+' at work', mealDeduct:h=>'Deduct '+h+' break', mealFree:'Worked without break', backBy:h=>'back by '+h, mealPaid:h=>'Paid '+h,
+    mealDone:h=>'Saved · paid '+h, hm:m=>{const h=Math.floor(m/60),x=m%60;return h?(h+' h'+(x?' '+x+' min':'')):x+' min';},
+    ncTitle:'No check-out', ncSub:'Enter the real check-out time. If it is later than scheduled, it counts as overtime.', ncBtn:'Enter time',
+    ncAsk:'Real check-out time', closeAt:h=>'Closing '+h, ncSug:'We filled in the earlier of scheduled end and closing time. Change it if different.',
+    ncOt:m=>m+' min after scheduled end → saved as approved overtime.', ncOtDone:'OT approved', backExit:'Press back again to exit',
+    pinHow:m=>'On the tablet, tap the name, then [First-time PIN setup] and enter this code. Valid for '+m+' min.', close:'Close' }
 };
-let lang = localStorage.getItem('lang') || 'en';
+let lang = localStorage.getItem('ownerLang') || 'ko';
 const t = k => T[lang][k];
-function paint(){ document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t)); document.documentElement.lang = lang; updateFoot(); }
-function toggleLang(){ lang = lang === 'en' ? 'ko' : 'en'; localStorage.setItem('lang', lang); paint(); }
+function paint(){ document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t)); document.documentElement.lang = lang; }
+function toggleLang(){ lang = lang === 'ko' ? 'en' : 'ko'; localStorage.setItem('ownerLang', lang); paint(); render(); renderEval(); }
 
-/* ---------- 서버 호출 (한 곳) ---------- */
-const deviceKey = () => localStorage.getItem('deviceKey') || '';
-class NetError extends Error {}
+/* ---------- 서버 (한 곳) ---------- */
+let token = localStorage.getItem('ownerToken') || '';
 async function api(fn, ...args){
-  let res;
-  try {
-    res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-                                 body: JSON.stringify({ fn, deviceKey: deviceKey(), args }) });
-  } catch (e) { throw new NetError(t('netErr')); }
-  if (!res.ok) throw new NetError(t('netErr'));
+  const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ fn, args }) });
   const out = await res.json();
-  if (!out.ok) throw new Error(out.message);
+  if (!out.ok) { if (/LOGIN_REQUIRED/.test(out.message)) { showLogin(); } throw new Error(out.message.replace('LOGIN_REQUIRED: ', '')); }
   return out.data;
 }
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){ const el = document.getElementById('toast'); el.textContent = m; el.classList.remove('hidden'); setTimeout(() => el.classList.add('hidden'), 2500); }
+const $ = id => document.getElementById(id);
 
-/* ---------- 필리핀 시각 'yyyy-MM-dd HH:mm:ss' ---------- */
-function manilaNow(){ return new Date(Date.now() + 8*3600e3).toISOString().slice(0,19).replace('T',' '); }
-function newRecordId(){
-  const d = manilaNow().replace(/[-: ]/g,'');
-  const r = Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2,'0')).join('');
-  return 'R-' + d.slice(0,8) + '-' + d.slice(8,14) + '-' + (localStorage.getItem('deviceName')||'TAB') + '-' + r;
+/* ---------- 로그인 ---------- */
+function showLogin(){ token = ''; localStorage.removeItem('ownerToken'); localStorage.removeItem('ownerHomeCache'); home = null;
+  ['hdr','appView','navBar'].forEach(i => $(i).classList.add('hidden')); $('loginView').classList.remove('hidden'); }
+async function login(){
+  $('lErr').textContent = '';
+  try {
+    const r = await api('ownerLogin', $('lPw').value, $('lName').value);
+    if (!r.success) { $('lErr').textContent = r.message; return; }
+    token = r.token; localStorage.setItem('ownerToken', token); $('lPw').value = '';
+    start();
+  } catch (e) { $('lErr').textContent = e.message; }
+}
+async function logout(){ try { await api('ownerLogout', token); } catch (e) {} showLogin(); }
+
+/* ---------- 홈 ---------- */
+let home = null;
+async function refresh(){
+  // 12/22: 마지막으로 받은 화면을 먼저 바로 보여 주고(저장해 둔 것), 새 자료는 뒤에서 받아 바꿈
+  if (!home) { try { const c = JSON.parse(localStorage.getItem('ownerHomeCache') || 'null'); if (c && c.token === token) { home = c.home; render(); } } catch (e) {} }
+  try { home = await api('ownerHome', token); render(); openDeepLink();
+        try { localStorage.setItem('ownerHomeCache', JSON.stringify({ token: token, home: home })); } catch (e) {} }
+  catch (e) { if (token) toast(e.message); }
+}
+function render(){
+  if (!home) return;
+  $('bizName').textContent = home.business; $('nowTxt').textContent = home.now.slice(0, 16);
+  const c = home.counts; $('cIn').textContent = c.working; $('cMeal').textContent = c.meal; $('cOut').textContent = c.out; $('cLate').textContent = c.late;
+  const nc = home.noCheckout || [];
+  const sd = home.shortDays || [];
+  const nb = home.pending.length + home.missed.length + nc.length + sd.length;
+  $('mealCard').classList.toggle('hidden', !sd.length);
+  $('mealList').innerHTML = sd.map(m => `<div class="req"><div class="who">${esc(m.name)} <small class="muted">${esc(m.workDate.slice(5))}</small></div>
+      <div class="meta">${esc(t('mealStay')(m.firstIn, m.lastOut, t('hm')(m.stay)))}</div>
+      <div class="btns"><button class="${m.dflt === 'DEDUCT' ? 'yes' : 'no'}" onclick="mealPick('${esc(m.employeeId)}','${esc(m.workDate)}','DEDUCT')">${esc(t('mealDeduct')(t('hm')(m.meal)))}<br><small>${esc(t('mealPaid')(t('hm')(m.paidDeduct)))}</small></button>
+      <button class="${m.dflt === 'FREE' ? 'yes' : 'no'}" onclick="mealPick('${esc(m.employeeId)}','${esc(m.workDate)}','FREE')">${esc(t('mealFree'))}<br><small>${esc(t('mealPaid')(t('hm')(m.paidFree)))}</small></button></div></div>`).join('');
+  $('navBadge').textContent = nb; $('navBadge').classList.toggle('hidden', !nb);
+  $('reqCard').classList.toggle('hidden', !home.pending.length);
+  $('reqList').innerHTML = home.pending.map(o => reqHtml(o)).join('');
+  $('ncCard').classList.toggle('hidden', !nc.length);
+  $('ncList').innerHTML = nc.map(m => `<div class="row"><div class="n"><b>${esc(m.name)}</b>
+      <small>${esc(m.workDate.slice(5))} · ${esc(t('inSince')(m.firstIn))}${m.plannedEnd ? ' · ' + esc(t('endAt')(m.plannedEnd)) : ''}</small></div>
+      <button class="small" onclick="fixOut('${esc(m.employeeId)}','${esc(m.workDate)}')">${t('ncBtn')}</button></div>`).join('');
+  $('missCard').classList.toggle('hidden', !home.missed.length);
+  $('missList').innerHTML = home.missed.map(m => `<div class="row"><div class="n"><b>${esc(m.name)}</b>
+      <small>${esc(m.workDate.slice(5))} · ${esc(t('stayed')(m.plannedEnd, m.lastOut, m.afterEndMinutes))}</small></div>
+      <button class="small" onclick="acceptMissed('${esc(m.employeeId)}','${esc(m.workDate)}',${Number(m.afterEndMinutes)})">${t('accept')}</button></div>`).join('');
+  $('staffList').innerHTML = home.staff.map(s => `<div class="row tap" data-emp="${esc(s.employeeId)}"><div class="n"><b>${esc(s.name)}</b>
+      <small>${s.plannedStart ? esc(s.plannedStart + '–' + s.plannedEnd) : ''}${s.otherTime ? ' · ' + t('other') : ''}${s.firstIn ? ' · ' + esc(t('inSince')(s.firstIn)) : ''}${s.backBy ? ' · ' + esc(t('backBy')(s.backBy)) : ''}</small></div>
+      ${s.lateMinutes ? `<span class="pill late">${esc(t('lateBadge')(s.lateMinutes))}</span>` : ''}
+      <span class="pill ${({IN:'in',BREAK:'meal',OUT:'out'})[s.state] || ''}">${esc(t('state')[s.state] || s.state)}</span></div>`).join('') || `<p class="muted">${t('none')}</p>`;
+  $('alertList').innerHTML = home.alerts.map(a => `<div class="row"><div class="n"><b>${esc((t('kinds')[a.kind]) || a.kind)}</b>
+      <small>${esc(String(a.sentAt).slice(5, 16))} · ${esc(String(a.message).split('\n')[0])}</small></div></div>`).join('') || `<p class="muted">${t('none')}</p>`;
+}
+function minOptions(o){
+  const ch = (home && home.otChoices) || [30, 60, 90, 120];
+  const req = Number(o.RequestedMinutes) || 0;
+  return `<option value="OPEN" ${req ? '' : 'selected'}>${t('untilOut')}</option>` +
+    [...new Set([...ch, req].filter(x => x > 0))].sort((a, b) => a - b).map(x => `<option value="${x}" ${x === req ? 'selected' : ''}>${t('min')(x)}</option>`).join('');
+}
+function reqHtml(o, big){
+  return `<div class="req"><div class="who">${esc(o.EmployeeName)}</div>
+    <div class="what">${esc(t('reqWhat')(o.RequestedMinutes))} · ${esc(o.Reason)}</div>
+    <div class="meta">${esc(o.WorkDate.slice(5))} · ${esc(t('endAt')(o.PlannedEnd))} · ${esc(t('asked')(String(o.RequestedAt).slice(11, 16)))}</div>
+    <select class="min" id="m_${esc(o.RequestID)}">${minOptions(o)}</select>
+    <div class="btns"><button class="no" onclick="decide('${esc(o.RequestID)}','REJECTED')">${t('decline')}</button>
+    <button class="yes" onclick="decide('${esc(o.RequestID)}','APPROVED')">${t('approve')}</button></div></div>`;
+}
+async function decide(id, d){
+  const sel = $('m_' + id);
+  try { await api('ownerDecide', token, id, d, sel ? sel.value : 'OPEN'); closeSheet(); toast(t('status')[d] + ' ✓'); refresh(); }
+  catch (e) { toast(e.message); }
+}
+function acceptMissed(emp, wd, after){
+  $('sheetBox').innerHTML = `<div class="big">${t('accept')}</div><p class="muted">${esc(((home && home.missed.find(m => m.employeeId === emp && m.workDate === wd)) || {}).name || emp)} · ${esc(wd)}</p>
+    <select class="min" id="mx">${`<option value="">${esc(t('allActual')(after))}</option>` + [30, 60, 90, 120].filter(x => x < after).map(x => `<option value="${x}">${t('min')(x)}</option>`).join('')}</select>
+    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="mxGo">${t('accept')}</button></div>`;
+  $('sheet').classList.remove('hidden');
+  $('mxGo').onclick = async () => { try { await api('ownerApproveLater', token, emp, wd, $('mx').value); closeSheet(); toast(t('saved') + ' ✓'); refresh(); } catch (e) { toast(e.message); } };
+}
+function closeSheet(){ $('sheet').classList.add('hidden'); }
+
+/* 짧은 근무일 휴식: 고르면 받을 시간 바로 보여 줌 */
+async function mealPick(emp, wd, choice){
+  try { const r = await api('ownerMealChoice', token, emp, wd, choice);
+        if (home && home.shortDays) home.shortDays = home.shortDays.filter(x => !(x.employeeId === emp && x.workDate === wd));
+        render(); toast(t('mealDone')(t('hm')(r.paid)) + ' ✓'); }
+  catch (e) { toast(e.message); }
 }
 
-/* ---------- 미전송 보관함 (IndexedDB: 사진이 커서 localStorage 대신) ---------- */
-const db = new Promise((ok, no) => {
-  const r = indexedDB.open('gureum_clock', 1);
-  r.onupgradeneeded = () => r.result.createObjectStore('queue', { keyPath:'recordId' });
-  r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+/* 퇴근 미기록 → 실제 퇴근 시각 넣기 (예정 퇴근과 영업 종료 중 이른 시각을 먼저 넣어 둠, 바꿀 수 있음) */
+function fixOut(emp, wd){
+  const m = ((home && home.noCheckout) || []).find(x => x.employeeId === emp && x.workDate === wd);
+  if (!m) { $('sheetBox').innerHTML = `<div class="big">${t('done')}</div><div class="btns"><button class="yes" onclick="closeSheet()">OK</button></div>`; $('sheet').classList.remove('hidden'); return; }
+  const hints = [t('inSince')(m.firstIn)];
+  if (m.plannedEnd) hints.push(t('endAt')(m.plannedEnd));
+  if (m.closeTime) hints.push(t('closeAt')(m.closeTime));
+  $('sheetBox').innerHTML = `<div class="big">${esc(m.name)}</div><p class="muted">${esc(m.workDate)} · ${esc(hints.join(' · '))}</p>
+    <label class="muted">${esc(t('ncAsk'))}</label>
+    <input type="time" id="ncTime" value="${esc(m.suggest || '')}" style="font-size:28px;font-weight:800;width:100%;padding:10px;margin:6px 0 4px">
+    <p class="muted" id="ncHint"></p>
+    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="ncGo">${esc(t('save'))}</button></div>`;
+  $('sheet').classList.remove('hidden');
+  const hm = v => { const x = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return x ? +x[1] * 60 + +x[2] : null; };
+  const show = () => {
+    const v = hm($('ncTime').value), end = hm(m.plannedEnd), inm = hm(m.firstIn);
+    if (v === null) { $('ncHint').textContent = ''; return; }
+    const rel = x => ((x - inm) % 1440 + 1440) % 1440 || 1440;      // 출근 뒤 몇 분 (자정 넘김 처리)
+    const extra = end !== null && inm !== null ? rel(v) - rel(end) : null;
+    const notice = (home && home.otNoticeMinutes) || 5;
+    $('ncHint').textContent = extra !== null && extra > notice ? t('ncOt')(extra) : (m.suggest && $('ncTime').value === m.suggest ? t('ncSug') : '');
+  };
+  $('ncTime').oninput = show; show();
+  $('ncGo').onclick = async () => {
+    const v = $('ncTime').value; if (!v) return toast(t('ncAsk'));
+    try { const r = await api('ownerFixCheckout', token, emp, wd, v, '');
+          closeSheet(); toast(t('saved') + ' ✓' + (r.ot === 'APPROVED' ? ' · ' + t('ncOtDone') : '')); refresh(); }
+    catch (e) { toast(e.message); }
+  };
+}
+
+/* 알림을 누르고 들어오면 (?ot=…) 그 요청만 크게: [승인] 한 번 */
+let deepDone = false;
+function openDeepLink(){
+  const q = new URLSearchParams(location.search), id = q.get('ot'), nc = q.get('nc');
+  if ((!id && !nc) || deepDone || !home) return;
+  deepDone = true; history.replaceState(null, '', location.pathname);
+  if (nc) { const [emp, wd] = nc.split('|'); return fixOut(emp, wd); }   // 퇴근 미기록 알림을 누르고 들어옴
+  const o = home.pending.find(x => x.RequestID === id);
+  $('sheetBox').innerHTML = o ? reqHtml(o, true) : `<div class="big">${t('done')}</div><p class="muted">${esc(id)}</p>
+    <div class="btns"><button class="yes" onclick="closeSheet()">OK</button></div>`;
+  $('sheet').classList.remove('hidden');
+}
+
+/* ---------- 통계 ---------- */
+function fillMonths(){
+  const now = new Date(Date.now() + 8 * 3600e3); const opts = [];
+  for (let i = 0; i < 3; i++) { const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1)); opts.push(d.toISOString().slice(0, 7)); }
+  $('ym').innerHTML = opts.map(x => `<option>${x}</option>`).join('');
+}
+async function loadStats(){
+  try {
+    const r = await api('ownerStats', token, $('ym').value);
+    $('statBody').innerHTML = r.rows.map(x => `<tr class="tap" data-emp="${esc(x.employeeId)}"><td>${esc(x.name)} <span class="chev">›</span></td><td>${x.days}</td>
+      <td>${x.late ? `<span class="pill late">${x.late} · ${x.lateMinutes}${lang === 'ko' ? '분' : 'm'}</span>` : '0'}</td>
+      <td>${x.noCheckout || 0}</td><td>${x.otApproved || 0}</td></tr>`).join('');
+  } catch (e) { toast(e.message); }
+}
+/* ---------- 직원 평가 (통계·오늘 목록에서 이름 누르면) ---------- */
+let evNow = null;
+document.addEventListener('click', e => { const r = e.target.closest('[data-emp]'); if (r) openEval(r.dataset.emp); });
+async function openEval(emp, ym){
+  ym = ym || ($('ym').value || ''); 
+  try { evNow = await api('ownerEval', token, emp, ym); renderEval(); tab('eval'); } catch (e) { toast(e.message); }
+}
+function ptCls(p){ return p < 0 ? 'neg' : p > 0 ? 'pos' : ''; }
+function ptTxt(p){ return (p > 0 ? '+' : '') + p; }
+function renderEval(){
+  const v = evNow; if (!v) return;
+  $('evName').textContent = v.name; $('evYm').textContent = v.ym;
+  $('evScore').textContent = ptTxt(v.total); $('evScore').className = 'score ' + ptCls(v.total);
+  const S = v.summary;
+  $('evSum').innerHTML = [[S.days,'sumDays'],[S.late,'sumLate'],[S.noCheckout,'sumNoOut'],[S.otApproved,'sumOt']]
+    .map(([n,k],i) => `<div class="tile${i === 1 && n ? ' warn' : ''}"><b>${n}</b><span>${esc(t(k))}</span></div>`).join('');
+  $('evList').innerHTML = v.items.map(x => {
+    const name = x.source === 'AUTO' ? (t('autoItem')[x.item] || x.item) + ((x.item === 'LATE' || x.item === 'BREAK_OVER') ? ' ' + t('lateMin')(x.detail) : '') : x.item;
+    const sub = x.source === 'AUTO' ? x.date.slice(5) + ' · ' + t('auto') : x.date.slice(5) + ' · ' + x.note;
+    const by = '';   // 누가 넣었는지는 Groverse 관리 쪽 기록에만 (사장님 화면엔 안 보임)
+    const cx = x.canceled ? `<small style="color:var(--bad)">${esc(t('removed')(x.canceled.by, x.canceled.reason))}</small>` : '';
+    return `<div class="ev${x.canceled ? ' cx' : ''}"><div class="pt ${ptCls(x.points)}">${esc(ptTxt(x.points))}</div>
+      <div class="n"><b>${esc(name)}</b><small>${esc(sub)}</small>${by}${cx}</div>
+      ${x.canceled ? '' : `<button class="link" data-rm="${esc(x.id)}">${esc(t('remove'))}</button>`}</div>`;
+  }).join('') || `<p class="muted">${t('none')}</p>`;
+  $('evList').querySelectorAll('[data-rm]').forEach(b => b.onclick = ev => { ev.stopPropagation(); removeEvalSheet(b.dataset.rm); });
+}
+async function pinCode(reset){
+  const v = evNow; if (!v) return;
+  try {
+    const r = await api('ownerPinCode', token, v.employeeId, !!reset);
+    if (r.needReset) {
+      $('sheetBox').innerHTML = `<div class="big">${esc(r.employeeName)}</div><p>${esc(t('pinHas')(r.employeeName))}</p>
+        <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" onclick="pinCode(true)">${esc(t('pinReset'))}</button></div>`;
+      $('sheet').classList.remove('hidden'); return;
+    }
+    $('sheetBox').innerHTML = `<div class="big">${esc(r.employeeName)}</div>
+      <div style="font:800 40px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:4px;text-align:center;margin:18px 0;user-select:all">${esc(r.registrationCode)}</div>
+      <p class="muted">${esc(t('pinHow')(r.expiresInMinutes))}</p>
+      <div class="btns"><button class="yes" onclick="closeSheet()">${esc(t('close'))}</button></div>`;
+    $('sheet').classList.remove('hidden');
+  } catch (e) { toast(e.message); }
+}
+function addEvalSheet(){
+  const v = evNow; let pick = '';
+  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  $('sheetBox').innerHTML = `<div class="big">${esc(v.name)}</div><p class="muted">${esc(t('pickItem'))}</p>
+    <div class="items">${v.evalItems.map((it, i) => `<button class="${ptCls(it.points)}" data-i="${i}">${esc(it.name)}<br><b>${esc(ptTxt(it.points))}</b></button>`).join('')}</div>
+    <input type="date" id="evDate" max="${today}" value="${today}">
+    <textarea id="evText" maxlength="300" placeholder="${esc(t('whatHappened'))}"></textarea>
+    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="evGo">${esc(t('save'))}</button></div>`;
+  $('sheetBox').querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
+    pick = v.evalItems[+b.dataset.i].name; $('sheetBox').querySelectorAll('[data-i]').forEach(x => x.classList.toggle('sel', x === b)); });
+  $('sheet').classList.remove('hidden');
+  $('evGo').onclick = async () => {
+    if (!pick) return toast(t('needItem')); if ($('evText').value.trim().length < 2) return toast(t('needNote'));
+    try { await api('ownerAddEval', token, v.employeeId, $('evDate').value, pick, $('evText').value.trim()); closeSheet(); toast(t('saved') + ' ✓'); openEval(v.employeeId, v.ym); }
+    catch (e) { toast(e.message); }
+  };
+}
+function removeEvalSheet(id){
+  const v = evNow;
+  $('sheetBox').innerHTML = `<div class="big">${esc(t('remove'))}</div><textarea id="rmText" maxlength="300" placeholder="${esc(t('removeWhy'))}"></textarea>
+    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="rmGo">${esc(t('remove'))}</button></div>`;
+  $('sheet').classList.remove('hidden');
+  $('rmGo').onclick = async () => {
+    if ($('rmText').value.trim().length < 2) return toast(t('needNote'));
+    try { await api('ownerCancelEval', token, v.employeeId, id, $('rmText').value.trim()); closeSheet(); toast(t('saved') + ' ✓'); openEval(v.employeeId, v.ym); }
+    catch (e) { toast(e.message); }
+  };
+}
+
+function tab(p){
+  ['today','stats','alerts','eval'].forEach(x => $('p-' + x).classList.toggle('hidden', x !== p));
+  const navP = p === 'eval' ? 'stats' : p;
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.p === navP));
+  if (p === 'stats') loadStats();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 안드로이드 뒤로가기: 열린 창 → 평가 화면 → 다른 탭 → 첫 화면에서 "한 번 더 누르면 종료" ---------- */
+let backTimer = null;
+function backGuard(){ history.pushState({ g: 1 }, ''); }
+backGuard();
+window.addEventListener('popstate', () => {
+  const shown = id => $(id) && !$(id).classList.contains('hidden');
+  if (shown('sheet')) { closeSheet(); return backGuard(); }
+  if (shown('appView')) {
+    if (shown('p-eval')) { tab('stats'); return backGuard(); }
+    if (!shown('p-today')) { tab('today'); return backGuard(); }
+  }
+  if (backTimer) return;                      // 2초 안에 또 누름 → 그대로 종료
+  toast(t('backExit'));
+  backTimer = setTimeout(() => { backTimer = null; backGuard(); }, 2000);
 });
-async function store(mode){ return (await db).transaction('queue', mode).objectStore('queue'); }
-const req2p = r => new Promise((ok,no)=>{ r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); });
-async function qAll(){ return req2p((await store('readonly')).getAll()); }
-async function qPut(x){ return req2p((await store('readwrite')).put(x)); }
-async function qDel(id){ return req2p((await store('readwrite')).delete(id)); }
 
-let syncing = false;
-async function syncQueue(){
-  if (syncing || !navigator.onLine || !deviceKey()) return;
-  syncing = true;
-  try {
-    const items = (await qAll()).filter(x => !x.rejected).slice(0, 10);
-    if (!items.length) return;
-    const r = await api('syncOfflineRecords', deviceKey(),
-      items.map(x => ({ employeeId:x.employeeId, pin:x.pin, recordType:x.recordType, recordedAt:x.recordedAt,
-                        recordId:x.recordId, photoBase64:x.photoBase64, note:'', plannedStart:x.plannedStart||'', plannedFlag:x.plannedFlag||'' })));
-    for (const res of r.results) {
-      const item = items.find(x => x.recordId === res.recordId);
-      if (!item) continue;
-      if (res.status === 'REJECTED') { item.rejected = res.message; item.pin = ''; await qPut(item); }  // PIN은 남기지 않음
-      else await qDel(res.recordId);
-    }
-    if (items.length === 10) setTimeout(syncQueue, 1000);
-  } catch (e) { /* 다음 차례에 다시 */ }
-  finally { syncing = false; updateFoot(); }
-}
-
-async function updateFoot(){
-  const all = await qAll().catch(() => []);
-  document.getElementById('queueInfo').textContent = t('queued')(all.length) +
-    (all.some(x => x.rejected) ? ' ⚠' : '');
-  document.getElementById('netInfo').textContent = navigator.onLine ? t('online') : t('offline');
-  document.getElementById('devInfo').textContent = deviceKey() ? (localStorage.getItem('deviceName')||'') : t('noDevice');
-}
-
-/* ---------- 2차: 업체 규칙 (예정 출근 버튼·연장 사유·분) — 오프라인 대비 태블릿에 보관 ---------- */
-let rules = JSON.parse(localStorage.getItem('rules') || 'null') || {startStepMinutes:30, startTimes:[], shiftMinutes:540,
-  otReasons:['Owner/manager instruction','Many customers','Closing / cleaning'], otMinuteChoices:[30,60,90,120], mealPhoto:false};
-async function loadRules(){ try { rules = await api('getKioskRules'); localStorage.setItem('rules', JSON.stringify(rules)); } catch (e) {} }
-const hm2m = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(s||''); return m ? +m[1]*60 + +m[2] : null; };
-const m2hm = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); };
-function tickClock(){ document.getElementById('clock').textContent = manilaNow().slice(11,16); }
-
-/* ---------- 직원 목록 ---------- */
-let employees = JSON.parse(localStorage.getItem('employees') || '[]');
-let selected = null, pin = '';
-const ICON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="5"/><path d="M2 23c0-6 4.5-9 10-9s10 3 10 9z"/></svg>';
-function esc(s){ return String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function drawGrid(){
-  document.getElementById('grid').innerHTML = employees.map(e =>
-    `<button class="emp ${selected && selected.employeeId===e.employeeId ? 'sel':''}" onclick="pick('${esc(e.employeeId)}')">
-       ${ICON}<b>${esc(e.employeeName)}</b><small>${esc(e.employeeId)}</small></button>`).join('');
-}
-async function loadEmployees(){
-  try {
-    employees = await api('getEmployeeList');
-    localStorage.setItem('employees', JSON.stringify(employees));   // 오프라인 때 쓰려고 보관
-  } catch (e) { if (!(e instanceof NetError)) say('homeMsg', e.message, 'err'); }
-  drawGrid();
-}
-function pick(id){ selected = employees.find(e => e.employeeId === id); pin = ''; drawDots(); drawGrid(); hide('homeMsg'); touch(); }
-
-/* ---------- PIN 키패드 ---------- */
-function drawDots(){ document.getElementById('dots').innerHTML = [0,1,2,3].map(i => `<span class="dot ${i<pin.length?'on':''}"></span>`).join(''); }
-function drawKeys(){
-  document.getElementById('keypad').innerHTML = ['1','2','3','4','5','6','7','8','9','C','0','⌫'].map(k =>
-    `<button class="key" onclick="key('${k}')">${k}</button>`).join('');
-}
-function key(k){ touch(); if (k==='C') pin=''; else if (k==='⌫') pin=pin.slice(0,-1); else if (pin.length<4) pin+=k; drawDots(); }
-
-/* ---------- 출퇴근·식사·연장 요청 ---------- */
-let busy = false;
-const ACT_IDS = ['btnIn','btnOut','btnMo','btnMi','btnOt'];
-async function punch(type){
-  touch();
-  if (busy) return;
-  if (!deviceKey()) return showDevice();
-  if (!selected) return say('homeMsg', t('pickName'), 'err');
-  if (pin.length !== 4) return say('homeMsg', t('pin4'), 'err');
-  if (type === 'OT' && !navigator.onLine) return say('homeMsg', t('otNeedNet'), 'err');
-  busy = true; setButtons(false);
-  const who = selected, myPin = pin;
-  try {
-    let token = null;
-    if (navigator.onLine) {
-      say('homeMsg', t('checking'));
-      try {
-        const v = await api('verifyEmployeePin', who.employeeId, myPin);
-        if (!v.success) { say('homeMsg', v.message, 'err'); pin=''; drawDots(); return; }
-        token = v.token;
-      } catch (e) { if (!(e instanceof NetError)) throw e; if (type === 'OT') return say('homeMsg', t('otNeedNet'), 'err'); }
-    }
-    hide('homeMsg');
-    if (type === 'OT') return await doOvertime(token, who);
-    // 출근: 오늘 예정 출근 한 번 고르기
-    let extra = {};
-    if (type === 'CHECK_IN') {
-      const p = await pickPlannedStart();
-      if (!p) { if (token) api('logoutEmployeeSession', token).catch(()=>{}); return; }
-      extra = p;
-    }
-    const meal = type === 'MEAL_OUT' || type === 'MEAL_IN';
-    let photo = '';
-    if (!meal || rules.mealPhoto) {
-      photo = await takePhoto();
-      if (!photo) { if (token) api('logoutEmployeeSession', token).catch(()=>{}); return; }
-    }
-    const recordId = newRecordId(), at = manilaNow();
-    if (token) {
-      say('homeMsg', t('saving'));
-      try {
-        let r = await api('recordAttendance', token, type, photo, deviceKey(), '', recordId, false, extra);
-        if (r.needConfirm) {
-          const go = r.notice ? await showNotice(r) : await ask(r.message);
-          if (!go) { api('logoutEmployeeSession', token).catch(()=>{}); hide('homeMsg'); return; }
-          r = await api('recordAttendance', token, type, photo, deviceKey(), '', recordId, true, extra);
-        }
-        if (!r.success) return say('homeMsg', r.message, 'err');
-        return showDone(type, who, r.recordedAt, false, r.plannedEnd);
-      } catch (e) { if (!(e instanceof NetError)) throw e; }
-    }
-    // 오프라인: 태블릿에 저장, 연결되면 서버가 PIN 확인 후 기록 (오프라인 퇴근은 연장 안내를 못 띄움 → 급여 계산에서 '요청 없음'으로 처리)
-    await qPut({ recordId, employeeId: who.employeeId, pin: myPin, recordType: type, recordedAt: at, photoBase64: photo,
-                 plannedStart: extra.plannedStart || '', plannedFlag: extra.plannedFlag || '' });
-    showDone(type, who, at, true, extra.plannedStart ? m2hm(hm2m(extra.plannedStart) + Number(rules.shiftMinutes||540)) : '');
-  } catch (e) {
-    say('homeMsg', e.message, 'err');
-  } finally {
-    busy = false; setButtons(true); updateFoot();
+/* ---------- 휴대폰 알림 (Firebase, 무료) ---------- */
+const fbReady = () => FIREBASE_CONFIG.apiKey !== 'PASTE' && VAPID_KEY !== 'PASTE';
+const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+async function firebaseMessaging(){
+  if (!window.firebase) {
+    await loadScript(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-app-compat.js`);
+    await loadScript(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-messaging-compat.js`);
   }
+  if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+  return firebase.messaging();
 }
-function setButtons(on){ ACT_IDS.forEach(id => document.getElementById(id).disabled = !on); }
-
-/* 예정 출근 버튼: 업체가 정한 시각(START_TIMES) 또는 지금 시각 근처 간격(기본 30분) 8개 + [다른 시각] */
-function startChoices(){
-  const now = hm2m(manilaNow().slice(11,16));
-  const fixed = (rules.startTimes || []).map(hm2m).filter(x => x !== null);
-  if (fixed.length) {
-    const near = fixed.filter(x => Math.abs(x - now) <= 240 || Math.abs(x - now) >= 1200);
-    return (near.length ? near : fixed).slice(0, 11).map(m2hm);
-  }
-  // 지각·늦은 출근이 많으니 지금보다 이른 시각을 더 많이 (기본 -3시간 ~ +1시간), 업체의 가장 늦은 예정 출근(기본 13:00) 뒤는 숨김
-  const step = Number(rules.startStepMinutes) || 30, base = Math.floor(now / step) * step;
-  const before = rules.startBeforeMinutes ?? 180, after = rules.startAfterMinutes ?? 60;
-  const latest = hm2m(rules.startLatest === undefined ? '13:00' : (rules.startLatest || '23:59'));
-  let ks = []; for (let k = -Math.floor(before / step); k <= Math.floor(after / step); k++) ks.push(base + k * step);
-  ks = ks.filter(m => m >= 0 && (latest === null || m <= latest));
-  if (!ks.length && latest !== null) for (let k = 3; k >= 0; k--) ks.push(Math.floor(latest / step) * step - k * step);   // 늦은 밤: 가장 늦은 시각 쪽 4개
-  return ks.filter(m => m >= 0).map(m2hm);
+async function pushBanner(){
+  const b = $('pushBanner');
+  let html = '';
+  if (!fbReady()) html = esc(t('pushNotReady'));
+  else if (!('Notification' in window) || !('serviceWorker' in navigator)) html = isIos && !standalone ? esc(t('pushIos')) : '';
+  else if (Notification.permission === 'denied') html = esc(t('pushDenied'));
+  else if (Notification.permission !== 'granted' || !localStorage.getItem('pushSaved')) html = `${esc(t('pushWhy'))}<button onclick="enablePush()">${esc(t('pushOn'))}</button>`;
+  else { listenForeground(); }
+  b.innerHTML = html; b.classList.toggle('hidden', !html);
 }
-const PICK_TIMEOUT_MS = 60000;   // 고르는 화면에서 1분 동안 아무것도 안 누르면 취소(기록 안 함)
-function timed(done, v){ const tm = setTimeout(() => { closeOverlay(); done(v); }, PICK_TIMEOUT_MS); return x => { clearTimeout(tm); done(x); }; }
-function pickPlannedStart(){
-  return new Promise(done0 => { const done = timed(done0, null);
-    const times = startChoices();
-    openOverlay(`<h3>${t('planTitle')}</h3><p class="sub">${t('planSub')}</p>
-      <div class="times">${times.map(x => `<button class="tbtn" data-v="${x}">${x}</button>`).join('')}
-      <button class="tbtn other" id="pOther">${t('other')}</button></div>
-      <div class="row"><button class="btn2" id="pBack">${t('back')}</button></div>`, true);
-    document.querySelectorAll('.tbtn[data-v]').forEach(b => b.onclick = () => { closeOverlay(); done({ plannedStart: b.dataset.v, plannedFlag: 'BUTTON' }); });
-    document.getElementById('pBack').onclick = () => { closeOverlay(); done(null); };
-    document.getElementById('pOther').onclick = () => {
-      const hs = Array.from({length:24}, (_, h) => String(h).padStart(2,'0')), ms = Array.from({length:12}, (_, i) => String(i*5).padStart(2,'0'));
-      const nowM = Math.round(hm2m(manilaNow().slice(11,16)) / 5) * 5, nh = String(Math.floor(nowM/60)%24).padStart(2,'0'), nm = String(nowM%60).padStart(2,'0');
-      openOverlay(`<h3>${t('other')}</h3><p class="sub">${t('otherNote')}</p>
-        <div class="row"><div class="field"><label>${t('hour')}</label><select id="oH">${hs.map(h => `<option ${h===nh?'selected':''}>${h}</option>`).join('')}</select></div>
-        <div class="field"><label>${t('minute')}</label><select id="oM">${ms.map(m => `<option ${m===nm?'selected':''}>${m}</option>`).join('')}</select></div></div>
-        <div class="row"><button class="btn2" id="oBack">${t('back')}</button><button class="btn" id="oOk">${t('useTime')}</button></div>`, true);
-      document.getElementById('oBack').onclick = () => { closeOverlay(); done(null); };
-      document.getElementById('oOk').onclick = () => { const v = document.getElementById('oH').value + ':' + document.getElementById('oM').value;
-        closeOverlay(); done({ plannedStart: v, plannedFlag: 'OTHER' }); };
-    };
-  });
-}
-
-/* 연장 요청: 사유 + 분 → 업주에게 알림 */
-async function doOvertime(token, who){
-  const pickd = await new Promise(done0 => { const done = timed(done0, null);
-    let reason = '', minutes = 'OPEN';   // 기본값 = 퇴근 찍을 때까지(실제 일한 만큼)
-    const R = rules.otReasons || [], M = rules.otMinuteChoices || [30,60,90,120];
-    openOverlay(`<h3>${t('otTitle')}</h3><p class="sub">${esc(who.employeeName)}</p>
-      <div class="lbl">${t('reason')}</div><div class="pick">${R.map((x, i) => `<button class="pbtn" data-r="${i}">${esc(x)}</button>`).join('')}</div>
-      <div class="lbl">${t('minutes')}</div><div class="pick m"><button class="pbtn sel open" data-m="OPEN">${t('untilOut')}</button>${M.map(m => `<button class="pbtn" data-m="${m}">${t('min')(m)}</button>`).join('')}</div>
-      <div id="otMsg" class="msg hidden"></div>
-      <div class="row"><button class="btn2" id="otNo">${t('cancel')}</button><button class="btn" id="otYes">${t('send')}</button></div>`, true);
-    document.querySelectorAll('.pbtn[data-r]').forEach(b => b.onclick = () => { reason = R[+b.dataset.r];
-      document.querySelectorAll('.pbtn[data-r]').forEach(x => x.classList.toggle('sel', x === b)); touch(); });
-    document.querySelectorAll('.pbtn[data-m]').forEach(b => b.onclick = () => { minutes = b.dataset.m === 'OPEN' ? 'OPEN' : +b.dataset.m;
-      document.querySelectorAll('.pbtn[data-m]').forEach(x => x.classList.toggle('sel', x === b)); touch(); });
-    document.getElementById('otNo').onclick = () => { closeOverlay(); done(null); };
-    document.getElementById('otYes').onclick = () => { if (!reason || !minutes) return say('otMsg', t('pickBoth'), 'err'); closeOverlay(); done({ reason, minutes }); };
-  });
-  if (!pickd) { api('logoutEmployeeSession', token).catch(()=>{}); return; }
-  say('homeMsg', t('saving'));
-  const r = await api('requestOvertime', token, pickd.reason, pickd.minutes, deviceKey());
-  if (!r.success) return say('homeMsg', r.message, 'err');
-  hide('homeMsg');
-  openOverlay(`<div class="done">${esc(who.employeeName)}<br>${t('otTitle')} ${r.minutes ? '+' + t('min')(r.minutes) : t('untilOutShort')}
-    <small>${esc(t('otSub')(r.plannedEnd))}</small></div><p class="msg">${t('otSent')}</p>`);
-  setTimeout(() => { closeOverlay(); goHome(); }, 5000);
-}
-
-/* 퇴근 때 '연장 요청 없음' 안내 → [확인] 누르면 퇴근 기록 + 확인 기록(NoticeAck) */
-function showNotice(r){
-  return new Promise(ok0 => { const ok = timed(ok0, false);
-    openOverlay(`<div class="badge">!</div><div class="nmsg">${esc(r.message)}</div>
-      <div class="row"><button class="btn2" id="nNo">${t('back')}</button><button class="btn" id="nYes">${t('ok')}</button></div>`);
-    document.getElementById('overlayBox').classList.add('notice');
-    document.getElementById('nNo').onclick = () => { closeOverlay(); ok(false); };
-    document.getElementById('nYes').onclick = () => { closeOverlay(); ok(true); };
-  });
-}
-
-/* ---------- 카메라: 직원이 [사진 찍기]를 눌러 촬영 → 확인 후 사용(다시 찍기 가능), 640px JPEG ---------- */
-async function takePhoto(){
-  let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user', width:{ideal:640} }, audio:false }); }
-  catch (e) { say('homeMsg', t('camErr'), 'err'); return null; }
-  openOverlay(`<div style="font-size:22px;font-weight:700">${t('look')}</div><video id="cam" autoplay playsinline muted></video>
-    <img id="shot" class="hidden" alt="" style="max-width:100%;border-radius:12px">
-    <div class="row"><button class="btn2" id="cLeft">${t('no')}</button><button class="btn" id="cRight">${t('snap')}</button></div>`);
-  const $ = id => document.getElementById(id), v = $('cam');
-  v.srcObject = stream;
-  await new Promise(r => v.onloadedmetadata = r);
-  const grab = () => { const w = 640, h = Math.round(v.videoHeight * w / v.videoWidth);
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    c.getContext('2d').drawImage(v, 0, 0, w, h); return c.toDataURL('image/jpeg', 0.7); };
-  const photo = await new Promise(done => {
-    let shot = null;
-    const live = () => { shot = null; $('shot').classList.add('hidden'); v.classList.remove('hidden');
-      $('cRight').textContent = t('snap'); $('cLeft').textContent = t('no'); $('cLeft').onclick = () => done(null); };
-    $('cRight').onclick = () => {
-      if (shot) return done(shot);
-      shot = grab(); $('shot').src = shot; $('shot').classList.remove('hidden'); v.classList.add('hidden');
-      $('cRight').textContent = t('usePhoto'); $('cLeft').textContent = t('retake'); $('cLeft').onclick = live;
-    };
-    live();
-    setTimeout(() => done(null), 60000);   // 1분 동안 안 누르면 취소
-  });
-  stream.getTracks().forEach(tr => tr.stop());
-  closeOverlay();
-  if (!photo) hide('homeMsg');
-  return photo;
-}
-
-/* ---------- 확인 창 / 완료 화면 ---------- */
-function ask(message){
-  return new Promise(ok0 => { const ok = timed(ok0, false);
-    openOverlay(`<p style="font-size:22px">${esc(message)}</p><div class="row">
-      <button class="btn2" id="aNo">${t('no')}</button><button class="btn" id="aYes">${t('yes')}</button></div>`);
-    document.getElementById('aNo').onclick = () => { closeOverlay(); ok(false); };
-    document.getElementById('aYes').onclick = () => { closeOverlay(); ok(true); };
-  });
-}
-function showDone(type, who, at, offline, plannedEnd){
-  const L = {CHECK_IN:'inDone', CHECK_OUT:'outDone', MEAL_OUT:'moDone', MEAL_IN:'miDone'}[type] || 'inDone';
-  openOverlay(`<div class="done">${esc(who.employeeName)}<br>${t(L)}
-    <div class="t">${esc(String(at).slice(11,16))}</div>${type==='CHECK_IN' && plannedEnd ? `<small>${esc(t('endAt')(plannedEnd))}</small>` : ''}</div>
-    ${offline?`<p class="msg">${t('offlineSaved')}</p>`:''}`);
-  setTimeout(() => { closeOverlay(); goHome(); }, offline ? 4000 : 2500);
-}
-function openOverlay(html, wide){ const b = document.getElementById('overlayBox'); b.className = 'box' + (wide ? ' wide' : ''); b.innerHTML = html; document.getElementById('overlay').classList.remove('hidden'); }
-function closeOverlay(){ document.getElementById('overlay').classList.add('hidden'); }
-
-/* ---------- 화면 전환 ---------- */
-function only(id){ ['home','setup','change','device'].forEach(s => document.getElementById(s).classList.toggle('hidden', s !== id)); touch(); }
-function goHome(){ selected = null; pin = ''; drawDots(); drawGrid(); hide('homeMsg'); only('home');
-  document.querySelectorAll('input[type=password]').forEach(i => i.value = ''); }
-function say(id, text, cls){ const el = document.getElementById(id); el.textContent = text; el.className = 'msg ' + (cls||''); }
-function hide(id){ document.getElementById(id).className = 'msg hidden'; }
-
-function showSetup(){ if (!selected) return say('homeMsg', t('pickName'), 'err');
-  document.getElementById('sEmp').value = selected.employeeName + ' (' + selected.employeeId + ')'; hide('setupMsg'); only('setup'); }
-async function doSetup(){
-  const p1 = val('sPin'), p2 = val('sPin2');
-  if (p1 !== p2) return say('setupMsg', t('mismatch'), 'err');
-  try { const r = await api('setupEmployeePin', selected.employeeId, val('sCode').toUpperCase(), p1, p2);
-        say('setupMsg', t('setupDone'), 'ok'); setTimeout(goHome, 2000); }
-  catch (e) { say('setupMsg', e.message, 'err'); }
-}
-function showChange(){ if (!selected) return say('homeMsg', t('pickName'), 'err');
-  document.getElementById('cEmp').textContent = selected.employeeName; hide('changeMsg'); only('change'); }
-async function doChange(){
-  const cur = val('cCur'), n1 = val('cNew'), n2 = val('cNew2');
-  if (n1 !== n2) return say('changeMsg', t('mismatch'), 'err');
+async function enablePush(){
   try {
-    const v = await api('verifyEmployeePin', selected.employeeId, cur);
-    if (!v.success) return say('changeMsg', v.message, 'err');
-    await api('changeEmployeePin', v.token, cur, n1, n2);
-    say('changeMsg', t('changeDone'), 'ok'); setTimeout(goHome, 2000);
-  } catch (e) { say('changeMsg', e.message, 'err'); }
+    if (await Notification.requestPermission() !== 'granted') return pushBanner();
+    const reg = await navigator.serviceWorker.register('firebase-messaging-sw.js');
+    const messaging = await firebaseMessaging();
+    const fcm = await messaging.getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+    await api('ownerSavePush', token, fcm, (isIos ? 'iPhone' : 'Android') + ' ' + new Date().toISOString().slice(0, 10));
+    localStorage.setItem('pushSaved', '1'); toast(t('pushDone') + ' ✓'); pushBanner();
+  } catch (e) { toast(e.message); }
 }
-function showDevice(){ hide('devMsg'); only('device'); }
-async function doRegister(){
-  try {
-    const a = await api('verifyAdminPassword', val('dPw'));
-    if (!a.success) return say('devMsg', a.message, 'err');
-    const r = await api('registerDevice', a.token, val('dName'));
-    localStorage.setItem('deviceKey', r.deviceKey); localStorage.setItem('deviceName', r.deviceName);
-    api('logoutAdmin', a.token).catch(()=>{});
-    say('devMsg', t('regDone'), 'ok'); await loadEmployees(); loadRules(); setTimeout(goHome, 2000);
-  } catch (e) { say('devMsg', e.message, 'err'); }
+let listening = false;
+async function listenForeground(){
+  if (listening || !fbReady()) return; listening = true;
+  try { (await firebaseMessaging()).onMessage(p => { toast((p.notification && p.notification.title) || (p.data && p.data.title) || ''); refresh(); }); } catch (e) {}
 }
-const val = id => document.getElementById(id).value.trim();
-
-/* ---------- 자동으로 첫 화면 ---------- */
-let idle;
-function touch(){ clearTimeout(idle); idle = setTimeout(() => { if (busy || !deviceKey()) return; closeOverlay(); goHome(); }, AUTO_HOME_SECONDS*1000); }
-document.addEventListener('input', touch); document.addEventListener('pointerdown', touch);
-// 태블릿 뒤로가기: 앱이 닫히지 않고 첫 화면(이름 고르기)으로 돌아감
-history.pushState({ g: 1 }, '');
-window.addEventListener('popstate', () => { history.pushState({ g: 1 }, ''); if (busy || !deviceKey()) return; closeOverlay(); goHome(); });
 
 /* ---------- 시작 ---------- */
-window.addEventListener('online', () => { updateFoot(); syncQueue(); loadEmployees(); loadRules(); });
-setInterval(tickClock, 15000); tickClock();
-window.addEventListener('offline', updateFoot);
-setInterval(syncQueue, SYNC_EVERY_SECONDS*1000);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-// 설치된 앱(홈 화면)으로 열렸을 때 첫 터치에 전체 화면으로 (태블릿 키오스크). 안 되는 기기는 그냥 넘어감.
-document.addEventListener('pointerdown', () => {
-  const app = matchMedia('(display-mode: standalone)').matches;
-  if (app && !document.fullscreenElement && document.documentElement.requestFullscreen)
-    document.documentElement.requestFullscreen().catch(() => {});
-}, { passive: true });
-drawKeys(); drawDots(); drawGrid(); paint();
-(async () => {
-  if (!deviceKey()) { showDevice(); return; }
-  try { const d = await api('checkDevice', deviceKey());
-        if (!d.valid) { localStorage.removeItem('deviceKey'); showDevice(); return; } } catch (e) {}
-  await loadEmployees(); loadRules(); syncQueue();
-})();
+function start(){
+  $('loginView').classList.add('hidden'); ['hdr','appView','navBar'].forEach(i => $(i).classList.remove('hidden'));
+  fillMonths(); refresh(); pushBanner();
+}
+paint();
+if (token) start(); else showLogin();
+setInterval(() => { if (token && document.visibilityState === 'visible') refresh(); }, REFRESH_SECONDS * 1000);
+document.addEventListener('visibilitychange', () => { if (token && document.visibilityState === 'visible') refresh(); });
 </script>
 </body>
 </html>
