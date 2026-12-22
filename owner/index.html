@@ -131,6 +131,7 @@ input[type=date]{width:100%;padding:10px;border:1px solid var(--line);border-rad
       <button class="small" style="width:100%;min-height:46px;margin-top:10px;font-size:16px;background:var(--card);color:var(--ink);border:1px solid var(--line)" onclick="pinCode(false)" data-t="pinBtn"></button>
     </div>
     <div class="card"><h2 data-t="evList"></h2><div id="evList"></div><p class="muted" data-t="evNote"></p></div>
+    <div class="card hidden" id="brkCard"><h2 data-t="brkDays"></h2><div id="brkDays"></div></div>
   </section>
 
   <section id="p-alerts" class="hidden">
@@ -178,13 +179,13 @@ const T = {
     state:{IN:'근무 중',BREAK:'휴식 중',OUT:'퇴근',NONE:'미출근'},
     tapEmp:'직원 이름을 누르면 평가 화면으로 가요.', back:'통계로 돌아가기', evTotal:'이번 달 평가 점수', evAdd:'+ 평가 추가', evList:'평가 기록',
     evNote:'지각·퇴근 미기록은 자동으로 들어가요. 평가는 급여와 상관없는 기록이에요.',
-    auto:'자동', autoItem:{LATE:'지각',NO_CHECKOUT:'퇴근 미기록',BREAK_OVER:'휴식 초과'}, lateMin:m=>m+'분', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
+    auto:'자동', autoItem:{LATE:'지각',NO_CHECKOUT:'퇴근 미기록',BREAK_OVER:'휴식 초과',BREAK_MISSING:'휴식 체크 누락'}, lateMin:m=>m+'분', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
     remove:'평가 취소', removed:(w,r)=>'취소됨: '+r, removeWhy:'취소 이유 (예: 진단서 제출, 잘못 누름)',
     pickItem:'항목 고르기', whatHappened:'무슨 일이 있었나요? (있었던 일만 짧게)', save:'저장', needItem:'항목을 고르세요', needNote:'내용을 짧게 적어 주세요',
     sumDays:'근무일', sumLate:'지각', sumNoOut:'퇴근 미기록', sumOt:'연장 인정',
     pinBtn:'직원 PIN 등록코드 받기', pinHas:n=>n+' 님은 이미 PIN이 있어요. PIN을 잊었으면 초기화하고 새 코드를 받으세요.', pinReset:'PIN 초기화하고 새 코드 받기',
-    mealTitle:'짧게 일한 날 휴식 시간', mealSub:'휴식 기록이 없는 짧은 근무예요. 그날 휴식 시간을 어떻게 할지 골라 주시면 받을 시간이 바로 정해져요.',
-    mealStay:(a,b,h)=>a+'–'+b+' · '+h+' 머묾', mealDeduct:h=>'휴식 '+h+' 뺌', mealFree:'휴식 없이 일함', backBy:h=>h+'까지 복귀', mealPaid:h=>'받을 시간 '+h,
+    mealTitle:'휴식 확인이 필요한 날', mealSub:'휴식·복귀 기록이 빠졌거나 짧게 일한 날이에요. 골라 주시면 받을 시간이 바로 정해져요. 그냥 두면 1시간 쉰 것으로 계산해요.',
+    mealStay:(a,b,h)=>a+'–'+b+' · '+h+' 머묾', mealDeduct:h=>'휴식 '+h+' 뺌', mealFree:'휴식 없이 일함', tapAlerts:'눌러서 알림 보기', onBreak:'휴식 중', brkTotal:m=>'휴식 합계 '+m+'분', brkLeft:m=>'남은 '+m+'분', brkOver:m=>m+'분 초과', brkDays:'날짜별 휴식', brkAll:n=>'모두 1시간 쉰 걸로 ('+n+'건)', brkHour:'1시간 쉰 걸로', brkTimes:'시각 넣기', brkOutAt:'휴식 시작 시각', brkInAt:'휴식 복귀 시각', brkMiss:{IN:'휴식 복귀 기록 없음',OUT:'휴식 시작 기록 없음',BOTH:'휴식·복귀 짝이 안 맞음',NONE:'휴식 기록 없음'}, backBy:h=>h+'까지 복귀', mealPaid:h=>'받을 시간 '+h,
     mealDone:h=>'저장했어요 · 받을 시간 '+h, hm:m=>{const h=Math.floor(m/60),x=m%60;return h?(h+'시간'+(x?' '+x+'분':'')):x+'분';},
     ncTitle:'퇴근 기록이 없는 날', ncSub:'실제 퇴근 시각을 넣어 주세요. 예정보다 늦으면 연장으로 인정돼요.', ncBtn:'퇴근 시각 넣기',
     ncAsk:'실제 퇴근 시각', closeAt:h=>'영업 종료 '+h, ncSug:'예정 퇴근과 영업 종료 중 이른 시각을 넣어 두었어요. 실제와 다르면 바꿔 주세요.',
@@ -205,13 +206,13 @@ const T = {
     state:{IN:'Working',BREAK:'On break',OUT:'Left',NONE:'Not in yet'},
     tapEmp:'Tap a name to open their evaluation.', back:'Stats', evTotal:'Points this month', evAdd:'+ Add evaluation', evList:'Evaluation log',
     evNote:'Late and missing check-out are added automatically. Points do not affect pay.',
-    auto:'auto', autoItem:{LATE:'Late',NO_CHECKOUT:'No check-out',BREAK_OVER:'Break over time'}, lateMin:m=>m+' min', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
+    auto:'auto', autoItem:{LATE:'Late',NO_CHECKOUT:'No check-out',BREAK_OVER:'Break over time',BREAK_MISSING:'Break not pressed'}, lateMin:m=>m+' min', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
     remove:'Cancel this', removed:(w,r)=>'Canceled: '+r, removeWhy:'Reason (e.g. medical paper, tapped by mistake)',
     pickItem:'Pick an item', whatHappened:'What happened? (facts, one line)', save:'Save', needItem:'Pick an item', needNote:'Write one line',
     sumDays:'Days', sumLate:'Late', sumNoOut:'No check-out', sumOt:'OT ok',
     pinBtn:'Get staff PIN code', pinHas:n=>n+' already has a PIN. If they forgot it, reset and get a new code.', pinReset:'Reset + new code',
-    mealTitle:'Break time on short days', mealSub:'Short shifts with no break record. Choose how to count the break time and the paid time is set right away.',
-    mealStay:(a,b,h)=>a+'–'+b+' · '+h+' at work', mealDeduct:h=>'Deduct '+h+' break', mealFree:'Worked without break', backBy:h=>'back by '+h, mealPaid:h=>'Paid '+h,
+    mealTitle:'Days to check the break', mealSub:'A break or back-from-break record is missing, or it was a short shift. Your choice sets the paid time. If left, 1 hour of break is counted.',
+    mealStay:(a,b,h)=>a+'–'+b+' · '+h+' at work', mealDeduct:h=>'Deduct '+h+' break', mealFree:'Worked without break', tapAlerts:'Tap to see alerts', onBreak:'on break', brkTotal:m=>'Break total '+m+' min', brkLeft:m=>m+' min left', brkOver:m=>m+' min over', brkDays:'Breaks by day', brkAll:n=>'All: took 1 hour ('+n+')', brkHour:'Took 1 hour', brkTimes:'Enter times', brkOutAt:'Break start', brkInAt:'Back from break', brkMiss:{IN:'No back-from-break',OUT:'No break start',BOTH:'Break records do not pair',NONE:'No break record'}, backBy:h=>'back by '+h, mealPaid:h=>'Paid '+h,
     mealDone:h=>'Saved · paid '+h, hm:m=>{const h=Math.floor(m/60),x=m%60;return h?(h+' h'+(x?' '+x+' min':'')):x+' min';},
     ncTitle:'No check-out', ncSub:'Enter the real check-out time. If it is later than scheduled, it counts as overtime.', ncBtn:'Enter time',
     ncAsk:'Real check-out time', closeAt:h=>'Closing '+h, ncSug:'We filled in the earlier of scheduled end and closing time. Change it if different.',
@@ -232,7 +233,17 @@ async function api(fn, ...args){
   return out.data;
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(m){ const el = document.getElementById('toast'); el.textContent = m; el.classList.remove('hidden'); setTimeout(() => el.classList.add('hidden'), 2500); }
+let toastTimer = 0;
+function toast(m){ const el = document.getElementById('toast'); el.textContent = m; el.onclick = null; el.classList.remove('tap');
+  el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 2500); }
+// v1.0.8 (12/22 사용자): 앱을 연 채 받은 알림은 내용까지 8초 보여 주고, 누르면 [알림] 탭으로
+function pushToast(title, body){ const el = document.getElementById('toast');
+  el.innerHTML = `<b>${esc(title)}</b>${body ? `<div style="font-size:14px;margin-top:4px;white-space:pre-line;text-align:left">${esc(langLines(body))}</div>` : ''}<div style="font-size:12px;opacity:.7;margin-top:6px">${esc(t('tapAlerts'))}</div>`;
+  el.classList.add('tap'); el.onclick = () => { el.classList.add('hidden'); tab('alerts'); };
+  el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 8000); }
+// 알림 글은 한국어 줄과 영어 줄이 같이 옴 → 지금 화면 언어 줄만 (없으면 전부)
+function langLines(m){ const L = String(m || '').split('\n').filter(String), ko = L.filter(x => /[가-힣]/.test(x));
+  const pick = lang === 'ko' ? ko : L.filter(x => !/[가-힣]/.test(x)); return (pick.length ? pick : L).join('\n'); }
 const $ = id => document.getElementById(id);
 
 /* ---------- 로그인 ---------- */
@@ -266,7 +277,9 @@ function render(){
   const sd = home.shortDays || [];
   const nb = home.pending.length + home.missed.length + nc.length + sd.length;
   $('mealCard').classList.toggle('hidden', !sd.length);
-  $('mealList').innerHTML = sd.map(m => `<div class="req"><div class="who">${esc(m.name)} <small class="muted">${esc(m.workDate.slice(5))}</small></div>
+  const miss = sd.filter(m => m.kind === 'MISS');
+  $('mealList').innerHTML = (miss.length > 1 ? `<button class="small" style="width:100%;min-height:48px;margin-bottom:8px;font-size:16px" onclick="breakHourAll()">${esc(t('brkAll')(miss.length))}</button>` : '')
+    + sd.map(m => m.kind === 'MISS' ? missHtml(m) : `<div class="req"><div class="who">${esc(m.name)} <small class="muted">${esc(m.workDate.slice(5))}</small></div>
       <div class="meta">${esc(t('mealStay')(m.firstIn, m.lastOut, t('hm')(m.stay)))}</div>
       <div class="btns"><button class="${m.dflt === 'DEDUCT' ? 'yes' : 'no'}" onclick="mealPick('${esc(m.employeeId)}','${esc(m.workDate)}','DEDUCT')">${esc(t('mealDeduct')(t('hm')(m.meal)))}<br><small>${esc(t('mealPaid')(t('hm')(m.paidDeduct)))}</small></button>
       <button class="${m.dflt === 'FREE' ? 'yes' : 'no'}" onclick="mealPick('${esc(m.employeeId)}','${esc(m.workDate)}','FREE')">${esc(t('mealFree'))}<br><small>${esc(t('mealPaid')(t('hm')(m.paidFree)))}</small></button></div></div>`).join('');
@@ -282,11 +295,18 @@ function render(){
       <small>${esc(m.workDate.slice(5))} · ${esc(t('stayed')(m.plannedEnd, m.lastOut, m.afterEndMinutes))}</small></div>
       <button class="small" onclick="acceptMissed('${esc(m.employeeId)}','${esc(m.workDate)}',${Number(m.afterEndMinutes)})">${t('accept')}</button></div>`).join('');
   $('staffList').innerHTML = home.staff.map(s => `<div class="row tap" data-emp="${esc(s.employeeId)}"><div class="n"><b>${esc(s.name)}</b>
-      <small>${s.plannedStart ? esc(s.plannedStart + '–' + s.plannedEnd) : ''}${s.otherTime ? ' · ' + t('other') : ''}${s.firstIn ? ' · ' + esc(t('inSince')(s.firstIn)) : ''}${s.backBy ? ' · ' + esc(t('backBy')(s.backBy)) : ''}</small></div>
+      <small>${s.plannedStart ? esc(s.plannedStart + '–' + s.plannedEnd) : ''}${s.otherTime ? ' · ' + t('other') : ''}${s.firstIn ? ' · ' + esc(t('inSince')(s.firstIn)) : ''}${s.backBy ? ' · ' + esc(t('backBy')(s.backBy)) : ''}</small>${brkLine(s.breaks)}</div>
       ${s.lateMinutes ? `<span class="pill late">${esc(t('lateBadge')(s.lateMinutes))}</span>` : ''}
       <span class="pill ${({IN:'in',BREAK:'meal',OUT:'out'})[s.state] || ''}">${esc(t('state')[s.state] || s.state)}</span></div>`).join('') || `<p class="muted">${t('none')}</p>`;
   $('alertList').innerHTML = home.alerts.map(a => `<div class="row"><div class="n"><b>${esc((t('kinds')[a.kind]) || a.kind)}</b>
-      <small>${esc(String(a.sentAt).slice(5, 16))} · ${esc(String(a.message).split('\n')[0])}</small></div></div>`).join('') || `<p class="muted">${t('none')}</p>`;
+      <small style="white-space:pre-line">${esc(String(a.sentAt).slice(5, 16))} · ${esc(langLines(a.message))}</small></div></div>`).join('') || `<p class="muted">${t('none')}</p>`;
+}
+// 오늘 휴식: 13:20–13:45 25분 · 14:30– (휴식 중) / 합계 25분 · 남은 35분 (넘으면 빨간 글씨 'n분 초과')
+function brkLine(b){
+  if (!b || (!b.pieces.length && !b.open)) return '';
+  const ps = b.pieces.map(p => p[0] + '–' + p[1] + ' ' + t('min')(p[2])).concat(b.open ? [b.open + '– ' + t('onBreak')] : []).join(' · ');
+  const tot = t('brkTotal')(b.used) + (b.over ? ` · <span style="color:var(--bad)">${esc(t('brkOver')(b.over))}</span>` : ' · ' + esc(t('brkLeft')(b.left)));
+  return `<small class="muted" style="display:block">☕ ${esc(ps)}</small><small class="muted" style="display:block">${tot}</small>`;
 }
 function minOptions(o){
   const ch = (home && home.otChoices) || [30, 60, 90, 120];
@@ -317,10 +337,38 @@ function acceptMissed(emp, wd, after){
 function closeSheet(){ $('sheet').classList.add('hidden'); }
 
 /* 짧은 근무일 휴식: 고르면 받을 시간 바로 보여 줌 */
+// v1.0.9 휴식 기록 빠진 날: [1시간 쉰 걸로] 한 번이면 끝, 필요할 때만 [시각 넣기]·[휴식 없이 일함]
+function missHtml(m){
+  const ps = (m.pieces || []).map(p => p[0] + '–' + p[1]).concat(m.openAt ? [m.openAt + '–?'] : []).join(' · ');
+  return `<div class="req"><div class="who">${esc(m.name)} <small class="muted">${esc(m.workDate.slice(5))}</small></div>
+    <div class="meta">${esc(t('brkMiss')[m.miss] || m.miss)} · ${esc(m.firstIn + '–' + m.lastOut)}${ps ? ' · ☕ ' + esc(ps) : ''}</div>
+    <div class="btns"><button class="yes" onclick="mealPick('${esc(m.employeeId)}','${esc(m.workDate)}','DEDUCT')">${esc(t('brkHour'))}</button></div>
+    <div style="display:flex;justify-content:space-between;margin-top:4px"><button class="link" onclick="breakTimes('${esc(m.employeeId)}','${esc(m.workDate)}')">${esc(t('brkTimes'))}</button>
+    <button class="link" onclick="mealPick('${esc(m.employeeId)}','${esc(m.workDate)}','FREE')">${esc(t('mealFree'))}</button></div></div>`;
+}
+async function breakHourAll(){
+  const miss = ((home && home.shortDays) || []).filter(m => m.kind === 'MISS');
+  try { const r = await api('ownerBreakHourAll', token, miss.map(m => [m.employeeId, m.workDate]));
+        home.shortDays = home.shortDays.filter(m => m.kind !== 'MISS'); render(); toast(t('saved') + ' ✓ (' + r.saved + ')'); refresh(); }
+  catch (e) { toast(e.message); }
+}
+function breakTimes(emp, wd){
+  const m = ((home && home.shortDays) || []).find(x => x.kind === 'MISS' && x.employeeId === emp && x.workDate === wd); if (!m) return;
+  const needOut = m.miss !== 'IN', needIn = m.miss !== 'OUT';
+  const inp = (id, lab, v) => `<label class="muted">${esc(lab)}</label><input type="time" id="${id}" value="${esc(v || '')}" style="font-size:26px;font-weight:800;width:100%;padding:8px;margin:4px 0 10px">`;
+  $('sheetBox').innerHTML = `<div class="big">${esc(m.name)}</div><p class="muted">${esc(m.workDate)} · ${esc(m.firstIn + '–' + m.lastOut)} · ${esc(t('brkMiss')[m.miss] || '')}</p>
+    ${needOut ? inp('btOut', t('brkOutAt'), '') : ''}${needIn ? inp('btIn', t('brkInAt'), '') : ''}
+    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="btGo">${esc(t('save'))}</button></div>`;
+  $('sheet').classList.remove('hidden');
+  $('btGo').onclick = async () => {
+    try { await api('ownerBreakTimes', token, emp, wd, needOut ? $('btOut').value : '', needIn ? $('btIn').value : '');
+          closeSheet(); home.shortDays = home.shortDays.filter(x => !(x.employeeId === emp && x.workDate === wd)); render(); toast(t('saved') + ' ✓'); refresh(); }
+    catch (e) { toast(e.message); } };
+}
 async function mealPick(emp, wd, choice){
   try { const r = await api('ownerMealChoice', token, emp, wd, choice);
         if (home && home.shortDays) home.shortDays = home.shortDays.filter(x => !(x.employeeId === emp && x.workDate === wd));
-        render(); toast(t('mealDone')(t('hm')(r.paid)) + ' ✓'); }
+        render(); toast(r.kindMiss ? t('saved') + ' ✓' : t('mealDone')(t('hm')(r.paid)) + ' ✓'); }
   catch (e) { toast(e.message); }
 }
 
@@ -407,6 +455,10 @@ function renderEval(){
       <div class="n"><b>${esc(name)}</b><small>${esc(sub)}</small>${by}${cx}</div>
       ${x.canceled ? '' : `<button class="link" data-rm="${esc(x.id)}">${esc(t('remove'))}</button>`}</div>`;
   }).join('') || `<p class="muted">${t('none')}</p>`;
+  const bd = v.breakDays || [];
+  $('brkCard').classList.toggle('hidden', !bd.length);
+  $('brkDays').innerHTML = bd.map(x => `<div class="row"><div class="n"><b>${esc(x.date.slice(5))}</b></div>
+      <span>${esc(t('brkTotal')(x.used))}${x.over ? ` · <span style="color:var(--bad)">${esc(t('brkOver')(x.over))}</span>` : ''}${x.miss ? ` · <span style="color:var(--bad)">${esc(t('brkMiss')[x.miss] || '')}</span>` : ''}</span></div>`).join('');
   $('evList').querySelectorAll('[data-rm]').forEach(b => b.onclick = ev => { ev.stopPropagation(); removeEvalSheet(b.dataset.rm); });
 }
 async function pinCode(reset){
@@ -514,7 +566,7 @@ async function enablePush(){
 let listening = false;
 async function listenForeground(){
   if (listening || !fbReady()) return; listening = true;
-  try { (await firebaseMessaging()).onMessage(p => { toast((p.notification && p.notification.title) || (p.data && p.data.title) || ''); refresh(); }); } catch (e) {}
+  try { (await firebaseMessaging()).onMessage(p => { const n = p.notification || {}, d = p.data || {}; pushToast(n.title || d.title || '', n.body || d.body || ''); refresh(); }); } catch (e) {}
 }
 
 /* ---------- 시작 ---------- */
