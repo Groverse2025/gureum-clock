@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 업체 관리자 앱 버전 v1.0.11 (2026-12-22) — 이 줄이 보이면 새 파일이에요 -->
+<!-- 업체 관리자 앱 버전 v1.0.14 (2026-12-22) — 이 줄이 보이면 새 파일이에요 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -13,7 +13,7 @@
 <style>
 /* 사장님 휴대폰 화면: 크림색 바탕 (전체 색 조정은 나중에 — 아래 :root 값만 바꾸면 됨) */
 :root{--bg:#F7F1E6;--card:#FFFCF5;--ink:#3E3128;--muted:#8C7B6B;--line:#E8DDCC;--gold:#9E7428;--gold2:#C39A5A;
-  --ok:#3F7D53;--okbg:#E3F0E4;--bad:#A94F4A;--badbg:#F6E3DF;--warnbg:#F7EBD2;--warn:#8A6428}
+  --ok:#3F7D53;--okbg:#E3F0E4;--bad:#A94F4A;--badbg:#F6E3DF;--evbar:#EFD3C9;--warnbg:#F7EBD2;--warn:#8A6428}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans KR",Arial,sans-serif;
   padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -69,6 +69,8 @@ tr.tap td:first-child{color:var(--gold);font-weight:700;text-decoration:underlin
 .items button.neg{border-color:#e7c6bf}.items button.pos{border-color:#c8dfcb}.items button.sel{outline:3px solid var(--gold);border-color:var(--gold)}
 textarea{width:100%;min-height:70px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;margin-top:10px}
 input[type=date]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:10px;font-size:15px}
+#itName{width:100%;padding:12px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:6px;font:inherit;font-size:16px;box-sizing:border-box}
+#sheetBox select{padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px}
 .sheet .box{max-height:92vh;overflow:auto}
 .sheet .big{font-size:22px;font-weight:800}.sheet .btns button{min-height:62px;font-size:20px}
 /* v1.0.10 (12/22 사용자): 누르면 글자가 선택되던 것 끄기 (입력 칸·PIN 코드만 선택 가능), 누른 줄 전체가 눌린 색 */
@@ -88,7 +90,7 @@ button:active{filter:brightness(.92)}
 .mbtn:disabled{opacity:.3}
 .small.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .wide{width:100%;min-height:46px;border-radius:12px;margin-top:10px}
-.day{border-bottom:1px solid var(--line)}.day:last-child{border:0}
+.day{border-bottom:1px solid var(--line)}.day.today{background:#FFF8EA;border-radius:12px;padding:0 6px;margin:0 -6px 6px;border-bottom:0}.day:last-child{border:0}
 .dayh{display:flex;align-items:center;gap:8px;padding:12px 4px 4px;border-radius:10px}
 .dayh b{min-width:78px}.dayh .chev{margin-left:auto}
 .tags{display:flex;flex-wrap:wrap;gap:5px;padding:2px 4px 12px}
@@ -107,6 +109,20 @@ button:active{filter:brightness(.92)}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
 .sw.on{background:var(--ok)}.sw.on::after{left:25px}
 .toast .undo{margin-left:10px;border:0;border-radius:10px;background:var(--gold2);color:#fff;font-weight:700;padding:8px 14px;font-size:15px}
+.srow{display:flex;align-items:center;gap:6px;padding:10px 10px;margin-bottom:6px;border-radius:10px;min-height:46px;background:#FBF6EC;
+  background-image:linear-gradient(90deg,var(--evbar) var(--ev,0%),transparent var(--ev,0%))}.srow:last-child{margin-bottom:0}
+.srow .sn{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.srow .pill{box-shadow:0 0 0 1.5px #FFFCF5}.pill.sm{font-size:11px;padding:3px 7px}
+.sv{font-size:13px;color:var(--muted);white-space:nowrap;font-weight:700}.sv.bad{color:var(--bad)}
+.evsc{margin-top:10px;background:#FBF6EC;border-radius:12px;padding:10px 12px}.evsc:empty{display:none}
+.evsc .sch{display:flex;align-items:baseline;gap:8px}.evsc .sch span{flex:1;font-size:14px}.evsc .sch b{font-size:22px}.evsc .sch b.neg{color:var(--bad)}
+.evsc .scbar{height:8px;border-radius:6px;margin:8px 0 6px;background:#F1EADC;background-image:linear-gradient(90deg,var(--evbar) var(--ev,0%),transparent var(--ev,0%))}
+.evsc .pr{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-top:1px solid var(--line)}.evsc .pr b.neg{color:var(--bad)}.evsc .pr b.pos{color:var(--ok)}
+.step{display:flex;align-items:center;gap:10px;margin-top:10px;background:#FBF6EC;border-radius:14px;padding:10px}
+.step .arr{width:96px;min-height:64px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:22px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none}
+.step .arr small{font-size:11px;color:var(--muted);margin-top:2px}.step .arr:disabled{opacity:.35}
+.step .mid{flex:1;text-align:center;display:flex;flex-direction:column}.step .num{font-size:40px;font-weight:800;line-height:1.1}.step .num.neg{color:var(--bad)}.step .num.pos{color:var(--ok)}
+button.mini{min-height:36px;padding:0 12px;border-radius:10px;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);margin-left:4px}button.mini.no{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -166,6 +182,7 @@ button:active{filter:brightness(.92)}
         <button class="mbtn" onclick="evMonth(-1)" aria-label="prev">◀</button><b id="evYm" style="min-width:74px;text-align:center"></b><button class="mbtn" id="evNext" onclick="evMonth(1)" aria-label="next">▶</button>
       </div>
       <div class="tiles t5" style="margin-top:12px" id="evSum"></div>
+      <div id="evScore" class="evsc"></div>
       <div style="display:flex;gap:8px;margin-top:12px">
         <button class="small" style="flex:1;min-height:48px;font-size:16px" onclick="addEvalSheet()" data-t="evAdd"></button>
         <button class="small ghost" style="flex:1;min-height:48px;font-size:14px" onclick="pinCode(false)" data-t="pinBtn"></button>
@@ -185,7 +202,7 @@ button:active{filter:brightness(.92)}
     <div class="card"><h2 data-t="todoTitle"></h2><div id="todoList"></div></div>
     <div class="card"><h2 data-t="news"></h2><div class="chips" id="newsChips"></div><div id="newsList"></div></div>
     <div class="card"><h2 data-t="pushTitle"></h2><p class="muted" data-t="pushSub"></p><div id="pushPrefs"></div></div>
-    <div class="card"><button class="no" style="width:100%;min-height:48px;border-radius:12px" onclick="logout()" data-t="logout"></button><p class="muted" style="text-align:center;margin:10px 0 0">v1.0.11</p></div>
+    <div class="card"><button class="no" style="width:100%;min-height:48px;border-radius:12px" onclick="logout()" data-t="logout"></button><p class="muted" style="text-align:center;margin:10px 0 0">v1.0.14</p></div>
   </section>
 </main>
 
@@ -230,7 +247,7 @@ const T = {
     evNote:'지각·퇴근 미기록·휴식 평가는 자동으로 들어가요. 평가는 급여와 상관없는 기록이에요. 급여 금액은 Groverse 가 정리해 드려요.',
     auto:'자동', autoItem:{LATE:'지각',NO_CHECKOUT:'퇴근 미기록',BREAK_OVER:'휴식 초과',BREAK_MISSING:'휴식 체크 누락'}, lateMin:m=>m+'분', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
     remove:'평가 취소', removed:(w,r)=>'취소됨: '+r, removeWhy:'취소 이유 (예: 진단서 제출, 잘못 누름)',
-    pickItem:'항목 고르기', whatHappened:'무슨 일이 있었나요? (있었던 일만 짧게)', save:'저장', needItem:'항목을 고르세요', needNote:'내용을 짧게 적어 주세요',
+    pickItem:'항목 고르기', itEdit:'항목 추가·고치기', itTitle:'평가 항목', itNote:'점수를 바꿔도 이미 넣은 평가는 그대로예요. 바꾼 뒤부터 적용돼요.', itAdd:'항목 추가', itFix:'고치기', itHide:'숨기기', itShow:'다시 보이기', itHidden:'숨긴 항목', itAuto:'자동 항목 (출퇴근 기록으로 계산)', itOff:'감점 안 함', itNameP:'항목 이름 (예: 분위기 해침)', itNeg:'감점', itPos:'가점', itBaseL:'기본 점수', itWeakL:'가장 약하게', itWeakS:'화살표로 줄일 수 있는 끝', itStrongL:'가장 세게', itStrongS:'화살표로 늘릴 수 있는 끝', itRange:(p,a,b)=>'기본 '+p+' · '+a+' ~ '+b, stLess:'더 작게 감점', stMore:'더 크게 감점', stMoreP:'더 많이 가점', stLessP:'더 적게 가점', stBase:p=>'기본 점수 '+p, stChanged:p=>'기본 '+p+'에서 바꿈 (기록에 함께 남아요)', stAria:p=>'줄 점수 '+p, stRange:(a,b)=>'범위 '+a+' ~ '+b, whatHappened:'무슨 일이 있었나요? (있었던 일만 짧게)', save:'저장', needItem:'항목을 고르세요', needNote:'내용을 짧게 적어 주세요',
     sumDays:'근무일', sumLate:'지각', sumNoOut:'퇴근 미기록', sumOt:'연장 인정',
     pinBtn:'PIN 등록코드', pinHas:n=>n+' 님은 이미 PIN이 있어요. PIN을 잊었으면 초기화하고 새 코드를 받으세요.', pinReset:'PIN 초기화하고 새 코드 받기',
     mealTitle:'휴식 확인이 필요한 날', mealSub:'휴식·복귀 기록이 빠졌거나 짧게 일한 날이에요. 골라 주시면 받을 시간이 바로 정해져요. 그냥 두면 1시간 쉰 것으로 계산해요.',
@@ -241,15 +258,15 @@ const T = {
     ncOt:m=>'예정보다 '+m+'분 더 일했어요 → 저장하면 연장으로 인정돼요.', ncOtDone:'연장 인정', backExit:'한 번 더 누르면 종료돼요',
     pinHow:m=>'태블릿에서 이름을 누르고 [First-time PIN setup]에 이 코드를 넣으면 돼요. '+m+'분 동안 쓸 수 있어요.', close:'닫기',
     // v1.0.10
-    todoN:n=>'처리할 일 '+n+'건', todoNone:'처리할 일이 없어요 ✓', tk:{OT:'연장 요청',NC:'퇴근 기록',BRK:'휴식 확인',SHORT:'휴식 고르기',MISSED:'요청 없이 더 일함'},
-    onBreakNow:'지금 휴식 중', othersNow:'다른 직원', wk:{OT:'연장 근무 중',OT_WAIT:'연장 승인 대기',PAST:m=>'예정 퇴근 '+m+'분 지남', otNow:(p,m)=>'연장 +'+p+'분 · '+(m?'승인 '+m+'분':'승인: 퇴근할 때까지'), otOver:m=>'승인 시간 '+m+'분 넘음', afterEnd:(e,p)=>'예정 퇴근 '+e+' · +'+p+'분', otOk:m=>'연장 승인됨'+(m?' ('+m+'분)':'')}, since:h=>h+'부터', lateBy:m=>m+'분 늦음',
+    todoN:n=>'처리할 일 '+n+'건', todoNone:'처리할 일이 없어요 ✓', tk:{OT:'연장 요청',NC:'퇴근 기록',BRK:'휴식 확인',SHORT:'휴식 고르기',MISSED:'요청 없이 더 일함',EVAL:'평가 점수'},
+    onBreakNow:'지금 휴식 중', lateShort:'지각', evAria:(n,k)=>'최근 '+k+'회차 평가 점수 '+n+'점', evLow:(n,p,k)=>'최근 '+k+'회차 점수 '+n+'점 (기준 '+p+'점)', scT:k=>'최근 '+k+'회차 평가 점수', scPass:p=>'기준 '+p+'점', scBelow:'기준 미만', scNow:'지금 회차', scNone:'평가 없음', until:h=>h+'까지', todayHead:'오늘', othersNow:'다른 직원', wk:{OT:'연장 근무 중',OT_WAIT:'연장 승인 대기',PAST_SHORT:'예정 퇴근 지남',PAST:m=>'예정 퇴근 '+m+'분 지남', otNow:(p,m)=>'연장 +'+p+'분 · '+(m?'승인 '+m+'분':'승인: 퇴근할 때까지'), otOver:m=>'승인 시간 '+m+'분 넘음', afterEnd:(e,p)=>'예정 퇴근 '+e+' · +'+p+'분', otOk:m=>'연장 승인됨'+(m?' ('+m+'분)':'')}, since:h=>h+'부터', lateBy:m=>m+'분 늦음',
     todoTitle:'처리할 것', news:'소식', older:n=>'지난 소식 '+n+'개 보기', grpN:n=>'휴식 소식 '+n+'개', lastAt:x=>'마지막 '+x, badN:n=>'늦은·미복귀 '+n+'번', open:'열기',
-    chips:{ALL:'전체',BRK:'휴식',OT:'연장',NC:'퇴근',PIN:'PIN'},
+    chips:{ALL:'전체',BRK:'휴식',OT:'연장',NC:'퇴근',EVAL:'평가',PIN:'PIN'},
     pushTitle:'휴대폰 알림', pushSub:'켜 둔 종류만 휴대폰에 울려요. 꺼 둔 것도 여기 [알림]에는 남아요.',
     pk:{OT_REQUEST:'연장 요청',NO_CHECKOUT:'퇴근 미기록',BREAK_LATE:'휴식 미복귀',BREAK_BACK_LATE:'늦게 복귀',BREAK_BACK:'제시간 복귀'},
     undo:'되돌리기', undone:'되돌렸어요', undoLate:'되돌릴 수 없어요. 아래에서 바꿔 주세요.',
     backHome:'첫 화면', backStats:'통계',
-    sumWork:'근무', sumOt2:'연장', sumBrk:'휴식 문제', sumEval:'평가 점수',
+    sumWork:'근무', sumOt2:'연장', sumBrk:'휴식 문제', sumEval:'이번 달 평가',
     fT:{issue:'확인할 날',all:'전체 날짜',ot:'연장 있는 날',late:'지각한 날',brk:'휴식 문제 있는 날',eval:'평가 있는 날'},
     more:'더 보기', allDates:'전체 날짜 보기', issueOnly:'확인할 날만 보기', noDays:'해당하는 날이 없어요',
     attHead:'출퇴근', brkHead:'휴식', otHead:'연장', evHead:'평가',
@@ -279,7 +296,7 @@ const T = {
     evNote:'Late, missing check-out and break points are added automatically. Points do not affect pay. Groverse prepares the pay amounts.',
     auto:'auto', autoItem:{LATE:'Late',NO_CHECKOUT:'No check-out',BREAK_OVER:'Break over time',BREAK_MISSING:'Break not pressed'}, lateMin:m=>m+' min', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
     remove:'Cancel this', removed:(w,r)=>'Canceled: '+r, removeWhy:'Reason (e.g. medical paper, tapped by mistake)',
-    pickItem:'Pick an item', whatHappened:'What happened? (facts, one line)', save:'Save', needItem:'Pick an item', needNote:'Write one line',
+    pickItem:'Pick an item', itEdit:'Add or edit items', itTitle:'Evaluation items', itNote:'Changing points does not change evaluations already saved. New points apply from now.', itAdd:'Add item', itFix:'Edit', itHide:'Hide', itShow:'Show again', itHidden:'Hidden items', itAuto:'Automatic items (from attendance)', itOff:'No points', itNameP:'Item name (e.g. Bad atmosphere)', itNeg:'Minus', itPos:'Plus', itBaseL:'Default points', itWeakL:'Lightest', itWeakS:'Lowest the arrows go', itStrongL:'Heaviest', itStrongS:'Highest the arrows go', itRange:(p,a,b)=>'default '+p+' · '+a+' to '+b, stLess:'Smaller minus', stMore:'Bigger minus', stMoreP:'More plus', stLessP:'Less plus', stBase:p=>'Default '+p, stChanged:p=>'Changed from default '+p+' (kept in the record)', stAria:p=>'Points to give '+p, stRange:(a,b)=>'range '+a+' to '+b, whatHappened:'What happened? (facts, one line)', save:'Save', needItem:'Pick an item', needNote:'Write one line',
     sumDays:'Days', sumLate:'Late', sumNoOut:'No check-out', sumOt:'OT ok',
     pinBtn:'Staff PIN code', pinHas:n=>n+' already has a PIN. If they forgot it, reset and get a new code.', pinReset:'Reset + new code',
     mealTitle:'Days to check the break', mealSub:'A break or back-from-break record is missing, or it was a short shift. Your choice sets the paid time. If left, 1 hour of break is counted.',
@@ -289,15 +306,15 @@ const T = {
     ncAsk:'Real check-out time', closeAt:h=>'Closing '+h, ncSug:'We filled in the earlier of scheduled end and closing time. Change it if different.',
     ncOt:m=>m+' min after scheduled end → saved as approved overtime.', ncOtDone:'OT approved', backExit:'Press back again to exit',
     pinHow:m=>'On the tablet, tap the name, then [First-time PIN setup] and enter this code. Valid for '+m+' min.', close:'Close',
-    todoN:n=>n+' to do', todoNone:'Nothing to do ✓', tk:{OT:'Overtime',NC:'Check-out',BRK:'Break check',SHORT:'Break choice',MISSED:'Stayed late'},
-    onBreakNow:'On break now', othersNow:'Others', wk:{OT:'Overtime now',OT_WAIT:'OT waiting',PAST:m=>m+' min past end', otNow:(p,m)=>'OT +'+p+' min · '+(m?'approved '+m+' min':'approved until check-out'), otOver:m=>m+' min over approved', afterEnd:(e,p)=>'End '+e+' · +'+p+' min', otOk:m=>'OT approved'+(m?' ('+m+' min)':'')}, since:h=>'since '+h, lateBy:m=>m+' min late',
+    todoN:n=>n+' to do', todoNone:'Nothing to do ✓', tk:{OT:'Overtime',NC:'Check-out',BRK:'Break check',SHORT:'Break choice',MISSED:'Stayed late',EVAL:'Evaluation'},
+    onBreakNow:'On break now', lateShort:'Late', evAria:(n,k)=>'score for last '+k+' pay periods '+n, evLow:(n,p,k)=>'Last '+k+' periods: '+n+' (standard '+p+')', scT:k=>'Score, last '+k+' pay periods', scPass:p=>'standard '+p, scBelow:'Below standard', scNow:'now', scNone:'none', until:h=>'until '+h, todayHead:'Today', othersNow:'Others', wk:{OT:'Overtime now',OT_WAIT:'OT waiting',PAST_SHORT:'Past end',PAST:m=>m+' min past end', otNow:(p,m)=>'OT +'+p+' min · '+(m?'approved '+m+' min':'approved until check-out'), otOver:m=>m+' min over approved', afterEnd:(e,p)=>'End '+e+' · +'+p+' min', otOk:m=>'OT approved'+(m?' ('+m+' min)':'')}, since:h=>'since '+h, lateBy:m=>m+' min late',
     todoTitle:'To do', news:'News', older:n=>'Show '+n+' older', grpN:n=>n+' break updates', lastAt:x=>'last '+x, badN:n=>n+' late / not back', open:'Open',
-    chips:{ALL:'All',BRK:'Break',OT:'Overtime',NC:'Check-out',PIN:'PIN'},
+    chips:{ALL:'All',BRK:'Break',OT:'Overtime',NC:'Check-out',EVAL:'Evaluation',PIN:'PIN'},
     pushTitle:'Phone alerts', pushSub:'Only the kinds turned on ring your phone. All of them stay here in Alerts.',
     pk:{OT_REQUEST:'Overtime request',NO_CHECKOUT:'No check-out',BREAK_LATE:'Not back from break',BREAK_BACK_LATE:'Back late',BREAK_BACK:'Back on time'},
     undo:'Undo', undone:'Undone', undoLate:'Too late to undo. Change it below.',
     backHome:'Home', backStats:'Stats',
-    sumWork:'Days', sumOt2:'OT', sumBrk:'Break', sumEval:'Points',
+    sumWork:'Days', sumOt2:'OT', sumBrk:'Break', sumEval:'This month',
     fT:{issue:'Days to check',all:'All days',ot:'Overtime days',late:'Late days',brk:'Break issue days',eval:'Evaluation days'},
     more:'Show more', allDates:'Show all days', issueOnly:'Show days to check only', noDays:'No days',
     attHead:'In / out', brkHead:'Break', otHead:'Overtime', evHead:'Evaluation',
@@ -351,7 +368,7 @@ const hmTxt = m => t('hm')(m);
 const wdTxt = d => t('wd')[new Date(d + 'T00:00:00Z').getUTCDay()];
 
 /* ---------- 로그인 ---------- */
-function showLogin(){ token = ''; localStorage.removeItem('ownerToken'); localStorage.removeItem('ownerHomeCache'); home = null;
+function showLogin(){ token = ''; localStorage.removeItem('ownerToken'); localStorage.removeItem('ownerHomeCache'); localStorage.removeItem('ownerEvalFlags'); evFlags = null; home = null;
   ['hdr','appView','navBar'].forEach(i => $(i).classList.add('hidden')); $('loginView').classList.remove('hidden'); }
 async function login(){
   $('lErr').textContent = '';
@@ -369,7 +386,7 @@ let home = null;
 async function refresh(){
   // 12/22: 마지막으로 받은 화면을 먼저 바로 보여 주고(저장해 둔 것), 새 자료는 뒤에서 받아 바꿈
   if (!home) { try { const c = JSON.parse(localStorage.getItem('ownerHomeCache') || 'null'); if (c && c.token === token) { home = c.home; render(); } } catch (e) {} }
-  try { home = await api('ownerHome', token); render(); openDeepLink();
+  try { home = await api('ownerHome', token); render(); openDeepLink(); loadEvalFlags(false);
         try { localStorage.setItem('ownerHomeCache', JSON.stringify({ token: token, home: home })); } catch (e) {} }
   catch (e) { if (token) toast(e.message); }
 }
@@ -385,8 +402,14 @@ function buildTodos(){
     open: () => { $('sheetBox').innerHTML = (m.kind === 'MISS' ? missHtml(m) : shortHtml(m)) + `<button class="no wide" onclick="closeSheet()">${esc(t('close'))}</button>`; $('sheet').classList.remove('hidden'); } }));
   (h.missed || []).forEach(m => L.push({ k: 'MISSED', name: m.name, wd: m.workDate, sub: t('stayed')(m.plannedEnd, m.lastOut, m.afterEndMinutes), card: 'missCard',
     open: () => acceptMissed(m.employeeId, m.workDate, m.afterEndMinutes) }));
+  // v1.0.14: 평가 점수가 기준 미만이 된 직원 — 회차마다 한 번 (눌러서 직원 화면을 열면 사라짐)
+  const ev = evFlags && evFlags.v, seen = evLowSeen(), cp = ev && ev.periods ? ev.periods[ev.periods.length - 1].from : '';
+  if (ev && ev.scores) (h.staff || []).forEach(s => { const sc = ev.scores[s.employeeId], key = s.employeeId + '|' + cp;
+    if (sc && sc.below && seen.indexOf(key) < 0) L.push({ k: 'EVAL', name: s.name, wd: '', sub: t('evLow')(sc.score, ev.pass, ev.n),
+      open: () => { localStorage.setItem('evalLowSeen', JSON.stringify(seen.concat([key]).slice(-200))); openEval(s.employeeId); } }); });
   todoItems = L;
 }
+function evLowSeen(){ try { return JSON.parse(localStorage.getItem('evalLowSeen') || '[]'); } catch (e) { return []; } }
 function render(){
   if (!home) return;
   buildTodos();
@@ -415,45 +438,64 @@ function render(){
       <small>${esc(m.workDate.slice(5))} · ${esc(t('stayed')(m.plannedEnd, m.lastOut, m.afterEndMinutes))}</small></div>
       <button class="small" onclick="acceptMissed('${esc(m.employeeId)}','${esc(m.workDate)}',${Number(m.afterEndMinutes)})">${t('accept')}</button></div>`).join('');
   // 오늘 출근 현황: 휴식 중인 직원을 위에 모아 복귀 시각과 함께 (늦으면 빨간색 'n분 늦음')
-  const onBrk = home.staff.filter(s => s.state === 'BREAK').sort((a, b) => (b.overdue || 0) - (a.overdue || 0)), rest = home.staff.filter(s => s.state !== 'BREAK');
-  const brkHtml = onBrk.map(s => `<div class="row tap brk${s.overdue ? ' over' : ''}" data-emp="${esc(s.employeeId)}"><div class="n"><b>☕ ${esc(s.name)}</b>
-      <small>${esc([s.breakSince ? t('since')(s.breakSince) : '', s.backBy ? t('backBy')(s.backBy) : ''].filter(String).join(' · '))}</small>${brkLine(s.breaks, true)}</div>
-      ${s.overdue ? `<span class="pill late" style="font-size:14px;font-weight:800">${esc(t('lateBy')(s.overdue))}</span>` : `<span class="pill meal">${esc(t('state').BREAK)}</span>`}</div>`).join('');
-  $('staffList').innerHTML = (onBrk.length ? `<div class="subh">${esc(t('onBreakNow'))}</div>` + brkHtml + (rest.length ? '<div class="subh" style="margin-top:14px">' + esc(t('othersNow')) + '</div>' : '') : '')
-    + rest.map(s => `<div class="row tap" data-emp="${esc(s.employeeId)}"><div class="n"><b>${esc(s.name)}</b>
-      <small>${s.plannedStart ? esc(s.plannedStart + '–' + s.plannedEnd) : ''}${s.otherTime ? ' · ' + t('other') : ''}${s.firstIn ? ' · ' + esc(t('inSince')(s.firstIn)) : ''}</small>${otLine(s)}${brkLine(s.breaks)}</div>
-      ${s.lateMinutes ? `<span class="pill late">${esc(t('lateBadge')(s.lateMinutes))}</span>` : ''}
-      ${workPill(s)}<span class="chev">›</span></div>`).join('')
+  // v1.0.13 (12/22 사용자): 직원 한 명 = 한 줄 (이름 · 지각 · 상태 하나 · 짧은 값). 자세한 것은 누르면 나오는 직원 화면 맨 위 '오늘'에
+  $('staffList').innerHTML = home.staff.slice().sort((a, b) => staffRank(a) - staffRank(b) || String(a.name).localeCompare(String(b.name)))
+    .map(s => `<div class="srow tap" role="button" data-emp="${esc(s.employeeId)}"${evBarAttr(s)}><b class="sn">${esc(s.name)}</b>
+      ${s.lateMinutes ? `<span class="pill late sm">${esc(t('lateShort'))}</span>` : ''}${workPill(s)}${staffVal(s)}<span class="chev">›</span></div>`).join('')
     || `<p class="muted">${t('none')}</p>`;
   renderAlerts();
 }
-// v1.0.10 (12/22 사용자): 근무 상태 — 예정 퇴근 전 '근무 중'(초록) / 지났고 연장 승인 '연장 근무 중'(분홍) / 요청 대기 '연장 승인 대기' / 요청 없음·거절 '예정 퇴근 n분 지남'(주황)
+// 근무 상태 (v1.0.10): 예정 퇴근 전 '근무 중'(초록) / 지났고 연장 승인 '연장 근무 중'(분홍) / 요청 대기 '연장 승인 대기' / 요청 없음·거절 '예정 퇴근 지남'(주황). 휴식 중이면 휴식 먼저
+// 확인이 필요한 직원이 위로: 휴식 늦음 → 예정 퇴근 지남 → 연장 승인 대기 → 연장 근무 중 → 휴식 중 → 지각 출근 → 근무 중 → 미출근 → 퇴근
+// v1.0.14 (12/22 사용자): 평가 점수(시작 100 + 최근 3회차 합계)가 내려갈수록 줄 배경이 왼쪽부터 옅은 빨강으로 참.
+//   100점 = 빈칸, 기준(70) 미만 = 꽉 참. 점수 글자는 직원 화면에서 (읽어 주는 기능용 aria-label 에는 넣음)
+let evFlags = null;
+try { const c = JSON.parse(localStorage.getItem('ownerEvalFlags') || 'null'); if (c && c.token === token && c.v && c.v.scores) evFlags = c; } catch (e) {}
+function evFill(sc, v){
+  if (!sc || !v || !(v.start > v.pass)) return 0;
+  if (sc.score < v.pass) return 100;
+  return Math.max(0, Math.min(95, Math.round((v.start - sc.score) / (v.start - v.pass) * 100)));
+}
+function evBarAttr(s){
+  const v = evFlags && evFlags.v, sc = v && v.scores ? v.scores[s.employeeId] : null;
+  const parts = [s.name, s.lateMinutes ? t('lateShort') : '', staffStateTxt(s)];
+  const f = evFill(sc, v);
+  let style = '';
+  if (f) style = ` style="--ev:${f}%"`;
+  if (sc) parts.push(t('evAria')(sc.score, v.n));
+  return `${style} aria-label="${esc(parts.filter(Boolean).join(', '))}"`;
+}
+function staffStateTxt(s){ const d = document.createElement('div'); d.innerHTML = workPill(s) + ' ' + staffVal(s); return Array.from(d.children).map(x => x.textContent.trim()).filter(Boolean).join(', '); }
+// 뒤에서 따로 받음 (첫 화면을 늦추지 않게). 10분 안에 받은 것은 그대로, 평가를 넣거나 취소하면 바로 다시
+async function loadEvalFlags(force){
+  if (!token) return;
+  if (!force && evFlags && evFlags.token === token && Date.now() - evFlags.at < 600000) return;
+  try { const v = await api('ownerEvalFlags', token);
+        evFlags = { token: token, at: Date.now(), v: v }; localStorage.setItem('ownerEvalFlags', JSON.stringify(evFlags)); render(); } catch (e) {}
+}
+function staffRank(s){
+  if (s.state === 'BREAK') return s.overdue ? 0 : 4;
+  if (s.state === 'IN') return ({ PAST_END: 1, OT_WAIT: 2, OT: 3 })[s.work] || (s.lateMinutes ? 5 : 5.5);   // 지각한 직원은 근무 중 위
+  return s.state === 'NONE' ? 6 : 7;
+}
 function workPill(s){
-  if (s.state !== 'IN') return `<span class="pill ${({BREAK:'meal',OUT:'out'})[s.state] || ''}">${esc(t('state')[s.state] || s.state)}</span>`;
+  if (s.state === 'BREAK') return `<span class="pill meal">${esc(t('state').BREAK)}</span>`;
+  if (s.state !== 'IN') return `<span class="pill ${({OUT:'out'})[s.state] || ''}">${esc(t('state')[s.state] || s.state)}</span>`;
   if (s.work === 'OT') return `<span class="pill ot">${esc(t('wk').OT)}</span>`;
   if (s.work === 'OT_WAIT') return `<span class="pill warnp">${esc(t('wk').OT_WAIT)}</span>`;
-  if (s.work === 'PAST_END') return `<span class="pill past">${esc(t('wk').PAST(s.pastEnd))}</span>`;
+  if (s.work === 'PAST_END') return `<span class="pill past">${esc(t('wk').PAST_SHORT)}</span>`;
   return `<span class="pill in">${esc(t('state').IN)}</span>`;
 }
-function otLine(s){
-  if (s.state !== 'IN' && s.state !== 'BREAK') return '';
-  if (s.work === 'OT') { const over = s.otMinutes && s.pastEnd > s.otMinutes ? s.pastEnd - s.otMinutes : 0;
-    return `<small style="display:block;color:#A3385E">${esc(t('wk').otNow(s.pastEnd, s.otMinutes))}${over ? ` · <b style="color:var(--bad)">${esc(t('wk').otOver(over))}</b>` : ''}</small>`; }
-  if (s.work === 'OT_WAIT' || s.work === 'PAST_END') return `<small style="display:block;color:var(--warn)">${esc(t('wk').afterEnd(s.plannedEnd, s.pastEnd))}</small>`;
-  if (s.otStatus === 'APPROVED') return `<small style="display:block;color:var(--ok)">${esc(t('wk').otOk(s.otMinutes))}</small>`;
-  if (s.otStatus === 'PENDING') return `<small style="display:block;color:var(--warn)">${esc(t('wk').OT_WAIT)}</small>`;
-  return '';
+// 상태 옆 짧은 값 하나: 휴식 중 '15:35까지'(늦으면 빨간 'n분 늦음'), 연장·예정 퇴근 지남 '+35분'(승인 시간 넘으면 빨강)
+function staffVal(s){
+  let v = '', bad = false;
+  if (s.state === 'BREAK') { if (s.overdue) { v = t('lateBy')(s.overdue); bad = true; } else if (s.backBy) v = t('until')(s.backBy); }
+  else if (s.state === 'IN' && s.work && s.work !== 'IN') { v = '+' + t('min')(s.pastEnd); bad = s.work === 'OT' ? !!(s.otMinutes && s.pastEnd > s.otMinutes) : s.work === 'PAST_END'; }
+  return v ? `<span class="sv${bad ? ' bad' : ''}">${esc(v)}</span>` : '';
 }
 function goTodo(){
   if (!todoItems.length) return;
   const el = $(todoItems[0].card); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
-}
-// 오늘 휴식: 13:20–13:45 25분 · 14:30– (휴식 중) / 합계 25분 · 남은 35분 (넘으면 빨간 글씨 'n분 초과')
-function brkLine(b, onBreak){
-  if (!b || (!b.pieces.length && !b.open)) return '';
-  const ps = b.pieces.map(p => p[0] + '–' + p[1] + ' ' + t('min')(p[2])).concat(b.open && !onBreak ? [b.open + '– ' + t('onBreak')] : []).join(' · ');
-  const tot = t('brkTotal')(b.used) + (b.over ? ` · <span style="color:var(--bad)">${esc(t('brkOver')(b.over))}</span>` : ' · ' + esc(t('brkLeft')(b.left)));
-  return (ps ? `<small class="muted" style="display:block">${onBreak ? '' : '☕ '}${esc(ps)}</small>` : '') + `<small class="muted" style="display:block">${tot}</small>`;
 }
 function minOptions(o){
   const ch = (home && home.otChoices) || [30, 60, 90, 120];
@@ -483,7 +525,7 @@ function acceptMissed(emp, wd, after){
 }
 function closeSheet(){ $('sheet').classList.add('hidden'); }
 // 처리한 뒤: 첫 화면 새로 + 직원 화면이 열려 있으면 그 자리에서 새로
-function afterChange(){ refresh(); if (evNow && cur() === 'eval') openEval(evNow.employeeId, evNow.ym, true); }
+function afterChange(){ refresh(); loadEvalFlags(true); if (evNow && cur() === 'eval') openEval(evNow.employeeId, evNow.ym, true); }
 
 /* 짧은 근무일 휴식: 고르면 받을 시간 바로 보여 줌 */
 function shortHtml(m){
@@ -581,7 +623,7 @@ function openDeepLink(){
 }
 
 /* ---------- 알림 탭 (v1.0.10): 처리할 것 / 소식(종류별 거르기, 휴식은 직원·날짜로 묶기, 일주일 지난 것 접기) / 휴대폰 알림 켜고 끄기 ---------- */
-const NEWS_GROUP = { BREAK_BACK: 'BRK', BREAK_BACK_LATE: 'BRK', BREAK_LATE: 'BRK', OT_REQUEST: 'OT', NO_CHECKOUT: 'NC', MISSING_CHECKOUT: 'NC', PIN_CODE: 'PIN' };
+const NEWS_GROUP = { BREAK_BACK: 'BRK', BREAK_BACK_LATE: 'BRK', BREAK_LATE: 'BRK', OT_REQUEST: 'OT', NO_CHECKOUT: 'NC', MISSING_CHECKOUT: 'NC', PIN_CODE: 'PIN', EVAL_LOW: 'EVAL' };
 let newsFilter = 'ALL', newsOld = false; const newsOpen = new Set();
 const seenAt = () => localStorage.getItem('alertsSeenAt') || '';
 function markSeen(){ const a = (home && home.alerts) || []; if (a.length) localStorage.setItem('alertsSeenAt', String(a[0].sentAt)); $('navDot').classList.add('hidden'); }
@@ -658,8 +700,12 @@ let evNow = null, evFilter = 'issue', evShown = 7; const evOpen = new Set(), evC
 async function openEval(emp, ym, keep){
   try {
     const v = await api('ownerEval', token, emp, ym || curYm());
-    if (!keep) { evFilter = 'issue'; evShown = 7; evOpen.clear(); evCx.clear(); }
+    if (!keep) { evFilter = 'issue'; evShown = 7; evOpen.clear(); evCx.clear(); if (v.today) evOpen.add(v.today); }   // v1.0.13: 오늘은 펼친 채로 맨 위
     evNow = v;
+    if (evFlags && evFlags.v && v.score && v.employeeId) {   // 직원 화면에서 받은 점수로 첫 화면 막대도 맞춤
+      if (v.score.score < v.score.start) evFlags.v.scores[v.employeeId] = { score: v.score.score, below: v.score.below }; else delete evFlags.v.scores[v.employeeId];
+      try { localStorage.setItem('ownerEvalFlags', JSON.stringify(evFlags)); } catch (e) {}
+    }
     if (!keep && cur() !== 'eval') { pos[cur()] = window.scrollY; stack.push('eval'); showView('eval', false); }
     renderEval();
   } catch (e) { toast(e.message); }
@@ -691,10 +737,23 @@ function renderEval(){
   const S = v.summary;
   $('evSum').innerHTML = [[S.days, 'sumWork', 'all'], [S.otApproved, 'sumOt2', 'ot'], [S.late, 'sumLate', 'late'], [S.breakIssues || 0, 'sumBrk', 'brk'], [ptTxt(v.total), 'sumEval', 'eval']]
     .map(([n, k, f]) => `<div class="tile tap${evFilter === f ? ' sel' : ''}${(f === 'late' || f === 'brk') && +n ? ' warn' : ''}${f === 'eval' ? ' ' + ptCls(v.total) : ''}" data-f="${f}"><b${f === 'eval' && v.total < 0 ? ' style="color:var(--bad)"' : f === 'eval' && v.total > 0 ? ' style="color:var(--ok)"' : ''}>${esc(n)}</b><span>${esc(t(k))}</span></div>`).join('');
+  renderScore();
   renderDays();
+}
+// v1.0.14: 최근 3회차 점수 (보고 있는 달과 상관없이 오늘 기준) + 회차별 감점·가점
+function renderScore(){
+  const sc = evNow && evNow.score; if (!sc) { $('evScore').innerHTML = ''; return; }
+  const md = d => d.slice(5).replace('-', '/');
+  const rows = sc.periods.slice().reverse().map((p, i) => `<div class="pr"><span>${esc(md(p.from))}–${esc(md(p.to))}${i === 0 ? ' · ' + esc(t('scNow')) : ''}</span>
+    <b class="${ptCls(p.points)}">${p.count ? esc(ptTxt(p.points)) + (p.minus && p.plus ? ` <small class="muted">(${esc(ptTxt(p.minus))} ${esc(ptTxt(p.plus))})</small>` : '') : `<small class="muted">${esc(t('scNone'))}</small>`}</b></div>`).join('');
+  $('evScore').innerHTML = `<div class="sch"><span>${esc(t('scT')(sc.n))}</span><b class="${sc.below ? 'neg' : ''}">${esc(String(sc.score))}</b>
+    <small class="muted">/ ${esc(String(sc.start))} · ${esc(t('scPass')(sc.pass))}${sc.below ? ` · <span style="color:var(--bad)">${esc(t('scBelow'))}</span>` : ''}</small></div>
+    <div class="scbar" style="--ev:${evFill(sc, sc)}%"></div>${rows}`;
 }
 function renderDays(){
   const all = evDays(), list = all.filter(dayIs[evFilter] || dayIs.issue);
+  const td = all.find(d => d.date === evNow.today);
+  if (td && list.indexOf(td) < 0 && evFilter === 'issue') list.unshift(td);   // v1.0.13: 오늘은 문제가 없어도 맨 위에
   $('dayTitle').textContent = t('fT')[evFilter] + ' (' + list.length + ')';
   $('dayList').innerHTML = list.slice(0, evShown).map(dayHtml).join('') || `<p class="muted">${esc(t('noDays'))}</p>`;
   $('dayMore').classList.toggle('hidden', list.length <= evShown);
@@ -717,12 +776,16 @@ function dayTags(d){
 function dayHtml(d){
   const open = evOpen.has(d.date);
   const time = d.in ? d.in + '–' + (d.out || (d.noOut ? '?' : t('working2'))) : '';
-  return `<div class="day"><div class="dayh tap" data-day="${esc(d.date)}"><b>${esc(d.date.slice(5))} (${esc(wdTxt(d.date))})</b><span class="muted">${esc(time)}</span><span class="chev">${open ? '⌄' : '›'}</span></div>
+  const isToday = evNow && d.date === evNow.today;
+  return `<div class="day${isToday ? ' today' : ''}"><div class="dayh tap" data-day="${esc(d.date)}"><b>${isToday ? esc(t('todayHead')) + ' · ' : ''}${esc(d.date.slice(5))} (${esc(wdTxt(d.date))})</b><span class="muted">${esc(time)}</span><span class="chev">${open ? '⌄' : '›'}</span></div>
     <div class="tags" data-day="${esc(d.date)}">${dayTags(d)}</div>${open ? `<div class="dayb">${dayBody(d)}</div>` : ''}</div>`;
 }
 function dayBody(d){
   const emp = evNow.employeeId, ed = d.editable !== false, out = [], b = d.brk;
   const A = (act, label, cls) => `<button class="${cls || ''}" data-act="${act}" data-wd="${esc(d.date)}">${esc(label)}</button>`;
+  // v1.0.13: 오늘은 지금 상태(첫 화면과 같은 표시)를 맨 위에
+  const now_ = d.date === evNow.today && home && (home.staff || []).find(x => x.employeeId === emp);
+  if (now_) out.push(`<div class="sec" style="display:flex;align-items:center;gap:6px">${now_.lateMinutes ? `<span class="pill late sm">${esc(t('lateShort'))}</span>` : ''}${workPill(now_)}${staffVal(now_)}</div>`);
   // 출퇴근
   if (d.in) {
     const nc = d.noOut && ((home && home.noCheckout) || []).some(x => x.employeeId === emp && x.workDate === d.date);
@@ -747,7 +810,8 @@ function dayBody(d){
       if (ed) acts = b.choice ? A(b.choice === 'FREE' ? 'hour' : 'free', b.choice === 'FREE' ? t('mealDeduct')(hmTxt(b.total)) : t('mealFree'))
                               : A('hour', t('mealDeduct')(hmTxt(b.total)), 'yes') + A('free', t('mealFree'));
     }
-    const tot = (b.pieces.length || b.open) ? t('brkTotal')(b.used) + (b.over ? ` · <span class="st bad">${esc(t('brkOver')(b.over))}</span>` : '') : (b.miss || b.short ? '' : esc(t('noBrk')));
+    const left = d.date === evNow.today && !b.miss && !b.over ? ' · ' + esc(t('brkLeft')(Math.max(0, (b.total || 60) - b.used))) : '';
+    const tot = (b.pieces.length || b.open) ? t('brkTotal')(b.used) + (b.over ? ` · <span class="st bad">${esc(t('brkOver')(b.over))}</span>` : left) : (b.miss || b.short ? '' : esc(t('noBrk')));
     if (ps || tot || st) out.push(`<div class="sec"><b>${esc(t('brkHead'))}</b>${ps ? esc(ps) + '<br>' : ''}${tot ? `<small class="muted">${tot}</small><br>` : ''}${st}${acts ? `<div class="acts">${acts}</div>` : ''}</div>`);
   }
   // 연장
@@ -799,22 +863,114 @@ async function pinCode(reset){
     $('sheet').classList.remove('hidden');
   } catch (e) { toast(e.message); }
 }
-function addEvalSheet(){
-  const v = evNow; let pick = '';
+// v1.0.14 (12/22 사용자 "위아래 화살표로 점수를 높이거나 낮추게"): 항목을 고르면 기본 점수가 크게 보이고, 화살표로 범위 안에서 1점씩 (길게 누르면 빨리)
+const lvTxt = it => t('itRange')(ptTxt(it.points), ptTxt(it.hi < 0 ? it.hi : it.lo), ptTxt(it.hi < 0 ? it.lo : it.hi));
+function holdRepeat(btn, fn){   // 누르면 한 번, 길게 누르면 0.4초 뒤부터 빠르게
+  let t1 = null, t2 = null;
+  const stop = () => { clearTimeout(t1); clearInterval(t2); t1 = t2 = null; };
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); fn(); stop(); t1 = setTimeout(() => t2 = setInterval(fn, 110), 400); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(k => btn.addEventListener(k, stop));
+  btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+}
+function addEvalSheet(keepDate, keepText){
+  const v = evNow; let pick = null, pts = 0;
   const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
   $('sheetBox').innerHTML = `<div class="big">${esc(v.name)}</div><p class="muted">${esc(t('pickItem'))}</p>
     <div class="items">${v.evalItems.map((it, i) => `<button class="${ptCls(it.points)}" data-i="${i}">${esc(it.name)}<br><b>${esc(ptTxt(it.points))}</b></button>`).join('')}</div>
-    <input type="date" id="evDate" max="${today}" value="${today}">
-    <textarea id="evText" maxlength="300" placeholder="${esc(t('whatHappened'))}"></textarea>
+    <div id="stepBox" class="step hidden"></div>
+    <button class="no wide" id="itEdit" style="min-height:40px;font-size:14px">${esc(t('itEdit'))}</button>
+    <input type="date" id="evDate" max="${today}" value="${esc(keepDate || today)}">
+    <textarea id="evText" maxlength="300" placeholder="${esc(t('whatHappened'))}">${esc(keepText || '')}</textarea>
     <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="evGo">${esc(t('save'))}</button></div>`;
+  const paintStep = () => {
+    const neg = pick.points < 0, up = neg ? pts < pick.hi : pts < pick.hi, dn = pts > pick.lo;
+    $('stNum').textContent = ptTxt(pts); $('stNum').className = 'num ' + ptCls(pts);
+    $('stUp').disabled = !up; $('stDn').disabled = !dn;
+    $('stBase').textContent = pts === pick.points ? t('stBase')(ptTxt(pick.points)) : t('stChanged')(ptTxt(pick.points));
+    $('stNum').setAttribute('aria-label', t('stAria')(ptTxt(pts)));
+  };
   $('sheetBox').querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
-    pick = v.evalItems[+b.dataset.i].name; $('sheetBox').querySelectorAll('[data-i]').forEach(x => x.classList.toggle('sel', x === b)); });
+    pick = v.evalItems[+b.dataset.i]; pts = pick.points;
+    $('sheetBox').querySelectorAll('[data-i]').forEach(x => x.classList.toggle('sel', x === b));
+    const neg = pick.points < 0, box = $('stepBox');
+    box.classList.toggle('hidden', pick.lo === pick.hi);
+    // 감점: ▲ = 더 작게 감점(0 쪽, 범위 끝에서 멈춤) / ▼ = 더 크게 감점.  가점: ▲ = 더 많이 / ▼ = 더 적게 (0 쪽에서 멈춤)
+    box.innerHTML = `<button class="arr" id="stUp" aria-label="${esc(neg ? t('stLess') : t('stMoreP'))}">▲<small>${esc(neg ? t('stLess') : t('stMoreP'))}</small></button>
+      <div class="mid"><div class="num" id="stNum" role="status"></div><small class="muted" id="stBase"></small><small class="muted">${esc(t('stRange')(ptTxt(neg ? pick.hi : pick.lo), ptTxt(neg ? pick.lo : pick.hi)))}</small></div>
+      <button class="arr" id="stDn" aria-label="${esc(neg ? t('stMore') : t('stLessP'))}">▼<small>${esc(neg ? t('stMore') : t('stLessP'))}</small></button>`;
+    holdRepeat($('stUp'), () => { if (pts < pick.hi) { pts++; paintStep(); } });
+    holdRepeat($('stDn'), () => { if (pts > pick.lo) { pts--; paintStep(); } });
+    paintStep();
+  });
+  $('itEdit').onclick = () => { const d0 = $('evDate').value, t0 = $('evText').value; itemsSheet(() => addEvalSheet(d0, t0)); };   // 적던 날짜·내용은 그대로
   $('sheet').classList.remove('hidden');
   $('evGo').onclick = async () => {
     if (!pick) return toast(t('needItem')); if ($('evText').value.trim().length < 2) return toast(t('needNote'));
-    try { await api('ownerAddEval', token, v.employeeId, $('evDate').value, pick, $('evText').value.trim()); closeSheet(); toast(t('saved') + ' ✓'); openEval(v.employeeId, v.ym, true); }
+    try { await api('ownerAddEval', token, v.employeeId, $('evDate').value, pick.name, $('evText').value.trim(), pts); closeSheet(); toast(t('saved') + ' ✓'); openEval(v.employeeId, v.ym, true); loadEvalFlags(true); }
     catch (e) { toast(e.message); }
   };
+}
+// v1.0.14: 평가 항목 관리 — 추가·고치기·숨기기 + 자동 항목 점수. 점수를 바꿔도 이미 넣은 평가는 그대로 (바꾼 뒤부터)
+let itemsBack = null, itemsNow = null;
+async function itemsSheet(back){
+  if (back) itemsBack = back;
+  try { itemsNow = await api('ownerEvalItems', token, 'list'); } catch (e) { return toast(e.message); }
+  const L = itemsNow, shown = L.items.filter(x => !x.hidden), hid = L.items.filter(x => x.hidden);
+  const row = (it, i) => `<div class="row"><div class="n"><b>${esc(it.name)}</b><small>${esc(lvTxt(it))}</small></div>
+    ${it.hidden ? `<button class="mini" data-show="${i}">${esc(t('itShow'))}</button>` : `<button class="mini" data-ed="${i}">${esc(t('itFix'))}</button><button class="mini no" data-hide="${i}">${esc(t('itHide'))}</button>`}</div>`;
+  const autoOpts = p => [0, -1, -2, -3, -5, -10].map(n => `<option value="${n}"${n === p ? ' selected' : ''}>${n === 0 ? esc(t('itOff')) : n}</option>`).join('') + ([0, -1, -2, -3, -5, -10].indexOf(p) < 0 ? `<option value="${p}" selected>${p}</option>` : '');
+  $('sheetBox').innerHTML = `<div class="big">${esc(t('itTitle'))}</div><p class="muted">${esc(t('itNote'))}</p>
+    ${shown.map(it => row(it, L.items.indexOf(it))).join('')}
+    <button class="yes wide" id="itAdd">+ ${esc(t('itAdd'))}</button>
+    ${hid.length ? `<p class="muted" style="margin-top:14px">${esc(t('itHidden'))}</p>${hid.map(it => row(it, L.items.indexOf(it))).join('')}` : ''}
+    <p class="muted" style="margin-top:14px"><b>${esc(t('itAuto'))}</b></p>
+    ${L.auto.map(a => `<div class="row"><div class="n"><b>${esc(t('autoItem')[a.key] || a.key)}</b></div><select data-auto="${esc(a.key)}" style="max-width:110px">${autoOpts(a.points)}</select></div>`).join('')}
+    <button class="no wide" id="itClose">${esc(t('close'))}</button>`;
+  const box = $('sheetBox');
+  box.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => itemEditSheet(L.items[+b.dataset.ed]));
+  box.querySelectorAll('[data-hide],[data-show]').forEach(b => b.onclick = async () => {
+    const it = L.items[+(b.dataset.hide || b.dataset.show)];
+    try { await api('ownerEvalItems', token, b.dataset.hide ? 'hide' : 'show', { name: it.name }); toast(t('saved') + ' ✓'); itemsSheet(); } catch (e) { toast(e.message); } });
+  box.querySelectorAll('[data-auto]').forEach(sel => sel.onchange = async () => {
+    try { await api('ownerEvalItems', token, 'auto', { key: sel.dataset.auto, points: +sel.value }); toast(t('saved') + ' ✓'); loadEvalFlags(true); } catch (e) { toast(e.message); itemsSheet(); } });
+  $('itAdd').onclick = () => itemEditSheet(null);
+  $('itClose').onclick = async () => { closeSheet(); if (evNow) { await openEval(evNow.employeeId, evNow.ym, true); if (itemsBack) itemsBack(); } itemsBack = null; };
+  $('sheet').classList.remove('hidden');
+}
+// 항목 추가·고치기: 감점/가점 · 기본 점수 · 범위(가장 약하게 ~ 가장 세게)
+function itemEditSheet(it){
+  const MAG = [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50];
+  let neg = it ? it.points < 0 : true;
+  let base = it ? Math.abs(it.points) : 5, weak = it ? Math.min(Math.abs(it.lo), Math.abs(it.hi)) : 1, strong = it ? Math.max(Math.abs(it.lo), Math.abs(it.hi)) : 10;
+  const opts = (cur, minV, maxV) => MAG.concat(MAG.indexOf(cur) < 0 ? [cur] : []).sort((a, b) => a - b).filter(n => n >= minV && n <= maxV)
+    .map(n => `<option value="${n}"${n === cur ? ' selected' : ''}>${neg ? '-' : '+'}${n}</option>`).join('');
+  const draw = () => {
+    weak = Math.min(weak, base); strong = Math.max(strong, base);
+    $('itSign').querySelectorAll('button').forEach(b => b.classList.toggle('sel', (b.dataset.s === 'neg') === neg));
+    $('itBase').innerHTML = opts(base, 1, 50); $('itWeak').innerHTML = opts(weak, 1, base); $('itStrong').innerHTML = opts(strong, base, 50);
+    $('itPrev').textContent = t('itRange')((neg ? '-' : '+') + base, (neg ? '-' : '+') + weak, (neg ? '-' : '+') + strong);
+  };
+  $('sheetBox').innerHTML = `<div class="big">${esc(it ? t('itFix') : t('itAdd'))}</div>
+    <input id="itName" maxlength="40" value="${esc(it ? it.name : '')}" placeholder="${esc(t('itNameP'))}">
+    <div class="items" id="itSign" style="margin-top:8px"><button data-s="neg" class="neg">${esc(t('itNeg'))}</button><button data-s="pos" class="pos">${esc(t('itPos'))}</button></div>
+    <div class="row"><div class="n"><b>${esc(t('itBaseL'))}</b></div><select id="itBase" style="max-width:110px;margin:0"></select></div>
+    <div class="row"><div class="n"><b>${esc(t('itWeakL'))}</b><small>${esc(t('itWeakS'))}</small></div><select id="itWeak" style="max-width:110px;margin:0"></select></div>
+    <div class="row"><div class="n"><b>${esc(t('itStrongL'))}</b><small>${esc(t('itStrongS'))}</small></div><select id="itStrong" style="max-width:110px;margin:0"></select></div>
+    <p class="muted" id="itPrev" style="margin:8px 0 0"></p>
+    <p class="muted" style="font-size:12px">${esc(t('itNote'))}</p>
+    <div class="btns"><button class="no" id="itCancel">✕</button><button class="yes" id="itSave">${esc(t('save'))}</button></div>`;
+  $('itSign').querySelectorAll('button').forEach(b => b.onclick = () => { neg = b.dataset.s === 'neg'; if (!it) { base = neg ? 5 : 1; weak = 1; strong = neg ? 10 : 5; } draw(); });
+  $('itBase').onchange = () => { base = +$('itBase').value; draw(); };
+  $('itWeak').onchange = () => { weak = +$('itWeak').value; draw(); };
+  $('itStrong').onchange = () => { strong = +$('itStrong').value; draw(); };
+  draw();
+  $('itCancel').onclick = () => itemsSheet();
+  $('itSave').onclick = async () => {
+    const sg = neg ? -1 : 1, p = sg * base, a = sg * weak, b = sg * strong;
+    try { await api('ownerEvalItems', token, 'save', { name: $('itName').value.trim(), oldName: it ? it.name : '', points: p, lo: Math.min(a, b), hi: Math.max(a, b) });
+          toast(t('saved') + ' ✓'); itemsSheet(); } catch (e) { toast(e.message); }
+  };
+  $('sheet').classList.remove('hidden');
 }
 function removeEvalSheet(id){
   const v = evNow;
@@ -823,7 +979,7 @@ function removeEvalSheet(id){
   $('sheet').classList.remove('hidden');
   $('rmGo').onclick = async () => {
     if ($('rmText').value.trim().length < 2) return toast(t('needNote'));
-    try { await api('ownerCancelEval', token, v.employeeId, id, $('rmText').value.trim()); closeSheet(); toast(t('saved') + ' ✓'); openEval(v.employeeId, v.ym, true); }
+    try { await api('ownerCancelEval', token, v.employeeId, id, $('rmText').value.trim()); closeSheet(); toast(t('saved') + ' ✓'); openEval(v.employeeId, v.ym, true); loadEvalFlags(true); }
     catch (e) { toast(e.message); }
   };
 }
