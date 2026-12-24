@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 업체 관리자 앱 버전 v1.0.14 (2026-12-22) — 이 줄이 보이면 새 파일이에요 -->
+<!-- 업체 관리자 앱 버전 v1.0.17 (2026-12-22) — 이 줄이 보이면 새 파일이에요 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -114,6 +114,14 @@ button:active{filter:brightness(.92)}
 .srow .sn{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .srow .pill{box-shadow:0 0 0 1.5px #FFFCF5}.pill.sm{font-size:11px;padding:3px 7px}
 .sv{font-size:13px;color:var(--muted);white-space:nowrap;font-weight:700}.sv.bad{color:var(--bad)}
+.pay{margin-top:12px;background:#F3F7EF;border:1px solid #D5E3CC;border-radius:16px;padding:12px 14px}.pay.hidden{display:none}
+.pay .ph{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pay .ph span{font-size:14px;color:var(--muted)}.pay .ph b{font-size:32px;font-weight:800;color:#2F6B3A;letter-spacing:-.5px}
+.pay .pd{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}.pay .pb{display:flex;gap:8px;margin-top:10px}.pay .pb button{flex:1;min-height:48px;font-size:16px}
+.pay .pl{font-size:13px;margin-top:8px;border-top:1px solid #D5E3CC;padding-top:6px}.pay .pl div{display:flex;justify-content:space-between;align-items:center;padding:3px 0}
+.tg{display:grid;grid-template-columns:88px 1fr 1fr;gap:6px 8px;align-items:center;margin-top:10px}.tg label{font-size:14px;color:var(--muted)}
+.tg input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:20px;text-align:center;background:#fff;font-variant-numeric:tabular-nums}
+.tg input.one{grid-column:span 2}.tg .x{grid-column:span 3;font-size:12px;color:var(--muted)}
+input.amt{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:28px;text-align:center;margin-top:10px;background:#fff}
 .evsc{margin-top:10px;background:#FBF6EC;border-radius:12px;padding:10px 12px}.evsc:empty{display:none}
 .evsc .sch{display:flex;align-items:baseline;gap:8px}.evsc .sch span{flex:1;font-size:14px}.evsc .sch b{font-size:22px}.evsc .sch b.neg{color:var(--bad)}
 .evsc .scbar{height:8px;border-radius:6px;margin:8px 0 6px;background:#F1EADC;background-image:linear-gradient(90deg,var(--evbar) var(--ev,0%),transparent var(--ev,0%))}
@@ -123,6 +131,19 @@ button:active{filter:brightness(.92)}
 .step .arr small{font-size:11px;color:var(--muted);margin-top:2px}.step .arr:disabled{opacity:.35}
 .step .mid{flex:1;text-align:center;display:flex;flex-direction:column}.step .num{font-size:40px;font-weight:800;line-height:1.1}.step .num.neg{color:var(--bad)}.step .num.pos{color:var(--ok)}
 button.mini{min-height:36px;padding:0 12px;border-radius:10px;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);margin-left:4px}button.mini.no{color:var(--muted)}
+.fb{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:7;background:#FFF4D6;border-top:1px solid #E9D49B;padding:6px 10px}
+.fb.top{z-index:9;box-shadow:0 -4px 16px #0002}
+.fbr{display:flex;align-items:center;gap:6px}.fbt{font-size:12px;color:var(--warn);font-weight:700;white-space:nowrap}
+.fbk{flex:1;min-height:34px;border-radius:17px;border:1px solid #E2C67E;background:#fff;color:var(--ink);font-size:12.5px;padding:0 4px;white-space:nowrap}
+.fbk.sel{background:var(--gold);color:#fff;border-color:var(--gold)}
+.fbx{border:0;background:none;color:var(--muted);font-size:16px;min-width:32px;min-height:34px}
+#fbOpen{margin-top:6px}#fbText{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:15px;-webkit-user-select:text;user-select:text}
+#fbSend{min-height:40px;border-radius:10px;padding:0 14px;border:0;font-weight:700}
+.fbe{font-size:12px;color:var(--bad);margin-bottom:4px;word-break:break-all}
+body.fbon{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+.evhint{display:flex;align-items:center;gap:8px;margin-top:10px;padding:10px 12px;border-radius:12px;background:#FBF6EC;font-size:13.5px;line-height:1.4}
+.evhint span{flex:1}.evhint span::before{content:'';display:inline-block;width:22px;height:10px;border-radius:4px;margin-right:6px;vertical-align:middle;background:linear-gradient(90deg,var(--evbar) 60%,#F1EADC 60%)}
+.evinfo-row{display:flex;justify-content:flex-end}.evinfo{border:0;background:none;color:var(--muted);font-size:12.5px;padding:6px 2px 0;min-height:30px}
 </style>
 </head>
 <body>
@@ -148,6 +169,7 @@ button.mini{min-height:36px;padding:0 12px;border-radius:10px;font-size:13px;bor
     <div class="card" id="reqCard"><h2 data-t="waiting"></h2><div id="reqList"></div></div>
     <div class="card hidden" id="mealCard"><h2 data-t="mealTitle"></h2><p class="muted" data-t="mealSub"></p><div id="mealList"></div></div>
     <div class="card hidden" id="ncCard"><h2 data-t="ncTitle"></h2><p class="muted" data-t="ncSub"></p><div id="ncList"></div></div>
+    <div class="card hidden" id="pinCard"><div id="pinBox"></div></div>
     <div class="card" id="missCard"><h2 data-t="missed"></h2><p class="muted" data-t="missedSub"></p><div id="missList"></div></div>
     <div class="card">
       <h2 data-t="today"></h2>
@@ -157,7 +179,9 @@ button.mini{min-height:36px;padding:0 12px;border-radius:10px;font-size:13px;bor
         <div class="tile"><b id="cOut">0</b><span data-t="left"></span></div>
         <div class="tile warn"><b id="cLate">0</b><span data-t="late"></span></div>
       </div>
-      <div id="staffList" style="margin-top:10px"></div>
+      <div id="evHint" class="evhint hidden"><span id="evHintTx"></span><button class="mini" id="evHintOk" data-t="evHintOk"></button></div>
+      <div class="evinfo-row"><button class="evinfo hidden" id="evInfo" aria-label="막대 설명">ⓘ <span data-t="evInfoL"></span></button></div>
+      <div id="staffList" style="margin-top:6px"></div>
     </div>
   </section>
 
@@ -181,6 +205,7 @@ button.mini{min-height:36px;padding:0 12px;border-radius:10px;font-size:13px;bor
         <h2 id="evName" style="margin:0;flex:1"></h2>
         <button class="mbtn" onclick="evMonth(-1)" aria-label="prev">◀</button><b id="evYm" style="min-width:74px;text-align:center"></b><button class="mbtn" id="evNext" onclick="evMonth(1)" aria-label="next">▶</button>
       </div>
+      <div id="payBox" class="pay hidden"></div>
       <div class="tiles t5" style="margin-top:12px" id="evSum"></div>
       <div id="evScore" class="evsc"></div>
       <div style="display:flex;gap:8px;margin-top:12px">
@@ -189,7 +214,7 @@ button.mini{min-height:36px;padding:0 12px;border-radius:10px;font-size:13px;bor
       </div>
     </div>
     <div class="card">
-      <h2 id="dayTitle"></h2>
+      <div style="display:flex;align-items:center;gap:8px"><h2 id="dayTitle" style="flex:1"></h2><button id="dayAdd" class="small ghost hidden" style="min-height:40px" onclick="editDayPick()" data-t="dayAdd"></button></div>
       <div id="dayList"></div>
       <button id="dayMore" class="no wide hidden" onclick="evShown += 7; renderDays()" data-t="more"></button>
       <button id="dayAll" class="link" style="display:block;margin:8px auto 0" onclick="toggleAllDays()"></button>
@@ -202,7 +227,7 @@ button.mini{min-height:36px;padding:0 12px;border-radius:10px;font-size:13px;bor
     <div class="card"><h2 data-t="todoTitle"></h2><div id="todoList"></div></div>
     <div class="card"><h2 data-t="news"></h2><div class="chips" id="newsChips"></div><div id="newsList"></div></div>
     <div class="card"><h2 data-t="pushTitle"></h2><p class="muted" data-t="pushSub"></p><div id="pushPrefs"></div></div>
-    <div class="card"><button class="no" style="width:100%;min-height:48px;border-radius:12px" onclick="logout()" data-t="logout"></button><p class="muted" style="text-align:center;margin:10px 0 0">v1.0.14</p></div>
+    <div class="card"><button class="no" style="width:100%;min-height:48px;border-radius:12px" onclick="logout()" data-t="logout"></button><p class="muted" style="text-align:center;margin:10px 0 0">v1.0.17</p></div>
   </section>
 </main>
 
@@ -211,6 +236,17 @@ button.mini{min-height:36px;padding:0 12px;border-radius:10px;font-size:13px;bor
   <button data-p="stats" onclick="tab('stats')"><b>▤</b><span data-t="tStats"></span></button>
   <button data-p="alerts" onclick="tab('alerts')"><b>🔔</b><span data-t="tAlerts"></span><span id="navDot" class="ndot hidden"></span></button>
 </nav>
+<!-- v1.0.15 의견 창구: 늘 떠 있음 (접어도 다음 화면에서 다시) -->
+<div id="fb" class="fb hidden" role="region" aria-label="의견">
+  <div class="fbr"><span class="fbt" data-t="fbTitle"></span>
+    <button class="fbk" data-fk="BROKEN" data-t="fbBroken"></button><button class="fbk" data-fk="HARD" data-t="fbHard"></button><button class="fbk" data-fk="IDEA" data-t="fbIdea"></button>
+    <button class="fbx" id="fbFold" aria-label="접기">✕</button></div>
+  <div id="fbOpen" class="hidden">
+    <div id="fbErr" class="fbe hidden"></div>
+    <div class="fbr"><input id="fbText" maxlength="1000" autocomplete="off"><button class="yes" id="fbSend" data-t="fbSend"></button></div>
+    <small id="fbQ" class="muted"></small>
+  </div>
+</div>
 <div id="sheet" class="sheet hidden"><div class="box" id="sheetBox"></div></div>
 <div id="toast" class="toast hidden"></div>
 
@@ -258,12 +294,21 @@ const T = {
     ncOt:m=>'예정보다 '+m+'분 더 일했어요 → 저장하면 연장으로 인정돼요.', ncOtDone:'연장 인정', backExit:'한 번 더 누르면 종료돼요',
     pinHow:m=>'태블릿에서 이름을 누르고 [First-time PIN setup]에 이 코드를 넣으면 돼요. '+m+'분 동안 쓸 수 있어요.', close:'닫기',
     // v1.0.10
+    evHint:(n,p)=>'빨간 막대는 최근 '+n+'회차 평가 감점이에요. 꽉 차면 '+p+'점 미만이에요.', evHintOk:'알겠어요', evInfoL:'빨간 막대',
+    fbTitle:'의견', fbBroken:'안 돼요', fbHard:'불편해요', fbIdea:'있으면 좋겠어요', fbSend:'보내기', fbPh:'한 줄만 적어 주세요 (비워도 돼요)', fbErrTxt:'방금 난 오류:', fbThanks:'의견 고마워요. Groverse 가 확인할게요 ✓', fbSaved:'저장해 두었어요. 인터넷이 되면 보낼게요', fbQueued:n=>'보내지 못한 의견 '+n+'개 — 다음에 같이 보내요',
     todoN:n=>'처리할 일 '+n+'건', todoNone:'처리할 일이 없어요 ✓', tk:{OT:'연장 요청',NC:'퇴근 기록',BRK:'휴식 확인',SHORT:'휴식 고르기',MISSED:'요청 없이 더 일함',EVAL:'평가 점수'},
     onBreakNow:'지금 휴식 중', lateShort:'지각', evAria:(n,k)=>'최근 '+k+'회차 평가 점수 '+n+'점', evLow:(n,p,k)=>'최근 '+k+'회차 점수 '+n+'점 (기준 '+p+'점)', scT:k=>'최근 '+k+'회차 평가 점수', scPass:p=>'기준 '+p+'점', scBelow:'기준 미만', scNow:'지금 회차', scNone:'평가 없음', until:h=>h+'까지', todayHead:'오늘', othersNow:'다른 직원', wk:{OT:'연장 근무 중',OT_WAIT:'연장 승인 대기',PAST_SHORT:'예정 퇴근 지남',PAST:m=>'예정 퇴근 '+m+'분 지남', otNow:(p,m)=>'연장 +'+p+'분 · '+(m?'승인 '+m+'분':'승인: 퇴근할 때까지'), otOver:m=>'승인 시간 '+m+'분 넘음', afterEnd:(e,p)=>'예정 퇴근 '+e+' · +'+p+'분', otOk:m=>'연장 승인됨'+(m?' ('+m+'분)':'')}, since:h=>h+'부터', lateBy:m=>m+'분 늦음',
     todoTitle:'처리할 것', news:'소식', older:n=>'지난 소식 '+n+'개 보기', grpN:n=>'휴식 소식 '+n+'개', lastAt:x=>'마지막 '+x, badN:n=>'늦은·미복귀 '+n+'번', open:'열기',
     chips:{ALL:'전체',BRK:'휴식',OT:'연장',NC:'퇴근',EVAL:'평가',PIN:'PIN'},
     pushTitle:'휴대폰 알림', pushSub:'켜 둔 종류만 휴대폰에 울려요. 꺼 둔 것도 여기 [알림]에는 남아요.',
     pk:{OT_REQUEST:'연장 요청',NO_CHECKOUT:'퇴근 미기록',BREAK_LATE:'휴식 미복귀',BREAK_BACK_LATE:'늦게 복귀',BREAK_BACK:'제시간 복귀'},
+    pinOpenT:n=>'PIN이 없는 직원 '+n+'명', pinOpenBtn:'PIN 등록 열기 (30분)', pinOpenSub:'열면 30분 동안 이 직원들이 태블릿에서 등록코드 없이 PIN을 만들 수 있어요.', pinOpenOn:u=>'PIN 등록이 열려 있어요 · '+u+'까지', pinOpenOnSub:'태블릿에서 이름을 고르고 [처음 PIN 만들기]를 누르면 돼요. 이미 PIN이 있는 직원은 해당되지 않아요.', pinOpenClose:'지금 닫기', payT:'가불 가능', payRun:(n,a,b)=>n+'회차 '+a+'–'+b, payCalc:(e,g,d,bf,bd)=>'지금까지 번 급여 ₱'+e+(g?' − 이미 가불 ₱'+g:'')+(d?' − 예상 공제 ₱'+d:'')+(bf?' − 남겨 둘 '+bd+'일치 ₱'+bf:''),
+    payNote:'연장·수당은 빼고 계산한 대략의 금액이에요. 정확한 금액은 급여 계산 때 정해져요.', payGive:'가불 줬어요', payMissing:'Groverse 가 이 직원의 일급을 넣으면 가불 가능 금액이 보여요.',
+    payList:'이번 회차 가불', payCancel:'취소', payCancelQ:a=>'₱'+a+' 가불 기록을 취소할까요?', payAmt:'준 금액 (₱)', payDate:'준 날', payMemo:'메모 (선택)',
+    paySign:'가불은 건별 서식에 직원 서명을 받아 주세요.', payOver:'가불 가능 금액보다 많아요. 기록은 했어요.', payDays:n=>'근무 '+n+'일',
+    tEdit:'시각 고치기', tPlanned:'예정 출근', tIn:'출근', tOut:'퇴근', tBrk:'휴식', tBack:'복귀', tAddBrk:'+ 휴식 한 번 더', tHint:'숫자만 넣어도 돼요 (0905 → 09:05). 빈칸 = 그 기록 없음.',
+    tWhy:'고친 이유', tWhys:['기록을 잊음','잘못 누름','종이 근태표 보고 옮김','기타'], tSaved:n=>n?'시각을 고쳤어요 ('+n+'곳)':'바뀐 것이 없어요', tLocked:'급여 마감된 날짜라 고칠 수 없어요.',
+    dayAdd:'+ 날짜 골라 넣기', dayPick:'어느 날을 넣을까요?', loading:'불러오는 중…',
     undo:'되돌리기', undone:'되돌렸어요', undoLate:'되돌릴 수 없어요. 아래에서 바꿔 주세요.',
     backHome:'첫 화면', backStats:'통계',
     sumWork:'근무', sumOt2:'연장', sumBrk:'휴식 문제', sumEval:'이번 달 평가',
@@ -306,12 +351,21 @@ const T = {
     ncAsk:'Real check-out time', closeAt:h=>'Closing '+h, ncSug:'We filled in the earlier of scheduled end and closing time. Change it if different.',
     ncOt:m=>m+' min after scheduled end → saved as approved overtime.', ncOtDone:'OT approved', backExit:'Press back again to exit',
     pinHow:m=>'On the tablet, tap the name, then [First-time PIN setup] and enter this code. Valid for '+m+' min.', close:'Close',
+    evHint:(n,p)=>'The red bar shows evaluation minus points for the last '+n+' pay periods. Full = below '+p+' points.', evHintOk:'Got it', evInfoL:'Red bar',
+    fbTitle:'Feedback', fbBroken:'Not working', fbHard:'Hard to use', fbIdea:'Idea', fbSend:'Send', fbPh:'One line is enough (can be empty)', fbErrTxt:'Error just now:', fbThanks:'Thank you. Groverse will check ✓', fbSaved:'Saved. Will send when online', fbQueued:n=>n+' not sent yet — will send next time',
     todoN:n=>n+' to do', todoNone:'Nothing to do ✓', tk:{OT:'Overtime',NC:'Check-out',BRK:'Break check',SHORT:'Break choice',MISSED:'Stayed late',EVAL:'Evaluation'},
     onBreakNow:'On break now', lateShort:'Late', evAria:(n,k)=>'score for last '+k+' pay periods '+n, evLow:(n,p,k)=>'Last '+k+' periods: '+n+' (standard '+p+')', scT:k=>'Score, last '+k+' pay periods', scPass:p=>'standard '+p, scBelow:'Below standard', scNow:'now', scNone:'none', until:h=>'until '+h, todayHead:'Today', othersNow:'Others', wk:{OT:'Overtime now',OT_WAIT:'OT waiting',PAST_SHORT:'Past end',PAST:m=>m+' min past end', otNow:(p,m)=>'OT +'+p+' min · '+(m?'approved '+m+' min':'approved until check-out'), otOver:m=>m+' min over approved', afterEnd:(e,p)=>'End '+e+' · +'+p+' min', otOk:m=>'OT approved'+(m?' ('+m+' min)':'')}, since:h=>'since '+h, lateBy:m=>m+' min late',
     todoTitle:'To do', news:'News', older:n=>'Show '+n+' older', grpN:n=>n+' break updates', lastAt:x=>'last '+x, badN:n=>n+' late / not back', open:'Open',
     chips:{ALL:'All',BRK:'Break',OT:'Overtime',NC:'Check-out',EVAL:'Evaluation',PIN:'PIN'},
     pushTitle:'Phone alerts', pushSub:'Only the kinds turned on ring your phone. All of them stay here in Alerts.',
     pk:{OT_REQUEST:'Overtime request',NO_CHECKOUT:'No check-out',BREAK_LATE:'Not back from break',BREAK_BACK_LATE:'Back late',BREAK_BACK:'Back on time'},
+    pinOpenT:n=>n+' staff without a PIN', pinOpenBtn:'Open PIN setup (30 min)', pinOpenSub:'For 30 minutes these staff can make a PIN on the tablet without a code.', pinOpenOn:u=>'PIN setup is open · until '+u, pinOpenOnSub:'On the tablet: pick the name, then [First-time PIN setup]. Staff who already have a PIN are not affected.', pinOpenClose:'Close now', payT:'Advance available', payRun:(n,a,b)=>'Pay run '+n+' '+a+'–'+b, payCalc:(e,g,d,bf,bd)=>'Earned so far ₱'+e+(g?' − advances ₱'+g:'')+(d?' − expected deductions ₱'+d:'')+(bf?' − keep '+bd+' day ₱'+bf:''),
+    payNote:'Rough amount without overtime or allowances. The exact pay is set at payroll.', payGive:'Gave an advance', payMissing:'Shows once Groverse enters this employee\'s daily rate.',
+    payList:'Advances this pay run', payCancel:'Cancel', payCancelQ:a=>'Cancel the ₱'+a+' advance record?', payAmt:'Amount given (₱)', payDate:'Date', payMemo:'Note (optional)',
+    paySign:'Please get the employee\'s signature on the advance form each time.', payOver:'More than the available amount. Saved anyway.', payDays:n=>n+' days worked',
+    tEdit:'Fix times', tPlanned:'Planned start', tIn:'In', tOut:'Out', tBrk:'Break', tBack:'Back', tAddBrk:'+ another break', tHint:'Numbers are enough (0905 → 09:05). Empty = no record.',
+    tWhy:'Reason', tWhys:['Forgot to record','Pressed by mistake','Copied from the paper sheet','Other'], tSaved:n=>n?'Times fixed ('+n+')':'Nothing changed', tLocked:'This date is closed for payroll.',
+    dayAdd:'+ Add a day', dayPick:'Which day?', loading:'Loading…',
     undo:'Undo', undone:'Undone', undoLate:'Too late to undo. Change it below.',
     backHome:'Home', backStats:'Stats',
     sumWork:'Days', sumOt2:'OT', sumBrk:'Break', sumEval:'This month',
@@ -338,7 +392,7 @@ let token = localStorage.getItem('ownerToken') || '';
 async function api(fn, ...args){
   const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ fn, args }) });
   const out = await res.json();
-  if (!out.ok) { if (/LOGIN_REQUIRED/.test(out.message)) { showLogin(); } throw new Error(out.message.replace('LOGIN_REQUIRED: ', '')); }
+  if (!out.ok) { if (/LOGIN_REQUIRED/.test(out.message)) { showLogin(); } else fbOnError(fn, out.message); throw new Error(out.message.replace('LOGIN_REQUIRED: ', '')); }
   return out.data;
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -368,7 +422,7 @@ const hmTxt = m => t('hm')(m);
 const wdTxt = d => t('wd')[new Date(d + 'T00:00:00Z').getUTCDay()];
 
 /* ---------- 로그인 ---------- */
-function showLogin(){ token = ''; localStorage.removeItem('ownerToken'); localStorage.removeItem('ownerHomeCache'); localStorage.removeItem('ownerEvalFlags'); evFlags = null; home = null;
+function showLogin(){ setTimeout(fbPaint, 0); token = ''; localStorage.removeItem('ownerToken'); localStorage.removeItem('ownerHomeCache'); localStorage.removeItem('ownerEvalFlags'); evFlags = null; home = null;
   ['hdr','appView','navBar'].forEach(i => $(i).classList.add('hidden')); $('loginView').classList.remove('hidden'); }
 async function login(){
   $('lErr').textContent = '';
@@ -386,7 +440,7 @@ let home = null;
 async function refresh(){
   // 12/22: 마지막으로 받은 화면을 먼저 바로 보여 주고(저장해 둔 것), 새 자료는 뒤에서 받아 바꿈
   if (!home) { try { const c = JSON.parse(localStorage.getItem('ownerHomeCache') || 'null'); if (c && c.token === token) { home = c.home; render(); } } catch (e) {} }
-  try { home = await api('ownerHome', token); render(); openDeepLink(); loadEvalFlags(false);
+  try { home = await api('ownerHome', token); render(); openDeepLink(); loadEvalFlags(false); fbPaint(); fbFlush();
         try { localStorage.setItem('ownerHomeCache', JSON.stringify({ token: token, home: home })); } catch (e) {} }
   catch (e) { if (token) toast(e.message); }
 }
@@ -443,6 +497,8 @@ function render(){
     .map(s => `<div class="srow tap" role="button" data-emp="${esc(s.employeeId)}"${evBarAttr(s)}><b class="sn">${esc(s.name)}</b>
       ${s.lateMinutes ? `<span class="pill late sm">${esc(t('lateShort'))}</span>` : ''}${workPill(s)}${staffVal(s)}<span class="chev">›</span></div>`).join('')
     || `<p class="muted">${t('none')}</p>`;
+  renderPinOpen();
+  evHintPaint();
   renderAlerts();
 }
 // 근무 상태 (v1.0.10): 예정 퇴근 전 '근무 중'(초록) / 지났고 연장 승인 '연장 근무 중'(분홍) / 요청 대기 '연장 승인 대기' / 요청 없음·거절 '예정 퇴근 지남'(주황). 휴식 중이면 휴식 먼저
@@ -472,6 +528,14 @@ async function loadEvalFlags(force){
   if (!force && evFlags && evFlags.token === token && Date.now() - evFlags.at < 600000) return;
   try { const v = await api('ownerEvalFlags', token);
         evFlags = { token: token, at: Date.now(), v: v }; localStorage.setItem('ownerEvalFlags', JSON.stringify(evFlags)); render(); } catch (e) {}
+}
+// v1.0.15 (12/22 사용자 "빨간 막대가 뭔지 모를 수도"): 막대가 처음 보일 때 한 줄 안내 + [알겠어요] (이 휴대폰에서 한 번), 그 뒤엔 ⓘ 만
+function evHintText(){ const v = evFlags && evFlags.v; return v ? t('evHint')(v.n, v.pass) : ''; }
+function evHintPaint(){
+  const v = evFlags && evFlags.v, any = !!(v && v.scores && Object.keys(v.scores).length && v.start > v.pass);
+  const seen = localStorage.getItem('evHintOk') === '1';
+  $('evHint').classList.toggle('hidden', !any || seen); $('evInfo').classList.toggle('hidden', !any || !seen);
+  if (any) $('evHintTx').textContent = evHintText();
 }
 function staffRank(s){
   if (s.state === 'BREAK') return s.overdue ? 0 : 4;
@@ -524,8 +588,71 @@ function acceptMissed(emp, wd, after){
   $('mxGo').onclick = async () => { try { await api('ownerApproveLater', token, emp, wd, $('mx').value); closeSheet(); toast(t('saved') + ' ✓'); afterChange(); } catch (e) { toast(e.message); } };
 }
 function closeSheet(){ $('sheet').classList.add('hidden'); }
+/* ---------- v1.0.15 의견 창구 (12/22 사용자: 완성 전까지 늘 띄워 두고 바로 받기) ----------
+   종류 누르고 한 줄 → 보내기 (글은 비워도 됨). 화면·버전·시각·오류 문구를 같이 붙임 (PIN·번호·금액은 안 붙임).
+   못 보내면 휴대폰에 모아 두었다가 다음에 같이 보냄. 서버 설정 FEEDBACK_ON = N 이면 숨김 */
+const APP_VER = 'v1.0.17';
+let fbKind = '', fbFolded = false, fbLastErr = '';
+const fbQueue = () => { try { return JSON.parse(localStorage.getItem('fbQueue') || '[]'); } catch (e) { return []; } };
+const fbOnNow = () => !!token && !(home && home.feedbackOn === false) && localStorage.getItem('fbOff') !== '1';
+function fbPaint(){
+  const show = fbOnNow() && !fbFolded && !$('navBar').classList.contains('hidden');
+  $('fb').classList.toggle('hidden', !show); document.body.classList.toggle('fbon', show);
+  if (show) $('fb').style.bottom = $('navBar').offsetHeight + 'px';   // 메뉴 바로 위
+  document.querySelectorAll('.fbk').forEach(b => b.classList.toggle('sel', b.dataset.fk === fbKind));
+  const q = fbQueue().length; $('fbQ').textContent = q ? t('fbQueued')(q) : '';
+}
+function fbOpen(kind, err){
+  fbFolded = false; fbKind = kind || fbKind || 'BROKEN';
+  if (err) fbLastErr = err;
+  $('fbOpen').classList.remove('hidden'); $('fb').classList.toggle('top', !!err);
+  $('fbErr').textContent = fbLastErr ? t('fbErrTxt') + ' ' + fbLastErr : ''; $('fbErr').classList.toggle('hidden', !fbLastErr);
+  $('fbText').placeholder = t('fbPh'); fbPaint();
+}
+function fbClose(){ $('fbOpen').classList.add('hidden'); $('fb').classList.remove('top'); fbKind = ''; fbLastErr = ''; $('fbText').value = ''; fbPaint(); }
+function fbScreen(){ return cur() + ($('sheet').classList.contains('hidden') ? '' : ' + 창') + (lang === 'en' ? ' (EN)' : ''); }
+async function fbFlush(){
+  const q = fbQueue(); if (!q.length || !token) return;
+  try { const r = await fbPost(q); localStorage.setItem('fbQueue', JSON.stringify(fbQueue().slice(q.length))); if (r && r.on === false) home && (home.feedbackOn = false); }
+  catch (e) {} fbPaint();
+}
+// 의견 보내기는 오류 창이 다시 뜨지 않게 따로 부름
+async function fbPost(list){
+  const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ fn: 'sendFeedback', args: [{ token }, list] }) });
+  const out = await res.json(); if (!out.ok) throw new Error(out.message); return out.data;
+}
+async function fbSend(){
+  if (!fbKind) return;
+  const pad = n => String(n).padStart(2, '0'), d = new Date();
+  const item = { kind: fbKind, text: $('fbText').value.trim(), error: fbLastErr, screen: fbScreen(), version: APP_VER,
+                 at: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}` };
+  const q = fbQueue().concat([item]).slice(-50); localStorage.setItem('fbQueue', JSON.stringify(q));
+  fbClose();
+  try { await fbPost(q); localStorage.setItem('fbQueue', JSON.stringify(fbQueue().slice(q.length))); toast(t('fbThanks')); }
+  catch (e) { toast(t('fbSaved')); }
+  fbPaint();
+}
+// 예상 못 한 오류(한글 안내가 아닌 것)·화면 오류는 그 자리에서 의견 칸을 먼저 띄움
+function fbOnError(where, msg){
+  msg = String(msg || '').slice(0, 300); if (!msg || !token) return;
+  if (/[가-힣]/.test(msg) && !/^(TypeError|ReferenceError|Exception)/.test(msg)) return;   // 서버가 한글로 알려 준 것(입력 확인 등)은 띄우지 않음
+  if (fbOnNow()) fbOpen('BROKEN', where + ': ' + msg);
+}
+window.addEventListener('error', e => fbOnError('화면', e.message));
+window.addEventListener('unhandledrejection', e => fbOnError('화면', e.reason && (e.reason.message || e.reason)));
+window.addEventListener('online', fbFlush);
+document.addEventListener('click', e => {
+  if (e.target.closest('#evHintOk')) { localStorage.setItem('evHintOk', '1'); evHintPaint(); return; }
+  if (e.target.closest('#evInfo')) { const el = $('toast'); el.textContent = evHintText(); el.onclick = null; toastShow(6000); }
+});
+document.addEventListener('click', e => {
+  const k = e.target.closest('.fbk'); if (k) { fbOpen(k.dataset.fk); setTimeout(() => $('fbText').focus(), 50); return; }
+  if (e.target.closest('#fbFold')) { fbClose(); fbFolded = true; fbPaint(); return; }
+  if (e.target.closest('#fbSend')) fbSend();
+});
+document.addEventListener('keydown', e => { if (e.target && e.target.id === 'fbText' && e.key === 'Enter') { e.preventDefault(); fbSend(); } });
 // 처리한 뒤: 첫 화면 새로 + 직원 화면이 열려 있으면 그 자리에서 새로
-function afterChange(){ refresh(); loadEvalFlags(true); if (evNow && cur() === 'eval') openEval(evNow.employeeId, evNow.ym, true); }
+function afterChange(){ if (evNow) { Object.keys(evCache).forEach(k => { if (k.indexOf(evNow.employeeId + '|') === 0) delete evCache[k]; }); loadPay(evNow.employeeId); } refresh(); loadEvalFlags(true); if (evNow && cur() === 'eval') openEval(evNow.employeeId, evNow.ym, true); }
 
 /* 짧은 근무일 휴식: 고르면 받을 시간 바로 보여 줌 */
 function shortHtml(m){
@@ -697,16 +824,31 @@ document.addEventListener('click', e => { const r = e.target.closest('[data-emp-
 
 /* ---------- 직원 화면 (v1.0.10): 월 요약 + 날짜별 한 줄 ---------- */
 let evNow = null, evFilter = 'issue', evShown = 7; const evOpen = new Set(), evCx = new Set();
+const evCache = {}, payCache = {};   // v1.0.16 (12/22 "누른 뒤 느림"): 한 번 연 직원은 바로 보여 주고 뒤에서 새로 읽음
 async function openEval(emp, ym, keep){
+  ym = ym || curYm();
+  if (!keep) {
+    loadPay(emp);
+    const c = evCache[emp + '|' + ym];
+    if (c) { evFilter = 'issue'; evShown = 7; evOpen.clear(); evCx.clear(); if (c.today) evOpen.add(c.today); evNow = c;
+             if (cur() !== 'eval') { pos[cur()] = window.scrollY; stack.push('eval'); showView('eval', false); } renderEval(); keep = true; }
+    else {
+      evNow = null; const st = ((home && home.staff) || []).find(x => x.employeeId === emp);
+      $('evName').textContent = st ? st.employeeName : ''; $('evSum').innerHTML = ''; $('evScore').innerHTML = ''; $('dayTitle').textContent = '';
+      $('dayList').innerHTML = `<p class="muted">${esc(t('loading'))}</p>`; $('dayMore').classList.add('hidden');
+      if (cur() !== 'eval') { pos[cur()] = window.scrollY; stack.push('eval'); showView('eval', false); }
+    }
+  }
   try {
-    const v = await api('ownerEval', token, emp, ym || curYm());
-    if (!keep) { evFilter = 'issue'; evShown = 7; evOpen.clear(); evCx.clear(); if (v.today) evOpen.add(v.today); }   // v1.0.13: 오늘은 펼친 채로 맨 위
+    const v = await api('ownerEval', token, emp, ym);
+    evCache[emp + '|' + ym] = v;
+    if (!keep) { evFilter = 'issue'; evShown = 7; evOpen.clear(); evCx.clear(); if (v.today) evOpen.add(v.today); }
+    if (keep && evNow && evNow.employeeId !== v.employeeId && cur() === 'eval') return;
     evNow = v;
     if (evFlags && evFlags.v && v.score && v.employeeId) {   // 직원 화면에서 받은 점수로 첫 화면 막대도 맞춤
       if (v.score.score < v.score.start) evFlags.v.scores[v.employeeId] = { score: v.score.score, below: v.score.below }; else delete evFlags.v.scores[v.employeeId];
       try { localStorage.setItem('ownerEvalFlags', JSON.stringify(evFlags)); } catch (e) {}
     }
-    if (!keep && cur() !== 'eval') { pos[cur()] = window.scrollY; stack.push('eval'); showView('eval', false); }
     renderEval();
   } catch (e) { toast(e.message); }
 }
@@ -738,6 +880,8 @@ function renderEval(){
   $('evSum').innerHTML = [[S.days, 'sumWork', 'all'], [S.otApproved, 'sumOt2', 'ot'], [S.late, 'sumLate', 'late'], [S.breakIssues || 0, 'sumBrk', 'brk'], [ptTxt(v.total), 'sumEval', 'eval']]
     .map(([n, k, f]) => `<div class="tile tap${evFilter === f ? ' sel' : ''}${(f === 'late' || f === 'brk') && +n ? ' warn' : ''}${f === 'eval' ? ' ' + ptCls(v.total) : ''}" data-f="${f}"><b${f === 'eval' && v.total < 0 ? ' style="color:var(--bad)"' : f === 'eval' && v.total > 0 ? ' style="color:var(--ok)"' : ''}>${esc(n)}</b><span>${esc(t(k))}</span></div>`).join('');
   renderScore();
+  $('dayAdd').classList.toggle('hidden', !(home && home.timeEditOn));
+  renderPay();
   renderDays();
 }
 // v1.0.14: 최근 3회차 점수 (보고 있는 달과 상관없이 오늘 기준) + 회차별 감점·가점
@@ -791,8 +935,8 @@ function dayBody(d){
     const nc = d.noOut && ((home && home.noCheckout) || []).some(x => x.employeeId === emp && x.workDate === d.date);
     out.push(`<div class="sec"><b>${esc(t('attHead'))}</b>${esc(t('inAt')(d.in, d.plannedStart))}${d.late ? ` <span class="st bad">${esc(t('lateBadge')(d.late))}</span>` : ''}<br>
       ${d.out ? esc(t('outAt')(d.out, d.plannedEnd)) : d.noOut ? `<span class="st bad">${esc(t('noOutTxt'))}</span>` : esc(t('working2'))}
-      ${nc && ed ? `<div class="acts">${A('fixout', t('ncBtn'), 'yes')}</div>` : ''}</div>`);
-  }
+      ${(nc && ed) || (ed && home && home.timeEditOn) ? `<div class="acts">${nc && ed ? A('fixout', t('ncBtn'), 'yes') : ''}${ed && home && home.timeEditOn ? A('tedit', t('tEdit')) : ''}</div>` : ''}</div>`);
+  } else if (ed && home && home.timeEditOn) out.push(`<div class="sec"><b>${esc(t('attHead'))}</b><div class="acts">${A('tedit', t('tEdit'))}</div></div>`);
   // 휴식 (처리 상태 + 원래 기록)
   if (b) {
     const ps = (b.pieces || []).map(p => p[0] + '–' + p[1] + ' ' + t('min')(p[2])).concat(b.open ? [b.open + '– ' + t('onBreak')] : []).join(' · ');
@@ -842,11 +986,129 @@ document.addEventListener('click', e => {
   if (a && evNow) { const emp = evNow.employeeId, wd = a.dataset.wd, k = a.dataset.act;
     if (k === 'hour') mealPick(emp, wd, 'DEDUCT'); else if (k === 'free') mealPick(emp, wd, 'FREE'); else if (k === 'times') breakTimes(emp, wd);
     else if (k === 'fixout') fixOut(emp, wd);
+    else if (k === 'tedit') editDay(emp, wd);
     else if (k === 'accept') { const m = home.missed.find(x => x.employeeId === emp && x.workDate === wd); if (m) acceptMissed(emp, wd, m.afterEndMinutes); }
     else if (k === 'approve') { const o = home.pending.find(x => x.EmployeeID === emp && x.WorkDate === wd); if (o) { $('sheetBox').innerHTML = reqHtml(o, true); $('sheet').classList.remove('hidden'); } }
     return; }
   const dh = e.target.closest('[data-day]'); if (dh && evNow) { const k = dh.dataset.day; evOpen.has(k) ? evOpen.delete(k) : evOpen.add(k); renderDays(); }
 });
+/* ---------- v1.0.16 가불 가능 금액 (12/22 Daniel: 직원 화면 맨 위, PC 작업 없이 바로) ---------- */
+const peso = v => Number(v || 0).toLocaleString('en-PH', { maximumFractionDigits: 0 });
+async function loadPay(emp){
+  if (!home || home.advanceOn === false) { payCache[emp] = null; return renderPay(); }
+  try { payCache[emp] = await api('ownerPay', token, emp); } catch (e) { payCache[emp] = { err: e.message }; }
+  if (evNow && evNow.employeeId === emp) renderPay();
+}
+function renderPay(){
+  const box = $('payBox'), emp = evNow ? evNow.employeeId : '', p = payCache[emp];
+  if (!p || p.off || p.err || !home || home.advanceOn === false) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  const md = d => d.slice(5).replace('-', '/');
+  if (p.missing) { box.innerHTML = `<div class="ph"><span>${esc(t('payT'))}</span></div><div class="pd">${esc(t('payMissing'))}</div>`; return; }
+  box.innerHTML = `<div class="ph"><span>${esc(t('payT'))}</span><b>₱${esc(peso(p.avail))}</b><span>${esc(t('payRun')(p.run.run, md(p.run.from), md(p.run.to)))} · ${esc(t('payDays')(p.days))}</span></div>
+    <div class="pd">${esc(t('payCalc')(peso(p.earned * p.pct / 100), p.given ? peso(p.given) : '', p.deduct ? peso(p.deduct) : '', p.buffer ? peso(p.buffer) : '', p.bufDays))}<br>${esc(t('payNote'))}</div>
+    <div class="pb"><button class="yes" id="payGive">${esc(t('payGive'))}</button></div>
+    ${p.list.length ? `<div class="pl"><b style="font-size:13px;color:var(--muted)">${esc(t('payList'))}</b>${p.list.map(x => `<div><span>${esc(md(x.date))} · ₱${esc(peso(x.amount))}${x.note ? ' · ' + esc(x.note) : ''}</span>${x.canCancel ? `<button class="link" data-advx="${esc(x.id)}" data-amt="${esc(peso(x.amount))}">${esc(t('payCancel'))}</button>` : ''}</div>`).join('')}</div>` : ''}`;
+  $('payGive').onclick = () => giveSheet(emp);
+}
+function giveSheet(emp){
+  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10), p = payCache[emp] || {};
+  $('sheetBox').innerHTML = `<div class="big">${esc(evNow.name)} · ${esc(t('payGive'))}</div>
+    <p class="muted" style="margin:6px 0 0">${esc(t('payT'))} ₱${esc(peso(p.avail))}</p>
+    <input class="amt" id="advAmt" inputmode="decimal" placeholder="${esc(t('payAmt'))}" autocomplete="off">
+    <input type="date" id="advDate" max="${today}" value="${today}">
+    <textarea id="advNote" maxlength="200" placeholder="${esc(t('payMemo'))}"></textarea>
+    <p class="muted" style="font-size:13px">${esc(t('paySign'))}</p>
+    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="advGo">${esc(t('save'))}</button></div>`;
+  $('sheet').classList.remove('hidden'); setTimeout(() => $('advAmt').focus(), 50);
+  $('advGo').onclick = async () => {
+    const b = $('advGo'); b.disabled = true;
+    try { const r = await api('ownerAdvanceGive', token, emp, $('advAmt').value, $('advDate').value, $('advNote').value);
+          payCache[emp] = r; closeSheet(); renderPay(); toast(r.over ? t('payOver') : t('saved') + ' ✓'); }
+    catch (e) { toast(e.message); b.disabled = false; }
+  };
+}
+document.addEventListener('click', async e => {
+  const x = e.target.closest('[data-advx]'); if (!x || !evNow) return;
+  const emp = evNow.employeeId;
+  $('sheetBox').innerHTML = `<div class="big">${esc(t('payCancelQ')(x.dataset.amt))}</div>
+    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="advX">${esc(t('payCancel'))}</button></div>`;
+  $('sheet').classList.remove('hidden');
+  $('advX').onclick = async () => { try { payCache[emp] = await api('ownerAdvanceCancel', token, emp, x.dataset.advx); closeSheet(); renderPay(); toast(t('saved') + ' ✓'); } catch (er) { toast(er.message); } };
+});
+
+/* ---------- v1.0.16 출근·퇴근·휴식 시각 고치기 (12/22 Daniel: 업체 관리자도 휴대폰에서) ----------
+   숫자만 넣어도 됨 (905·0905 → 09:05). 빈칸 = 그 기록 없음. 원본은 그대로, 고친 내용만 기록 (급여 계산에 그대로 반영) */
+const hmFix = v => { v = String(v || '').replace(/[^0-9:]/g, ''); if (!v) return '';
+  if (/^\d{1,2}:\d{2}$/.test(v)) return v.padStart(5, '0');
+  if (/^\d{3,4}$/.test(v)) { v = v.padStart(4, '0'); return v.slice(0, 2) + ':' + v.slice(2); }
+  if (/^\d{1,2}$/.test(v)) return v.padStart(2, '0') + ':00';
+  return v; };
+function editDayPick(){
+  if (!evNow) return;
+  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  $('sheetBox').innerHTML = `<div class="big">${esc(t('dayPick'))}</div><input type="date" id="edDate" max="${today}" value="${today}">
+    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="edGo">${esc(t('tEdit'))}</button></div>`;
+  $('sheet').classList.remove('hidden');
+  $('edGo').onclick = () => { const d = $('edDate').value; if (d) editDay(evNow.employeeId, d); };
+}
+async function editDay(emp, wd, undoOf){
+  let v;
+  try { v = await api('ownerDayGet', token, emp, wd); } catch (e) { return toast(e.message); }
+  if (v.locked) return toast(t('tLocked'));
+  const brs = v.breaks.length ? v.breaks : [['', '']];
+  const row = (i, a, b) => `<label>${esc(t('tBrk'))} ${brs.length > 1 ? i + 1 : ''}</label><input data-b="${i}" data-s="0" value="${esc(a)}" inputmode="numeric" placeholder="${esc(t('tBrk'))}"><input data-b="${i}" data-s="1" value="${esc(b)}" inputmode="numeric" placeholder="${esc(t('tBack'))}">`;
+  $('sheetBox').innerHTML = `<div class="big">${esc(evNow ? evNow.name : '')} · ${esc(wd.slice(5))} (${esc(wdTxt(wd))})</div>
+    <div class="tg" id="tg">
+      <label>${esc(t('tPlanned'))}</label><input class="one" id="tPl" value="${esc(v.planned)}" inputmode="numeric" placeholder="--:--">
+      <label>${esc(t('tIn'))}</label><input class="one" id="tIn" value="${esc(v.in)}" inputmode="numeric" placeholder="--:--">
+      ${brs.map((p, i) => row(i, p[0], p[1])).join('')}
+      <label>${esc(t('tOut'))}</label><input class="one" id="tOut" value="${esc(v.out)}" inputmode="numeric" placeholder="--:--">
+      <div class="x">${esc(t('tHint'))}</div>
+    </div>
+    <button class="link" id="tMore">${esc(t('tAddBrk'))}</button>
+    <select id="tWhy" style="width:100%;margin-top:8px">${t('tWhys').map(x => `<option>${esc(x)}</option>`).join('')}</select>
+    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="tGo">${esc(t('save'))}</button></div>`;
+  $('sheet').classList.remove('hidden');
+  $('tg').addEventListener('focusout', e => { if (e.target.tagName === 'INPUT') e.target.value = hmFix(e.target.value); });
+  $('tMore').onclick = () => { const n = $('tg').querySelectorAll('[data-s="0"]').length;
+    $('tOut').previousElementSibling.insertAdjacentHTML('beforebegin', row(n, '', '')); };
+  $('tGo').onclick = async () => {
+    const g = id => hmFix($(id).value), breaks = [];
+    $('tg').querySelectorAll('[data-s="0"]').forEach(a => { const b = $('tg').querySelector(`[data-b="${a.dataset.b}"][data-s="1"]`);
+      const x = hmFix(a.value), y = hmFix(b.value); if (x || y) breaks.push([x, y]); });
+    const want = { planned: g('tPl'), in: g('tIn'), out: g('tOut'), breaks: breaks };
+    $('tGo').disabled = true;
+    try {
+      const r = await api('ownerDayEdit', token, emp, wd, want, $('tWhy').value);
+      closeSheet();
+      const old = { planned: v.planned, in: v.in, out: v.out, breaks: v.breaks };
+      if (r.changed) toastFn(t('tSaved')(r.changed), async () => { try { await api('ownerDayEdit', token, emp, wd, old, 'Undo in owner app'); toast(t('undone') + ' ✓'); } catch (e) { toast(e.message); } afterChange(); });
+      else toast(t('tSaved')(0));
+      afterChange();
+    } catch (e) { toast(e.message); $('tGo').disabled = false; }
+  };
+}
+function toastFn(msg, fn){
+  const el = $('toast'); el.innerHTML = `<span>${esc(msg)}</span><button class="undo" id="undoBtn">${esc(t('undo'))}</button>`;
+  el.onclick = null; el.classList.remove('tap');
+  $('undoBtn').onclick = ev => { ev.stopPropagation(); el.classList.add('hidden'); fn(); };
+  toastShow(8000);
+}
+/* ---------- v1.0.17 [PIN 등록 열기] 30분 (12/22 Daniel): PIN 없는 직원이 있을 때만 첫 화면에 보임 ---------- */
+function renderPinOpen(){
+  const p = home && home.pinOpen, card = $('pinCard');
+  if (!p || (!p.open && !(p.noPin || []).length)) { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  $('pinBox').innerHTML = p.open
+    ? `<h2>${esc(t('pinOpenOn')(p.until))}</h2><p class="muted">${esc(t('pinOpenOnSub'))}</p>${p.noPin.length ? `<p class="muted">${esc(t('pinOpenT')(p.noPin.length))}: ${esc(p.noPin.join(', '))}</p>` : ''}
+       <button class="small ghost" style="width:100%;min-height:44px" id="pinClose">${esc(t('pinOpenClose'))}</button>`
+    : `<h2>${esc(t('pinOpenT')(p.noPin.length))}</h2><p class="muted">${esc(p.noPin.join(', '))}</p><p class="muted">${esc(t('pinOpenSub'))}</p>
+       <button class="small" style="width:100%;min-height:48px;font-size:16px" id="pinOpenGo">${esc(t('pinOpenBtn'))}</button>`;
+  const go = async on => { try { home.pinOpen = await api('ownerPinOpen', token, on); renderPinOpen(); toast(t('saved') + ' ✓'); } catch (e) { toast(e.message); } };
+  if ($('pinOpenGo')) $('pinOpenGo').onclick = () => go(true);
+  if ($('pinClose')) $('pinClose').onclick = () => go(false);
+}
 async function pinCode(reset){
   const v = evNow; if (!v) return;
   try {
@@ -988,6 +1250,7 @@ function removeEvalSheet(id){
 let stack = ['today']; const pos = {};
 const cur = () => stack[stack.length - 1];
 function showView(p, restore){
+  fbFolded = false; if ($('fbOpen').classList.contains('hidden')) fbPaint();   // 접어도 다음 화면에서 다시
   ['today','stats','alerts','eval'].forEach(x => $('p-' + x).classList.toggle('hidden', x !== p));
   const navP = p === 'eval' ? (stack[stack.length - 2] || 'today') : p;
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.p === navP));
