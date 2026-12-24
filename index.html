@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 직원 화면(태블릿) 버전 v1.0.15 (2026-12-22) — 이 줄이 보이면 새 파일이에요 -->
+<!-- 직원 화면(태블릿) 버전 v1.0.17 (2026-12-22) — 이 줄이 보이면 새 파일이에요 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -135,7 +135,8 @@ video{width:100%;border-radius:16px;background:#111;transform:scaleX(-1)}
   <section id="setup" class="card hidden">
     <h2 data-t="first"></h2><p class="sub" data-t="setupSub"></p>
     <div class="field"><label data-t="emp"></label><input id="sEmp" readonly></div>
-    <div class="field"><label data-t="code"></label><input id="sCode" autocomplete="off" maxlength="12" style="text-transform:uppercase"></div>
+    <div id="sOpen" class="msg ok hidden"></div>
+    <div class="field" id="sCodeRow"><label data-t="code"></label><input id="sCode" autocomplete="off" maxlength="12" style="text-transform:uppercase"></div>
     <div class="field"><label data-t="newPin"></label><input id="sPin" type="password" inputmode="numeric" maxlength="4"></div>
     <div class="field"><label data-t="newPin2"></label><input id="sPin2" type="password" inputmode="numeric" maxlength="4"></div>
     <div class="row"><button class="btn2" onclick="goHome()" data-t="back"></button><button class="btn" onclick="doSetup()" data-t="save"></button></div>
@@ -200,7 +201,7 @@ const T = {
       offlineSaved:'No internet. Saved on this tablet.\nIt will be sent automatically.',
       yes:'Yes, record',no:'Cancel',camErr:'Camera is not available. Please tell your manager.',
       queued:n=>'Unsent: '+n,online:'Online',offline:'Offline',noDevice:'Tablet not registered',
-      regDone:'Registered. This tablet can now record attendance.',setupDone:'PIN created. You can now check in.',
+      regDone:'Registered. This tablet can now record attendance.',setupDone:'PIN created. You can now check in.',openHint:u=>'No code needed now (until '+u+'). Just make your 4-digit PIN.',
       fbBtn:'💬 Feedback',fbTitle:'Tell us (Groverse)',fbSub:'Pick one, write one line in any language (English, Tagalog, Bisaya, 한국어…). You can also leave it empty.',fbBroken:'Not working',fbHard:'Hard to use',fbIdea:'Idea',fbSend:'Send',fbPh:'One line (optional)',fbErrTxt:'Error just now:',fbThanks:'Thank you! Groverse will check.',fbSaved:'Saved on this tablet. Will send when online.',fbQueued:n=>n+' not sent yet — will send later',fbPick:'Pick one: Not working / Hard to use / Idea',
       changeDone:'PIN changed.',mismatch:'The two PINs do not match.',netErr:'Connection problem. Please try again.',
       bIn:'CHECK IN',bInS:'Start work · 출근',bOut:'CHECK OUT',bOutS:'End work · 퇴근',bMo:'Break',bMoS:'휴식',
@@ -224,7 +225,7 @@ const T = {
       offlineSaved:'인터넷이 끊겨 태블릿에 저장했습니다.\n연결되면 자동으로 보냅니다.',
       yes:'네, 기록',no:'취소',camErr:'카메라를 쓸 수 없습니다. 관리자에게 알려 주세요.',
       queued:n=>'미전송 '+n+'건',online:'온라인',offline:'오프라인',noDevice:'등록 안 된 태블릿',
-      regDone:'등록했습니다. 이제 이 태블릿에서 출퇴근을 기록할 수 있습니다.',setupDone:'PIN을 만들었습니다. 이제 출근할 수 있어요.',
+      regDone:'등록했습니다. 이제 이 태블릿에서 출퇴근을 기록할 수 있습니다.',setupDone:'PIN을 만들었습니다. 이제 출근할 수 있어요.',openHint:u=>'지금은 등록코드 없이 만들 수 있어요 ('+u+'까지). PIN 4자리만 넣어 주세요.',
       fbBtn:'💬 의견',fbTitle:'의견 보내기 (Groverse)',fbSub:'하나 고르고 아무 언어로 한 줄 적어 주세요. 비워도 돼요.',fbBroken:'안 돼요',fbHard:'불편해요',fbIdea:'있으면 좋겠어요',fbSend:'보내기',fbPh:'한 줄 (안 적어도 돼요)',fbErrTxt:'방금 난 오류:',fbThanks:'고마워요! Groverse 가 확인할게요.',fbSaved:'태블릿에 저장했어요. 인터넷이 되면 보내요.',fbQueued:n=>'보내지 못한 의견 '+n+'개 — 나중에 보내요',fbPick:'안 돼요 / 불편해요 / 있으면 좋겠어요 중 하나를 골라 주세요',
       changeDone:'PIN을 바꿨습니다.',mismatch:'두 PIN이 다릅니다.',netErr:'연결 문제입니다. 다시 시도해 주세요.',
       bIn:'출근',bInS:'CHECK IN',bOut:'퇴근',bOutS:'CHECK OUT',bMo:'휴식',bMoS:'Break',
@@ -606,14 +607,21 @@ function goHome(){ selected = null; pin = ''; drawDots(); drawGrid(); hide('home
 function say(id, text, cls){ const el = document.getElementById(id); el.textContent = text; el.className = 'msg ' + (cls||''); }
 function hide(id){ document.getElementById(id).className = 'msg hidden'; }
 
+// v1.0.17: 업체 관리자가 [PIN 등록 열기] 를 누른 30분 동안은 등록코드 없이 (PIN 없는 직원만, 이 태블릿에서만)
+let pinOpenMode = false;
+function setOpenMode(st){ pinOpenMode = !!(st && st.open);
+  document.getElementById('sCodeRow').classList.toggle('hidden', pinOpenMode);
+  if (pinOpenMode) say('sOpen', t('openHint')(st.until), 'ok'); else hide('sOpen'); }
 function showSetup(){ if (!selected) return say('homeMsg', t('pickName'), 'err');
-  document.getElementById('sEmp').value = selected.employeeName + ' (' + selected.employeeId + ')'; hide('setupMsg'); only('setup'); }
+  document.getElementById('sEmp').value = selected.employeeName + ' (' + selected.employeeId + ')'; hide('setupMsg'); setOpenMode(null); only('setup');
+  api('pinOpenState').then(setOpenMode).catch(() => setOpenMode(null)); }
 async function doSetup(){
   const p1 = val('sPin'), p2 = val('sPin2');
   if (p1 !== p2) return say('setupMsg', t('mismatch'), 'err');
-  try { const r = await api('setupEmployeePin', selected.employeeId, val('sCode').toUpperCase(), p1, p2);
+  try { const r = pinOpenMode && !val('sCode') ? await api('setupEmployeePinOpen', selected.employeeId, p1, p2)
+                                             : await api('setupEmployeePin', selected.employeeId, val('sCode').toUpperCase(), p1, p2);
         say('setupMsg', t('setupDone'), 'ok'); setTimeout(goHome, 2000); }
-  catch (e) { say('setupMsg', e.message, 'err'); }
+  catch (e) { say('setupMsg', e.message, 'err'); if (pinOpenMode) api('pinOpenState').then(setOpenMode).catch(() => {}); }
 }
 function showChange(){ if (!selected) return say('homeMsg', t('pickName'), 'err');
   document.getElementById('cEmp').textContent = selected.employeeName; hide('changeMsg'); only('change'); }
@@ -653,7 +661,7 @@ window.addEventListener('online', () => { updateFoot(); syncQueue(); loadEmploye
 /* ---------- v1.0.15 의견 창구 (12/22 사용자: 완성 전까지 늘 띄워 두고 바로 받기) ----------
    머리글 오른쪽 작은 버튼 (출퇴근 버튼을 가리지 않음, 열 때만 창). 오류가 나면 버튼에 빨간 점 + 오류 문구를 붙여 둠.
    화면·버전·시각·역할(직원)·기기 이름만 붙임 (PIN·사진은 안 붙임). 못 보내면 태블릿에 모아 두었다가 다음에 같이 */
-const KIOSK_VER = 'kiosk v1.0.15';
+const KIOSK_VER = 'kiosk v1.0.17';
 let fbKind = '', fbLastErr = '';
 const fbQueue = () => { try { return JSON.parse(localStorage.getItem('fbQueue') || '[]'); } catch (e) { return []; } };
 function fbShowBtn(){ const on = !!deviceKey() && localStorage.getItem('fbOn') !== 'N'; document.getElementById('fbBtn').classList.toggle('hidden', !on); }
