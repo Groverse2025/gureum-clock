@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 업체 관리자 앱 버전 v1.0.17 (2026-12-22) — 이 줄이 보이면 새 파일이에요 -->
+<!-- 업체 관리자 앱 버전 v1.0.18 (2026-12-24) — 이 줄이 보이면 새 파일이에요 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -51,7 +51,7 @@ nav button b{display:block;font-size:20px;font-weight:400}nav button.on{color:va
 .login input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;font-size:17px;margin:6px 0 12px;background:#fff}
 .login button{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--gold);color:#fff;font-size:18px;font-weight:700}
 .err{color:var(--bad);font-size:14px;margin-top:10px}
-.toast{position:fixed;left:16px;right:16px;bottom:90px;background:var(--ink);color:#fff;border-radius:14px;padding:14px;z-index:9;text-align:center}
+.toast{white-space:pre-line;position:fixed;left:16px;right:16px;bottom:90px;background:var(--ink);color:#fff;border-radius:14px;padding:14px;z-index:9;text-align:center}
 .sheet{position:fixed;inset:0;background:#2a1f16aa;display:flex;align-items:flex-end;z-index:8}
 .sheet .box{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-width:560px;margin:auto}
 .tap{cursor:pointer}.tap:active{background:#f3ead9}
@@ -72,7 +72,7 @@ input[type=date]{width:100%;padding:10px;border:1px solid var(--line);border-rad
 #itName{width:100%;padding:12px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:6px;font:inherit;font-size:16px;box-sizing:border-box}
 #sheetBox select{padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px}
 .sheet .box{max-height:92vh;overflow:auto}
-.sheet .big{font-size:22px;font-weight:800}.sheet .btns button{min-height:62px;font-size:20px}
+.sheet .big{font-size:22px;font-weight:800}.sheet .btns button{min-height:62px;font-size:20px;border:1px solid transparent}
 /* v1.0.10 (12/22 사용자): 누르면 글자가 선택되던 것 끄기 (입력 칸·PIN 코드만 선택 가능), 누른 줄 전체가 눌린 색 */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,.selectable{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
@@ -98,7 +98,9 @@ button:active{filter:brightness(.92)}
 .dayb{padding:0 4px 14px}
 .dayb .sec{margin-top:10px}.dayb .sec>b{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
 .st{font-weight:700}.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.acts button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:700;color:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.acts button{flex:1 1 auto;padding:0 8px;word-break:keep-all;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:700;color:var(--ink)}
+.pick2{display:flex;gap:8px;margin:6px 0 10px}.pick2 button{flex:1;min-height:58px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:16px;word-break:keep-all}.pick2 button small{display:block;color:var(--muted);font-size:13px}.pick2 button.on{border-color:var(--gold);background:#FFF8EA}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}.ck input{width:22px;height:22px;flex:none}.yes:disabled{opacity:.4}
 .acts button.yes{background:var(--gold);color:#fff;border:0}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:4px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:7px 13px;font-size:13px;white-space:nowrap;color:var(--ink)}
@@ -115,9 +117,19 @@ button:active{filter:brightness(.92)}
 .srow .pill{box-shadow:0 0 0 1.5px #FFFCF5}.pill.sm{font-size:11px;padding:3px 7px}
 .sv{font-size:13px;color:var(--muted);white-space:nowrap;font-weight:700}.sv.bad{color:var(--bad)}
 .pay{margin-top:12px;background:#F3F7EF;border:1px solid #D5E3CC;border-radius:16px;padding:12px 14px}.pay.hidden{display:none}
-.pay .ph{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pay .ph span{font-size:14px;color:var(--muted)}.pay .ph b{font-size:32px;font-weight:800;color:#2F6B3A;letter-spacing:-.5px}
-.pay .pd{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}.pay .pb{display:flex;gap:8px;margin-top:10px}.pay .pb button{flex:1;min-height:48px;font-size:16px}
-.pay .pl{font-size:13px;margin-top:8px;border-top:1px solid #D5E3CC;padding-top:6px}.pay .pl div{display:flex;justify-content:space-between;align-items:center;padding:3px 0}
+.pay .ph span{font-size:14px;color:var(--muted)}
+.pay .prow{display:flex;align-items:center;gap:12px}.pay .prow>button.yes{flex:none;min-width:112px;padding:0 14px;min-height:54px;border:0;border-radius:14px;font-size:17px;font-weight:700}
+.pay .pamt{flex:1;border:0;background:none;padding:0;text-align:left;color:var(--ink)}.pay .pamt span,.pay .pamt small{display:block;font-size:13px;color:var(--muted)}
+.pay .pamt b{display:block;font-size:30px;line-height:1.2;font-weight:800;color:#2F6B3A;letter-spacing:-.5px}
+.pay .pd{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.pay .pgiven{display:flex;justify-content:space-between;font-size:14px;margin-top:10px;border-top:1px solid #D5E3CC;padding-top:8px}.pay .pgiven span{color:var(--muted)}.pay .pgiven small{font-weight:400;color:var(--muted)}
+.rcpt{margin-top:10px;background:var(--card);border:1px solid #D5E3CC;border-radius:12px;padding:10px 12px;font-size:15px}.rcpt p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.rcpt div{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.rcpt div b{font-weight:600;white-space:nowrap}.rcpt .sum{border-top:1px solid var(--ink);margin:4px 0;padding-top:8px;font-weight:700}.rcpt .sum b{font-weight:800;color:#2F6B3A;font-size:17px}
+.advtop{display:flex;justify-content:space-between;align-items:baseline;background:#F3F7EF;border:1px solid #D5E3CC;border-radius:12px;padding:10px 12px;margin-top:10px}.advtop span{font-size:14px;color:var(--muted)}.advtop b{font-size:24px;color:#2F6B3A}
+.advlist{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:14px}.advh{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.advh b{color:var(--ink)}
+.advr{display:flex;justify-content:space-between;align-items:center;min-height:36px;gap:8px}.advr .link{min-height:36px;padding:4px 8px}
+.advl{display:block;font-size:13px;color:var(--muted);margin-top:12px}.advl+input{margin-top:4px!important}
+.advleft{min-height:22px;font-size:14px;color:var(--muted);text-align:center;margin-top:6px}.advleft b{color:#2F6B3A;font-size:16px}.advleft.bad{color:var(--bad);font-weight:700}
 .tg{display:grid;grid-template-columns:88px 1fr 1fr;gap:6px 8px;align-items:center;margin-top:10px}.tg label{font-size:14px;color:var(--muted)}
 .tg input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:20px;text-align:center;background:#fff;font-variant-numeric:tabular-nums}
 .tg input.one{grid-column:span 2}.tg .x{grid-column:span 3;font-size:12px;color:var(--muted)}
@@ -169,8 +181,10 @@ body.fbon{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
     <div class="card" id="reqCard"><h2 data-t="waiting"></h2><div id="reqList"></div></div>
     <div class="card hidden" id="mealCard"><h2 data-t="mealTitle"></h2><p class="muted" data-t="mealSub"></p><div id="mealList"></div></div>
     <div class="card hidden" id="ncCard"><h2 data-t="ncTitle"></h2><p class="muted" data-t="ncSub"></p><div id="ncList"></div></div>
+    <div class="card hidden" id="restCard"><h2 data-t="rdTitle"></h2><p class="muted" data-t="rdSub"></p><div id="restList"></div></div>
     <div class="card hidden" id="pinCard"><div id="pinBox"></div></div>
     <div class="card" id="missCard"><h2 data-t="missed"></h2><p class="muted" data-t="missedSub"></p><div id="missList"></div></div>
+    <div class="card hidden" id="smallCard"><h2 data-t="smT"></h2><p class="muted" data-t="smSub"></p><div id="smallList"></div></div>
     <div class="card">
       <h2 data-t="today"></h2>
       <div class="tiles">
@@ -227,7 +241,7 @@ body.fbon{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
     <div class="card"><h2 data-t="todoTitle"></h2><div id="todoList"></div></div>
     <div class="card"><h2 data-t="news"></h2><div class="chips" id="newsChips"></div><div id="newsList"></div></div>
     <div class="card"><h2 data-t="pushTitle"></h2><p class="muted" data-t="pushSub"></p><div id="pushPrefs"></div></div>
-    <div class="card"><button class="no" style="width:100%;min-height:48px;border-radius:12px" onclick="logout()" data-t="logout"></button><p class="muted" style="text-align:center;margin:10px 0 0">v1.0.17</p></div>
+    <div class="card"><button class="no" style="width:100%;min-height:48px;border-radius:12px" onclick="logout()" data-t="logout"></button><p class="muted" style="text-align:center;margin:10px 0 0">v1.0.18</p></div>
   </section>
 </main>
 
@@ -266,49 +280,53 @@ const REFRESH_SECONDS = 60;
 
 /* ---------- 언어 (사장님 기본 한국어) ---------- */
 const T = {
-  ko: { loginSub:'업체 관리자 전용 화면입니다. 처음 한 번만 로그인하면 돼요.', name:'이름', pw:'업체 관리자 비밀번호', login:'로그인',
-    waiting:'승인 대기 중인 연장 요청', missed:'요청 없이 더 일한 날', missedSub:'연장 요청 없이 예정보다 늦게 퇴근한 날이에요. 일한 시간이 맞으면 [인정]을 눌러 주세요.',
+  ko: { loginSub:'업체 관리자 전용 화면이에요. 처음 한 번만 로그인하면 돼요.', name:'이름', pw:'업체 관리자 비밀번호', login:'로그인',
+    waiting:'승인 대기 중인 연장 요청', missed:'늦게 퇴근한 날 · 확인 필요', missedSub:'늦게 나간 시간에 일했는지 골라 주세요.', msNo:'연장을 거절한 날', msOver:(c,m)=>'승인한 '+c+'분보다 '+m+'분 늦게 퇴근', msPaid:'급여에 연장으로 넣었어요', msUnpaid:'고르기 전까지 급여에 들어가지 않아요',
     today:'오늘 출근 현황', working:'근무 중', meal:'휴식 중', left:'퇴근', late:'지각', tToday:'오늘', tStats:'통계', tAlerts:'알림',
     stats:'직원별 통계', emp:'직원', days:'근무일', lateCnt:'지각', noOut:'퇴근 미기록', otOk:'연장 인정',
     statNote:'급여 금액은 Groverse 가 정리해 드려요.', alerts:'최근 알림', logout:'로그아웃',
-    approve:'승인', decline:'거절', accept:'인정', untilOut:'퇴근할 때까지 (실제 근무)', min:m=>m+'분', allActual:a=>'실제 근무 전부 (+'+a+'분)',
-    reqWhat:(m)=> m ? '+'+m+'분 연장' : '퇴근할 때까지 연장', endAt:e=>'예정 퇴근 '+(e||'-'), asked:t=>'요청 '+t,
+    cancel:'취소', approve:'승인', decline:'거절', accept:'인정', untilOut:'퇴근할 때까지 (실제 근무)', min:m=>m+'분', allActual:a=>'실제 근무 전부 (+'+a+'분)',
+    reqWhat:(m)=> m ? '+'+m+'분 연장' : '퇴근할 때까지 연장', endAt:e=>'예정 퇴근 '+(e||'-'), asked:t=>'요청 '+t, workedTo:h=>'오늘 근무 '+h+' (요청한 때까지)',
     none:'없음', notYet:'미출근', inSince:t=>t+' 출근', lateBadge:m=>m+'분 지각', other:'다른 시각', stayed:(e,o,a)=>'예정 '+e+' → 퇴근 '+o+' (+'+a+'분)',
     saved:'저장했어요', pushOn:'휴대폰 알림 켜기', pushWhy:'연장 요청이 오면 휴대폰에 바로 알림이 와요. 누르면 이 화면이 열려 [승인] 한 번으로 끝나요.',
     pushIos:'아이폰은 먼저 Safari 공유 버튼 → [홈 화면에 추가] 후, 홈 화면 아이콘으로 열어야 알림을 켤 수 있어요.',
     pushDone:'알림이 켜져 있어요', pushNotReady:'휴대폰 알림은 Groverse 가 곧 준비해 드릴게요.', pushDenied:'알림이 차단돼 있어요. 휴대폰 설정 > 알림에서 이 앱을 허용해 주세요.',
-    done:'처리됨', status:{APPROVED:'승인됨',REJECTED:'거절됨',PENDING:'대기'}, kinds:{OT_REQUEST:'연장 요청',NO_CHECKOUT:'퇴근 미기록',BREAK_BACK:'휴식 복귀',BREAK_BACK_LATE:'늦게 복귀',BREAK_LATE:'휴식 미복귀',PIN_CODE:'PIN 등록코드',MISSING_CHECKOUT:'퇴근 미기록'},
+    done:'처리됨', status:{APPROVED:'승인됨',REJECTED:'거절됨',PENDING:'대기'}, kinds:{OT_REQUEST:'연장 요청',NO_CHECKOUT:'퇴근 미기록',BREAK_BACK:'휴식 복귀',BREAK_BACK_LATE:'지연 복귀',BREAK_LATE:'휴식 미복귀',PIN_CODE:'PIN 등록코드',MISSING_CHECKOUT:'퇴근 미기록',OT_OVER:'늦은 퇴근 확인',RUN_CHECK:'급여 마감 전 확인'},
     state:{IN:'근무 중',BREAK:'휴식 중',OUT:'퇴근',NONE:'미출근'},
     tapEmp:'직원 이름을 누르면 직원 화면(날짜별 기록·평가)으로 가요.', back:'통계로 돌아가기', evTotal:'이번 달 평가 점수', evAdd:'+ 평가 추가', evList:'평가 기록',
     evNote:'지각·퇴근 미기록·휴식 평가는 자동으로 들어가요. 평가는 급여와 상관없는 기록이에요. 급여 금액은 Groverse 가 정리해 드려요.',
     auto:'자동', autoItem:{LATE:'지각',NO_CHECKOUT:'퇴근 미기록',BREAK_OVER:'휴식 초과',BREAK_MISSING:'휴식 체크 누락'}, lateMin:m=>m+'분', by:(w,a)=>w.replace(/^(OWNER|ADMIN):/,'')+' · '+a,
     remove:'평가 취소', removed:(w,r)=>'취소됨: '+r, removeWhy:'취소 이유 (예: 진단서 제출, 잘못 누름)',
-    pickItem:'항목 고르기', itEdit:'항목 추가·고치기', itTitle:'평가 항목', itNote:'점수를 바꿔도 이미 넣은 평가는 그대로예요. 바꾼 뒤부터 적용돼요.', itAdd:'항목 추가', itFix:'고치기', itHide:'숨기기', itShow:'다시 보이기', itHidden:'숨긴 항목', itAuto:'자동 항목 (출퇴근 기록으로 계산)', itOff:'감점 안 함', itNameP:'항목 이름 (예: 분위기 해침)', itNeg:'감점', itPos:'가점', itBaseL:'기본 점수', itWeakL:'가장 약하게', itWeakS:'화살표로 줄일 수 있는 끝', itStrongL:'가장 세게', itStrongS:'화살표로 늘릴 수 있는 끝', itRange:(p,a,b)=>'기본 '+p+' · '+a+' ~ '+b, stLess:'더 작게 감점', stMore:'더 크게 감점', stMoreP:'더 많이 가점', stLessP:'더 적게 가점', stBase:p=>'기본 점수 '+p, stChanged:p=>'기본 '+p+'에서 바꿈 (기록에 함께 남아요)', stAria:p=>'줄 점수 '+p, stRange:(a,b)=>'범위 '+a+' ~ '+b, whatHappened:'무슨 일이 있었나요? (있었던 일만 짧게)', save:'저장', needItem:'항목을 고르세요', needNote:'내용을 짧게 적어 주세요',
+    pickItem:'항목 선택', itEdit:'항목 추가·수정', itTitle:'평가 항목', itNote:'점수를 바꿔도 이미 넣은 평가는 그대로예요. 바꾼 뒤부터 적용돼요.', itAdd:'항목 추가', itFix:'수정', itHide:'숨기기', itShow:'다시 보이기', itHidden:'숨긴 항목', itAuto:'자동 항목 (출퇴근 기록으로 계산)', itOff:'감점 없음', itNameP:'항목 이름 (예: 분위기 해침)', itNeg:'감점', itPos:'가점', itBaseL:'기본 점수', itWeakL:'가장 약하게', itWeakS:'화살표로 줄일 수 있는 끝', itStrongL:'가장 세게', itStrongS:'화살표로 늘릴 수 있는 끝', itRange:(p,a,b)=>'기본 '+p+' · '+a+' ~ '+b, stLess:'더 작게 감점', stMore:'더 크게 감점', stMoreP:'더 많이 가점', stLessP:'더 적게 가점', stBase:p=>'기본 점수 '+p, stChanged:p=>'기본 '+p+'에서 바꿈 (기록에 함께 남아요)', stAria:p=>'줄 점수 '+p, stRange:(a,b)=>'범위 '+a+' ~ '+b, whatHappened:'내용 (사실만 간단히)', save:'저장', needItem:'항목을 선택해 주세요', needNote:'내용을 짧게 적어 주세요',
     sumDays:'근무일', sumLate:'지각', sumNoOut:'퇴근 미기록', sumOt:'연장 인정',
     pinBtn:'PIN 등록코드', pinHas:n=>n+' 님은 이미 PIN이 있어요. PIN을 잊었으면 초기화하고 새 코드를 받으세요.', pinReset:'PIN 초기화하고 새 코드 받기',
-    mealTitle:'휴식 확인이 필요한 날', mealSub:'휴식·복귀 기록이 빠졌거나 짧게 일한 날이에요. 골라 주시면 받을 시간이 바로 정해져요. 그냥 두면 1시간 쉰 것으로 계산해요.',
-    mealStay:(a,b,h)=>a+'–'+b+' · '+h+' 머묾', mealDeduct:h=>'휴식 '+h+' 뺌', mealFree:'휴식 없이 일함', tapAlerts:'눌러서 알림 보기', onBreak:'휴식 중', brkTotal:m=>'휴식 합계 '+m+'분', brkLeft:m=>'남은 '+m+'분', brkOver:m=>m+'분 초과', brkDays:'날짜별 휴식', brkAll:n=>'모두 1시간 쉰 걸로 ('+n+'건)', brkHour:'1시간 쉰 걸로', brkTimes:'시각 넣기', brkOutAt:'휴식 시작 시각', brkInAt:'휴식 복귀 시각', brkMiss:{IN:'휴식 복귀 기록 없음',OUT:'휴식 시작 기록 없음',BOTH:'휴식·복귀 짝이 안 맞음',NONE:'휴식 기록 없음'}, backBy:h=>h+'까지 복귀', mealPaid:h=>'받을 시간 '+h,
-    mealDone:h=>'저장했어요 · 받을 시간 '+h, hm:m=>{const h=Math.floor(m/60),x=m%60;return h?(h+'시간'+(x?' '+x+'분':'')):x+'분';},
-    ncTitle:'퇴근 기록이 없는 날', ncSub:'실제 퇴근 시각을 넣어 주세요. 예정보다 늦으면 연장으로 인정돼요.', ncBtn:'퇴근 시각 넣기',
-    ncAsk:'실제 퇴근 시각', closeAt:h=>'영업 종료 '+h, ncSug:'예정 퇴근과 영업 종료 중 이른 시각을 넣어 두었어요. 실제와 다르면 바꿔 주세요.',
-    ncOt:m=>'예정보다 '+m+'분 더 일했어요 → 저장하면 연장으로 인정돼요.', ncOtDone:'연장 인정', backExit:'한 번 더 누르면 종료돼요',
-    pinHow:m=>'태블릿에서 이름을 누르고 [First-time PIN setup]에 이 코드를 넣으면 돼요. '+m+'분 동안 쓸 수 있어요.', close:'닫기',
+    mealTitle:'휴식 확인이 필요한 날', mealSub:'휴식·복귀 기록이 빠졌거나 짧은 근무일이에요. 선택하면 급여로 인정되는 시간이 바로 정해져요. 그냥 두면 휴식 1시간으로 계산해요.',
+    mealStay:(a,b,h)=>a+'–'+b+' · 체류 '+h, mealDeduct:h=>'휴식 '+h+' 차감', mealFree:'휴식 없이 근무', tapAlerts:'눌러서 알림 보기', onBreak:'휴식 중', brkTotal:m=>'휴식 합계 '+m+'분', brkLeft:m=>'남은 '+m+'분', brkOver:m=>m+'분 초과', brkDays:'날짜별 휴식', brkAll:n=>'모두 휴식 1시간 처리 ('+n+'건)', brkHour:'휴식 1시간 처리', brkTimes:'시각 입력', brkOutAt:'휴식 시작 시각', brkInAt:'휴식 복귀 시각', brkMiss:{IN:'휴식 복귀 기록 없음',OUT:'휴식 시작 기록 없음',BOTH:'휴식·복귀 기록 불일치',NONE:'휴식 기록 없음'}, backBy:h=>h+'까지 복귀', mealPaid:h=>'급여 인정 '+h,
+    mealDone:h=>'저장했어요 · 급여 인정 '+h, hm:m=>{const h=Math.floor(m/60),x=m%60;return h?(h+'시간'+(x?' '+x+'분':'')):x+'분';},
+    ncTitle:'퇴근 기록이 없는 날', ncSub:'언제 퇴근했는지 골라 주세요. 고르기 전까지는 예정 퇴근으로 임시 계산해요.', ncBtn:'퇴근 확인', ncEnter:'퇴근 시각 입력',
+    ncPlan:h=>'예정대로 퇴근 · '+h, ncClose:h=>'영업 종료에 퇴근 · '+h, ncEarly:'일찍 퇴근', eaAsk:'왜 일찍 퇴근했나요?', eaK:{LEAVE:'조퇴',CLOSED:'일찍 마감'}, eaS:{LEAVE:'직원 사정',CLOSED:'업체 사정'}, eaPay:'급여', eaP:{CLOSED:'일한 시간만',CLOSED_FULL:'예정 퇴근까지 모두'}, eaLeaveN:'일한 시간만 급여에 들어가고 조퇴로 기록돼요.', eaCloseN:'조퇴로 세지 않아요.', eaOthers:'같은 날 다른 직원에게도 적용', eaNoOut:'퇴근 기록 없음 → 같은 시각으로 저장', eaOut:h=>h+' 퇴근', eaDone:{LEAVE:'조퇴',CLOSED:'일찍 마감 · 일한 시간만',CLOSED_FULL:'일찍 마감 · 예정 퇴근까지 지급'}, eaMin:m=>'예정보다 '+m+'분 일찍 퇴근', eaSet:'일찍 퇴근 이유 선택', eaChange:'이유 변경', eaSaved:(n,k,c)=>n+(c>1?' 외 '+(c-1)+'명':'')+' '+k+' 저장했어요', eaFail:n=>n+'명은 저장하지 못했어요. 그 직원 화면에서 확인해 주세요.', tagEarly:{LEAVE:'조퇴',CLOSED:'일찍 마감',CLOSED_FULL:'일찍 마감'}, ncLate:'늦게 퇴근', ncNext:'다음', ncEarlyBad:h=>h+'보다 이른 시각을 넣어 주세요.', ncLateBad:h=>h+'보다 늦은 시각을 넣어 주세요.', ncTmp:e=>'확인 전 · 지금은 예정 퇴근 '+e+'으로 임시 계산해요', ncSaved:(n,h)=>n+' '+h+' 퇴근으로 저장했어요',
+    rdTitle:'쉬는 날 근무 확인', rdSub:'원래 쉬는 날에 일했으면 급여가 더 붙어요.', rdHol:'공휴일에 근무했어요', rdStr:'7일 이어서 근무했어요', rdQ:'원래 쉬는 날이었나요?', rdYes:'네', rdNo:'아니요', rdOther:'다른 날이 쉬는 날이었어요', rdPick:'쉬는 날이었는데 일한 날을 골라 주세요.', rdSaved:(n,k)=>n+' '+(k==='REST'?'쉬는 날 근무':'원래 일하는 날')+'로 저장했어요', rdTag:'쉬는 날 근무', rdSec:'쉬는 날 근무', rdIs:{REST:'원래 쉬는 날에 일했어요',WORK:'원래 일하는 날이에요'}, rdTo:{REST:'쉬는 날 근무로 변경',WORK:'일하는 날로 변경'},
+    wkYes:'일했어요', wkNo:'일 안 했어요', wkYesNow:'일했어요로 변경', wkNoNow:'일 안 했어요로 변경', lateOut:m=>m+'분 늦게 퇴근', noReq:'연장 요청 없음', wkWhy:'무엇을 했나요?', wkWhys:['대기','개인 일','퇴근을 늦게 누름','기타'], wkMemo:'메모 (기타는 꼭 적어 주세요)', wkNoSub:m=>m+'분은 급여에 들어가지 않고 이유가 기록에 남아요. 실제로 일했다면 [일했어요]를 골라 주세요.', wkNoSaved:n=>n+' 일 안 한 시간으로 저장했어요', wkYesSaved:n=>n+' 연장으로 저장했어요', wkYesSub:'일한 시간만큼 연장으로 급여에 들어가요.', wkNoDone:r=>'일 안 한 시간으로 처리됨'+(r?': '+r:''),
+    smT:'예정과 다른 퇴근이 여러 번이에요', smSub:'몇 분 늦으면 연장으로, 몇 분 이르면 정시 퇴근으로 계산해요. 평가를 넣을지는 직원 화면에서 정하시면 돼요.', smLine:(k,n,m)=>(k==='OVER'?'거절·승인 시간을 넘긴 퇴근 ':k==='EARLY'?'이른 퇴근 ':'늦은 퇴근 ')+n+'번 · 합계 '+m+'분', eaOk:m=>'예정보다 '+m+'분 일찍 퇴근 · 정시 퇴근으로 계산해요', smOpen:'직원 보기', smOk:'확인', smDay:m=>m+'분 늦게 퇴근 · 연장으로 급여에 들어가요', tagSmall:m=>'+'+m+'분', tagNw:m=>'+'+m+'분 · 일 안 함',
+    ncAsk:'실제 퇴근 시각', closeAt:h=>'영업 종료 '+h,
+    ncOt:m=>'예정보다 '+m+'분 늦어요. 저장하면 연장으로 급여에 들어가요.', ncOtDone:'연장으로 급여에 들어가요', backExit:'한 번 더 누르면 종료돼요',
+    pinHow:m=>'태블릿에서 이름을 누르고 [처음 PIN 만들기 / First-time PIN setup]에 이 코드를 넣으면 돼요. '+m+'분 동안 쓸 수 있어요.', close:'닫기',
     // v1.0.10
-    evHint:(n,p)=>'빨간 막대는 최근 '+n+'회차 평가 감점이에요. 꽉 차면 '+p+'점 미만이에요.', evHintOk:'알겠어요', evInfoL:'빨간 막대',
-    fbTitle:'의견', fbBroken:'안 돼요', fbHard:'불편해요', fbIdea:'있으면 좋겠어요', fbSend:'보내기', fbPh:'한 줄만 적어 주세요 (비워도 돼요)', fbErrTxt:'방금 난 오류:', fbThanks:'의견 고마워요. Groverse 가 확인할게요 ✓', fbSaved:'저장해 두었어요. 인터넷이 되면 보낼게요', fbQueued:n=>'보내지 못한 의견 '+n+'개 — 다음에 같이 보내요',
-    todoN:n=>'처리할 일 '+n+'건', todoNone:'처리할 일이 없어요 ✓', tk:{OT:'연장 요청',NC:'퇴근 기록',BRK:'휴식 확인',SHORT:'휴식 고르기',MISSED:'요청 없이 더 일함',EVAL:'평가 점수'},
-    onBreakNow:'지금 휴식 중', lateShort:'지각', evAria:(n,k)=>'최근 '+k+'회차 평가 점수 '+n+'점', evLow:(n,p,k)=>'최근 '+k+'회차 점수 '+n+'점 (기준 '+p+'점)', scT:k=>'최근 '+k+'회차 평가 점수', scPass:p=>'기준 '+p+'점', scBelow:'기준 미만', scNow:'지금 회차', scNone:'평가 없음', until:h=>h+'까지', todayHead:'오늘', othersNow:'다른 직원', wk:{OT:'연장 근무 중',OT_WAIT:'연장 승인 대기',PAST_SHORT:'예정 퇴근 지남',PAST:m=>'예정 퇴근 '+m+'분 지남', otNow:(p,m)=>'연장 +'+p+'분 · '+(m?'승인 '+m+'분':'승인: 퇴근할 때까지'), otOver:m=>'승인 시간 '+m+'분 넘음', afterEnd:(e,p)=>'예정 퇴근 '+e+' · +'+p+'분', otOk:m=>'연장 승인됨'+(m?' ('+m+'분)':'')}, since:h=>h+'부터', lateBy:m=>m+'분 늦음',
-    todoTitle:'처리할 것', news:'소식', older:n=>'지난 소식 '+n+'개 보기', grpN:n=>'휴식 소식 '+n+'개', lastAt:x=>'마지막 '+x, badN:n=>'늦은·미복귀 '+n+'번', open:'열기',
+    evHint:(n,p)=>'빨간 막대는 최근 '+n+'회차 평가 감점이에요. 꽉 차면 '+p+'점 미만이에요.', evHintOk:'확인', evInfoL:'빨간 막대',
+    fbTitle:'의견', fbBroken:'작동 안 됨', fbHard:'사용 불편', fbIdea:'기능 제안', fbSend:'보내기', fbPh:'한 줄만 적어 주세요 (비워도 돼요)', fbErrTxt:'방금 난 오류:', fbThanks:'의견 고마워요. Groverse 가 확인할게요 ✓', fbSaved:'저장해 두었어요. 인터넷이 되면 보낼게요', fbQueued:n=>'보내지 못한 의견 '+n+'개 — 다음에 같이 보내요',
+    todoN:n=>'처리할 일 '+n+'건', todoNone:'처리할 일이 없어요 ✓', tk:{OT:'연장 요청',NC:'퇴근 확인',BRK:'휴식 확인',SHORT:'휴식 차감 선택',MISSED:'늦은 퇴근 확인',REST:'쉬는 날 근무',EVAL:'평가 점수'},
+    onBreakNow:'지금 휴식 중', lateShort:'지각', evAria:(n,k)=>'최근 '+k+'회차 평가 점수 '+n+'점', evLow:(n,p,k)=>'최근 '+k+'회차 점수 '+n+'점 (기준 '+p+'점)', scT:k=>'최근 '+k+'회차 평가 점수', scPass:p=>'기준 '+p+'점', scBelow:'기준 미만', scNow:'지금 회차', scNone:'평가 없음', until:h=>h+'까지', todayHead:'오늘', othersNow:'다른 직원', wk:{OT:'연장 근무 중',OT_WAIT:'연장 승인 대기',PAST_SHORT:'예정 퇴근 지남',PAST:m=>'예정 퇴근 '+m+'분 지남', otNow:(p,m)=>'연장 +'+p+'분 · '+(m?'승인 '+m+'분':'승인: 퇴근할 때까지'), otOver:m=>'승인 시간 '+m+'분 넘음', afterEnd:(e,p)=>'예정 퇴근 '+e+' · +'+p+'분', otOk:m=>'연장 승인됨'+(m?' ('+m+'분)':'')}, since:h=>h+'부터', lateBy:m=>'복귀 '+m+'분 지연',
+    todoTitle:'처리할 일', news:'소식', older:n=>'지난 소식 '+n+'개 보기', grpN:n=>'휴식 소식 '+n+'개', lastAt:x=>'마지막 '+x, badN:n=>'지연·미복귀 '+n+'번', open:'열기',
     chips:{ALL:'전체',BRK:'휴식',OT:'연장',NC:'퇴근',EVAL:'평가',PIN:'PIN'},
     pushTitle:'휴대폰 알림', pushSub:'켜 둔 종류만 휴대폰에 울려요. 꺼 둔 것도 여기 [알림]에는 남아요.',
-    pk:{OT_REQUEST:'연장 요청',NO_CHECKOUT:'퇴근 미기록',BREAK_LATE:'휴식 미복귀',BREAK_BACK_LATE:'늦게 복귀',BREAK_BACK:'제시간 복귀'},
-    pinOpenT:n=>'PIN이 없는 직원 '+n+'명', pinOpenBtn:'PIN 등록 열기 (30분)', pinOpenSub:'열면 30분 동안 이 직원들이 태블릿에서 등록코드 없이 PIN을 만들 수 있어요.', pinOpenOn:u=>'PIN 등록이 열려 있어요 · '+u+'까지', pinOpenOnSub:'태블릿에서 이름을 고르고 [처음 PIN 만들기]를 누르면 돼요. 이미 PIN이 있는 직원은 해당되지 않아요.', pinOpenClose:'지금 닫기', payT:'가불 가능', payRun:(n,a,b)=>n+'회차 '+a+'–'+b, payCalc:(e,g,d,bf,bd)=>'지금까지 번 급여 ₱'+e+(g?' − 이미 가불 ₱'+g:'')+(d?' − 예상 공제 ₱'+d:'')+(bf?' − 남겨 둘 '+bd+'일치 ₱'+bf:''),
-    payNote:'연장·수당은 빼고 계산한 대략의 금액이에요. 정확한 금액은 급여 계산 때 정해져요.', payGive:'가불 줬어요', payMissing:'Groverse 가 이 직원의 일급을 넣으면 가불 가능 금액이 보여요.',
-    payList:'이번 회차 가불', payCancel:'취소', payCancelQ:a=>'₱'+a+' 가불 기록을 취소할까요?', payAmt:'준 금액 (₱)', payDate:'준 날', payMemo:'메모 (선택)',
-    paySign:'가불은 건별 서식에 직원 서명을 받아 주세요.', payOver:'가불 가능 금액보다 많아요. 기록은 했어요.', payDays:n=>'근무 '+n+'일',
-    tEdit:'시각 고치기', tPlanned:'예정 출근', tIn:'출근', tOut:'퇴근', tBrk:'휴식', tBack:'복귀', tAddBrk:'+ 휴식 한 번 더', tHint:'숫자만 넣어도 돼요 (0905 → 09:05). 빈칸 = 그 기록 없음.',
-    tWhy:'고친 이유', tWhys:['기록을 잊음','잘못 누름','종이 근태표 보고 옮김','기타'], tSaved:n=>n?'시각을 고쳤어요 ('+n+'곳)':'바뀐 것이 없어요', tLocked:'급여 마감된 날짜라 고칠 수 없어요.',
-    dayAdd:'+ 날짜 골라 넣기', dayPick:'어느 날을 넣을까요?', loading:'불러오는 중…',
+    pk:{OT_REQUEST:'연장 요청',NO_CHECKOUT:'퇴근 미기록',BREAK_LATE:'휴식 미복귀',BREAK_BACK_LATE:'지연 복귀',BREAK_BACK:'정시 복귀',OT_OVER:'거절·승인 시간을 넘긴 퇴근',RUN_CHECK:'급여 마감 전 확인'},
+    pinOpenT:n=>'PIN이 없는 직원 '+n+'명', pinOpenBtn:'PIN 등록 열기 (30분)', pinOpenSub:'열면 30분 동안 이 직원들이 태블릿에서 등록코드 없이 PIN을 만들 수 있어요.', pinOpenOn:u=>'PIN 등록이 열려 있어요 · '+u+'까지', pinOpenOnSub:'태블릿에서 이름을 고르고 [처음 PIN 만들기 / First-time PIN setup]을 누르면 돼요. 이미 PIN이 있는 직원은 해당되지 않아요.', pinOpenClose:'지금 닫기', payT:'가불 가능 금액', payRun:(n,a,b)=>n+'회차 '+a+'–'+b, rcEarn:(n,pc)=>'현재까지 급여'+(pc<100?'의 '+pc+'%':'')+' ('+n+'일)', rcGiven:'이미 준 가불', rcLoan:'대출 상환', rcIns:'4대보험 직원 부담분', rcInsLater:n=>'4대보험 ('+n+'회차에 공제)', rcDed:'예상 공제', rcKeep:n=>'남겨 둘 '+n+'일치', rcZero:'빼고 나면 0보다 작아서 ₱0이에요.',
+    payNote:'연장·수당은 빼고 계산한 대략의 금액이에요. 정확한 금액은 급여 계산 때 정해져요.', payGive:'가불 처리', payMissing:'Groverse 가 이 직원의 일급을 넣으면 가불 가능 금액이 보여요.',
+    payList:'이번 회차에 준 가불', payNone:'아직 없어요.', payCount:n=>n+'건', payHow:'계산 내역', payLeft:'주고 나면 남는 금액', payLeftOver:a=>'가능 금액보다 ₱'+a+' 많아요', payOldRun:'이번 회차 전 날짜라 위 금액에는 들어가지 않아요.', payRm:'취소', paySaved:(n,a)=>n+' 가불 ₱'+a+' 저장했어요', payCanceled:(n,a)=>n+' 가불 ₱'+a+' 취소했어요', payCancel:'가불 취소', payCancelQ:a=>'₱'+a+' 가불 기록을 취소할까요?', payAmt:'지급 금액 (₱)', payDate:'지급일', payMemo:'메모 (선택)',
+    paySign:'가불은 건별 서식에 직원 서명을 받아 주세요.', payOver:'가불 가능 금액보다 많아요.', payDays:n=>'근무 '+n+'일',
+    tEdit:'시각 수정', tPlanned:'예정 출근', tIn:'출근', tOut:'퇴근', tBrk:'휴식', tBack:'복귀', tAddBrk:'+ 휴식 한 번 더', tHint:'숫자만 넣어도 돼요 (0905 → 09:05). 빈칸 = 그 기록 없음.',
+    tWhy:'수정 사유', tWhys:['기록 누락','입력 실수','종이 근태표에서 옮김','기타'], tSaved:n=>n?'시각을 수정했어요 ('+n+'곳)':'바뀐 것이 없어요', tLocked:'급여 마감된 날짜라 수정할 수 없어요.',
+    dayAdd:'+ 날짜 선택해 추가', dayPick:'어느 날을 추가할까요?', loading:'불러오는 중…',
     undo:'되돌리기', undone:'되돌렸어요', undoLate:'되돌릴 수 없어요. 아래에서 바꿔 주세요.',
     backHome:'첫 화면', backStats:'통계',
     sumWork:'근무', sumOt2:'연장', sumBrk:'휴식 문제', sumEval:'이번 달 평가',
@@ -316,26 +334,26 @@ const T = {
     more:'더 보기', allDates:'전체 날짜 보기', issueOnly:'확인할 날만 보기', noDays:'해당하는 날이 없어요',
     attHead:'출퇴근', brkHead:'휴식', otHead:'연장', evHead:'평가',
     inAt:(a,p)=>'출근 '+a+(p?' (예정 '+p+')':''), outAt:(a,p)=>'퇴근 '+a+(p?' (예정 '+p+')':''), noOutTxt:'퇴근 기록 없음',
-    brkFix:{HOUR:'1시간 쉰 걸로 처리됨 ✓',FREE:'휴식 없이 일함으로 처리됨 ✓',TIMES:'시각을 넣어 처리됨 ✓'},
-    orig:x=>'원래 기록: '+x, origMiss:{IN:'복귀 없음',OUT:'휴식 시작 없음',BOTH:'휴식·복귀 짝이 안 맞음',NONE:'휴식 기록 없음'},
-    brkPending:'아직 확인 전 · 지금은 1시간 쉰 것으로 계산하고 있어요', toFree:'휴식 없이 일함으로 바꾸기', toHour:'1시간 쉰 걸로 바꾸기',
-    shortDay:h=>'짧게 일한 날 · '+h+' 머묾', shortPick:{DEDUCT:'휴식 1시간 뺌 ✓',FREE:'휴식 없이 일함 ✓'}, noBrk:'휴식 기록 없음',
-    otReqTxt:(m,s,a)=>(m?'요청 +'+m+'분':'요청: 퇴근할 때까지')+' · '+s+(a?' ('+a+'분)':''), otAfter:m=>'예정보다 '+m+'분 더 일함', otNoReq:m=>'요청 없이 '+m+'분 더 일함', goApprove:'승인하러 가기',
-    tagNoOut:'퇴근 기록 없음', tagBrkNeed:'휴식 확인 필요', tagBrkDone:'휴식 처리됨 ✓', tagBrkOver:m=>'휴식 '+m+'분 초과', tagShort:'휴식 고르기',
+    brkFix:{HOUR:'휴식 1시간 처리됨 ✓',FREE:'휴식 없이 근무로 처리됨 ✓',TIMES:'시각 입력으로 처리됨 ✓'},
+    orig:x=>'원래 기록: '+x, origMiss:{IN:'복귀 없음',OUT:'휴식 시작 없음',BOTH:'휴식·복귀 기록 불일치',NONE:'휴식 기록 없음'},
+    brkPending:'아직 확인 전 · 지금은 휴식 1시간으로 계산하고 있어요', toFree:'휴식 없이 근무로 변경', toHour:'휴식 1시간 처리로 변경',
+    shortDay:h=>'짧은 근무일 · 체류 '+h, shortPick:{DEDUCT:'휴식 1시간 차감 ✓',FREE:'휴식 없이 근무 ✓'}, noBrk:'휴식 기록 없음',
+    otReqTxt:(m,s,a)=>(m?'요청 +'+m+'분':'요청: 퇴근할 때까지')+' · '+s+(a?' ('+a+'분)':''), otAfter:m=>'예정보다 '+m+'분 초과 근무', otNoReq:m=>'요청 없이 '+m+'분 초과 근무', goApprove:'승인 화면으로 이동',
+    tagNoOut:'퇴근 기록 없음', tagBrkNeed:'휴식 확인 필요', tagBrkDone:'휴식 처리됨 ✓', tagBrkOver:m=>'휴식 '+m+'분 초과', tagShort:'휴식 차감 선택',
     tagOt:{APPROVED:'연장 승인',PENDING:'연장 대기',REJECTED:'연장 거절'}, tagOtNo:m=>'요청 없이 +'+m+'분', tagEval:p=>'평가 '+p,
     cxN:n=>'취소한 평가 '+n+'개', wd:['일','월','화','수','목','금','토'], working2:'근무 중' },
   en: { loginSub:'Business manager screen. Log in once on this phone.', name:'Your name', pw:'Business manager password', login:'Log in',
-    waiting:'Overtime waiting for you', missed:'Missed overtime (stayed late, no request)', missedSub:'They left later than scheduled without a request. If the time is right, tap [Accept].',
+    waiting:'Overtime waiting for you', missed:'Left late · please check', missedSub:'Choose if they were working during the extra time.', msNo:'overtime was declined', msOver:(c,m)=>'Left '+m+' min after the approved '+c+' min', msPaid:'In the pay as overtime', msUnpaid:'Not in the pay until you choose',
     today:"Today's attendance", working:'Working', meal:'On break', left:'Left', late:'Late', tToday:'Today', tStats:'Stats', tAlerts:'Alerts',
     stats:'Staff stats', emp:'Staff', days:'Days', lateCnt:'Late', noOut:'No check-out', otOk:'OT ok',
     statNote:'Groverse prepares the pay amounts for you.', alerts:'Recent alerts', logout:'Log out',
-    approve:'Approve', decline:'Decline', accept:'Accept', untilOut:'Until check-out (actual)', min:m=>m+' min', allActual:a=>'All actual (+'+a+' min)',
-    reqWhat:(m)=> m ? '+'+m+' min overtime' : 'Overtime until check-out', endAt:e=>'Scheduled end '+(e||'-'), asked:t=>'Asked '+t,
+    cancel:'Cancel', approve:'Approve', decline:'Decline', accept:'Accept', untilOut:'Until check-out (actual)', min:m=>m+' min', allActual:a=>'All actual (+'+a+' min)',
+    reqWhat:(m)=> m ? '+'+m+' min overtime' : 'Overtime until check-out', endAt:e=>'Scheduled end '+(e||'-'), asked:t=>'Asked '+t, workedTo:h=>'Worked '+h+' (until the request)',
     none:'None', notYet:'Not in yet', inSince:t=>'In '+t, lateBadge:m=>m+' min late', other:'other time', stayed:(e,o,a)=>'End '+e+' → out '+o+' (+'+a+' min)',
     saved:'Saved', pushOn:'Turn on phone alerts', pushWhy:'Get an alert when staff ask for overtime. Tap it and approve with one tap.',
     pushIos:'iPhone: tap Share → [Add to Home Screen] in Safari first, then open from the home screen icon.',
     pushDone:'Alerts are on', pushNotReady:'Groverse will set up phone alerts for you soon.', pushDenied:'Alerts are blocked. Allow them in phone Settings > Notifications.',
-    done:'Done', status:{APPROVED:'Approved',REJECTED:'Declined',PENDING:'Waiting'}, kinds:{OT_REQUEST:'Overtime request',NO_CHECKOUT:'No check-out',BREAK_BACK:'Back from break',BREAK_BACK_LATE:'Back late',BREAK_LATE:'Not back from break',PIN_CODE:'PIN code'},
+    done:'Done', status:{APPROVED:'Approved',REJECTED:'Declined',PENDING:'Waiting'}, kinds:{OT_REQUEST:'Overtime request',NO_CHECKOUT:'No check-out',BREAK_BACK:'Back from break',BREAK_BACK_LATE:'Back late',BREAK_LATE:'Not back from break',PIN_CODE:'PIN code',OT_OVER:'Left late',RUN_CHECK:'Check before payroll'},
     state:{IN:'Working',BREAK:'On break',OUT:'Left',NONE:'Not in yet'},
     tapEmp:'Tap a name to open their days and evaluation.', back:'Stats', evTotal:'Points this month', evAdd:'+ Add evaluation', evList:'Evaluation log',
     evNote:'Late, missing check-out and break points are added automatically. Points do not affect pay. Groverse prepares the pay amounts.',
@@ -347,22 +365,26 @@ const T = {
     mealTitle:'Days to check the break', mealSub:'A break or back-from-break record is missing, or it was a short shift. Your choice sets the paid time. If left, 1 hour of break is counted.',
     mealStay:(a,b,h)=>a+'–'+b+' · '+h+' at work', mealDeduct:h=>'Deduct '+h+' break', mealFree:'Worked without break', tapAlerts:'Tap to see alerts', onBreak:'on break', brkTotal:m=>'Break total '+m+' min', brkLeft:m=>m+' min left', brkOver:m=>m+' min over', brkDays:'Breaks by day', brkAll:n=>'All: took 1 hour ('+n+')', brkHour:'Took 1 hour', brkTimes:'Enter times', brkOutAt:'Break start', brkInAt:'Back from break', brkMiss:{IN:'No back-from-break',OUT:'No break start',BOTH:'Break records do not pair',NONE:'No break record'}, backBy:h=>'back by '+h, mealPaid:h=>'Paid '+h,
     mealDone:h=>'Saved · paid '+h, hm:m=>{const h=Math.floor(m/60),x=m%60;return h?(h+' h'+(x?' '+x+' min':'')):x+' min';},
-    ncTitle:'No check-out', ncSub:'Enter the real check-out time. If it is later than scheduled, it counts as overtime.', ncBtn:'Enter time',
-    ncAsk:'Real check-out time', closeAt:h=>'Closing '+h, ncSug:'We filled in the earlier of scheduled end and closing time. Change it if different.',
-    ncOt:m=>m+' min after scheduled end → saved as approved overtime.', ncOtDone:'OT approved', backExit:'Press back again to exit',
+    ncTitle:'No check-out', ncSub:'Choose when they left. Until then we count the scheduled end for now.', ncBtn:'Check', ncEnter:'Enter time',
+    ncPlan:h=>'Left as scheduled · '+h, ncClose:h=>'Left at closing · '+h, ncEarly:'Left early', eaAsk:'Why did they leave early?', eaK:{LEAVE:'Early leave',CLOSED:'Closed early'}, eaS:{LEAVE:'their own reason',CLOSED:'business reason'}, eaPay:'Pay', eaP:{CLOSED:'Time worked only',CLOSED_FULL:'Full, until scheduled end'}, eaLeaveN:'Only the time worked is paid, and it is recorded as an early leave.', eaCloseN:'Not counted as an early leave.', eaOthers:'Apply to others on the same day', eaNoOut:'no check-out → same time saved', eaOut:h=>'out '+h, eaDone:{LEAVE:'Early leave',CLOSED:'Closed early · time worked only',CLOSED_FULL:'Closed early · paid until scheduled end'}, eaMin:m=>'Left '+m+' min before scheduled end', eaSet:'Choose why', eaChange:'Change reason', eaSaved:(n,k,c)=>n+(c>1?' +'+(c-1):'')+': '+k+' saved', eaFail:n=>n+' not saved. Please check their staff screen.', tagEarly:{LEAVE:'Early leave',CLOSED:'Closed early',CLOSED_FULL:'Closed early'}, ncLate:'Left late', ncNext:'Next', ncEarlyBad:h=>'Enter a time before '+h+'.', ncLateBad:h=>'Enter a time after '+h+'.', ncTmp:e=>'Not checked yet · counted until scheduled end '+e+' for now', ncSaved:(n,h)=>n+': check-out '+h+' saved',
+    rdTitle:'Rest day work', rdSub:'Work on a rest day is paid at a higher rate.', rdHol:'Worked on a holiday', rdStr:'Worked 7 days in a row', rdQ:'Was this their rest day?', rdYes:'Yes', rdNo:'No', rdOther:'Another day was the rest day', rdPick:'Choose the rest day that was worked.', rdSaved:(n,k)=>n+': saved as '+(k==='REST'?'rest day work':'a working day'), rdTag:'Rest day work', rdSec:'Rest day work', rdIs:{REST:'Worked on their rest day',WORK:'A normal working day'}, rdTo:{REST:'Change to rest day work',WORK:'Change to working day'},
+    wkYes:'Worked', wkNo:'Did not work', wkYesNow:'Change to worked', wkNoNow:'Change to did not work', lateOut:m=>'Left '+m+' min late', noReq:'no overtime request', wkWhy:'What were they doing?', wkWhys:['Waiting','Personal reason','Pressed check-out late','Other'], wkMemo:'Note (needed for Other)', wkNoSub:m=>m+' min will not be in the pay, and the reason is kept. If they were working, choose [Worked].', wkNoSaved:n=>n+': saved as not worked', wkYesSaved:n=>n+': saved as overtime', wkYesSub:'The time worked goes into the pay as overtime.', wkNoDone:r=>'Marked as not worked'+(r?': '+r:''),
+    smT:'Check-outs off schedule several times', smSub:'A few minutes late is paid as overtime, a few minutes early is counted as on time. You can decide on an evaluation in the staff screen.', smLine:(k,n,m)=>(k==='OVER'?'Later than approved ':k==='EARLY'?'Early ':'Late ')+n+' times · '+m+' min in total', eaOk:m=>'Left '+m+' min early · counted as on time', smOpen:'Open staff', smOk:'Got it', smDay:m=>'Left '+m+' min late · in the pay as overtime', tagSmall:m=>'+'+m+' min', tagNw:m=>'+'+m+' min · not worked',
+    ncAsk:'Real check-out time', closeAt:h=>'Closing '+h,
+    ncOt:m=>m+' min after scheduled end. It goes into the pay as overtime.', ncOtDone:'in the pay as overtime', backExit:'Press back again to exit',
     pinHow:m=>'On the tablet, tap the name, then [First-time PIN setup] and enter this code. Valid for '+m+' min.', close:'Close',
     evHint:(n,p)=>'The red bar shows evaluation minus points for the last '+n+' pay periods. Full = below '+p+' points.', evHintOk:'Got it', evInfoL:'Red bar',
     fbTitle:'Feedback', fbBroken:'Not working', fbHard:'Hard to use', fbIdea:'Idea', fbSend:'Send', fbPh:'One line is enough (can be empty)', fbErrTxt:'Error just now:', fbThanks:'Thank you. Groverse will check ✓', fbSaved:'Saved. Will send when online', fbQueued:n=>n+' not sent yet — will send next time',
-    todoN:n=>n+' to do', todoNone:'Nothing to do ✓', tk:{OT:'Overtime',NC:'Check-out',BRK:'Break check',SHORT:'Break choice',MISSED:'Stayed late',EVAL:'Evaluation'},
+    todoN:n=>n+' to do', todoNone:'Nothing to do ✓', tk:{OT:'Overtime',NC:'Check-out',BRK:'Break check',SHORT:'Break choice',MISSED:'Left late',REST:'Rest day work',EVAL:'Evaluation'},
     onBreakNow:'On break now', lateShort:'Late', evAria:(n,k)=>'score for last '+k+' pay periods '+n, evLow:(n,p,k)=>'Last '+k+' periods: '+n+' (standard '+p+')', scT:k=>'Score, last '+k+' pay periods', scPass:p=>'standard '+p, scBelow:'Below standard', scNow:'now', scNone:'none', until:h=>'until '+h, todayHead:'Today', othersNow:'Others', wk:{OT:'Overtime now',OT_WAIT:'OT waiting',PAST_SHORT:'Past end',PAST:m=>m+' min past end', otNow:(p,m)=>'OT +'+p+' min · '+(m?'approved '+m+' min':'approved until check-out'), otOver:m=>m+' min over approved', afterEnd:(e,p)=>'End '+e+' · +'+p+' min', otOk:m=>'OT approved'+(m?' ('+m+' min)':'')}, since:h=>'since '+h, lateBy:m=>m+' min late',
     todoTitle:'To do', news:'News', older:n=>'Show '+n+' older', grpN:n=>n+' break updates', lastAt:x=>'last '+x, badN:n=>n+' late / not back', open:'Open',
     chips:{ALL:'All',BRK:'Break',OT:'Overtime',NC:'Check-out',EVAL:'Evaluation',PIN:'PIN'},
     pushTitle:'Phone alerts', pushSub:'Only the kinds turned on ring your phone. All of them stay here in Alerts.',
-    pk:{OT_REQUEST:'Overtime request',NO_CHECKOUT:'No check-out',BREAK_LATE:'Not back from break',BREAK_BACK_LATE:'Back late',BREAK_BACK:'Back on time'},
-    pinOpenT:n=>n+' staff without a PIN', pinOpenBtn:'Open PIN setup (30 min)', pinOpenSub:'For 30 minutes these staff can make a PIN on the tablet without a code.', pinOpenOn:u=>'PIN setup is open · until '+u, pinOpenOnSub:'On the tablet: pick the name, then [First-time PIN setup]. Staff who already have a PIN are not affected.', pinOpenClose:'Close now', payT:'Advance available', payRun:(n,a,b)=>'Pay run '+n+' '+a+'–'+b, payCalc:(e,g,d,bf,bd)=>'Earned so far ₱'+e+(g?' − advances ₱'+g:'')+(d?' − expected deductions ₱'+d:'')+(bf?' − keep '+bd+' day ₱'+bf:''),
-    payNote:'Rough amount without overtime or allowances. The exact pay is set at payroll.', payGive:'Gave an advance', payMissing:'Shows once Groverse enters this employee\'s daily rate.',
-    payList:'Advances this pay run', payCancel:'Cancel', payCancelQ:a=>'Cancel the ₱'+a+' advance record?', payAmt:'Amount given (₱)', payDate:'Date', payMemo:'Note (optional)',
-    paySign:'Please get the employee\'s signature on the advance form each time.', payOver:'More than the available amount. Saved anyway.', payDays:n=>n+' days worked',
+    pk:{OT_REQUEST:'Overtime request',NO_CHECKOUT:'No check-out',BREAK_LATE:'Not back from break',BREAK_BACK_LATE:'Back late',BREAK_BACK:'Back on time',OT_OVER:'Left later than approved',RUN_CHECK:'Check before payroll'},
+    pinOpenT:n=>n+' staff without a PIN', pinOpenBtn:'Open PIN setup (30 min)', pinOpenSub:'For 30 minutes these staff can make a PIN on the tablet without a code.', pinOpenOn:u=>'PIN setup is open · until '+u, pinOpenOnSub:'On the tablet: pick the name, then [First-time PIN setup]. Staff who already have a PIN are not affected.', pinOpenClose:'Close now', payT:'Advance available', payRun:(n,a,b)=>'Pay run '+n+' '+a+'–'+b, rcEarn:(n,pc)=>(pc<100?pc+'% of pay':'Pay')+' so far ('+n+(n===1?' day)':' days)'), rcGiven:'Advances given', rcLoan:'Loan payment', rcIns:'SSS, PhilHealth, Pag-IBIG', rcInsLater:n=>'SSS, PhilHealth, Pag-IBIG (pay run '+n+')', rcDed:'Expected deductions', rcKeep:n=>'Kept back ('+n+(n===1?' day)':' days)'), rcZero:'The total is below zero, so it shows ₱0.',
+    payNote:'Rough amount without overtime or allowances. The exact pay is set at payroll.', payGive:'Record advance', payMissing:'Shows once Groverse enters this employee\'s daily rate.',
+    payList:'Advances this pay run', payNone:'None yet.', payCount:n=>n+(n===1?' record':' records'), payHow:'Breakdown', payLeft:'Left after this', payLeftOver:a=>'₱'+a+' more than available', payOldRun:'This date is before the current pay run, so it does not change the amount above.', payRm:'Cancel', paySaved:(n,a)=>n+': ₱'+a+' advance saved', payCanceled:(n,a)=>n+': ₱'+a+' advance cancelled', payCancel:'Cancel advance', payCancelQ:a=>'Cancel the ₱'+a+' advance record?', payAmt:'Amount given (₱)', payDate:'Date', payMemo:'Note (optional)',
+    paySign:'Please get the employee\'s signature on the advance form each time.', payOver:'More than the available amount.', payDays:n=>n+' days worked',
     tEdit:'Fix times', tPlanned:'Planned start', tIn:'In', tOut:'Out', tBrk:'Break', tBack:'Back', tAddBrk:'+ another break', tHint:'Numbers are enough (0905 → 09:05). Empty = no record.',
     tWhy:'Reason', tWhys:['Forgot to record','Pressed by mistake','Copied from the paper sheet','Other'], tSaved:n=>n?'Times fixed ('+n+')':'Nothing changed', tLocked:'This date is closed for payroll.',
     dayAdd:'+ Add a day', dayPick:'Which day?', loading:'Loading…',
@@ -415,8 +437,8 @@ function toastUndo(msg, ids){
   toastShow(8000);
 }
 // 알림 글은 한국어 줄과 영어 줄이 같이 옴 → 지금 화면 언어 줄만 (없으면 전부)
-function langLines(m){ const L = String(m || '').split('\n').filter(String), ko = L.filter(x => /[가-힣]/.test(x));
-  const pick = lang === 'ko' ? ko : L.filter(x => !/[가-힣]/.test(x)); return (pick.length ? pick : L).join('\n'); }
+function langLines(m){ const L = String(m || '').split('\n').filter(String), isKo = x => /[가-힣]/.test(x) && !/^Reason: /.test(x);
+  const pick = L.filter(x => isKo(x) === (lang === 'ko')); return (pick.length ? pick : L).join('\n'); }
 function $(id){ return document.getElementById(id); }
 const hmTxt = m => t('hm')(m);
 const wdTxt = d => t('wd')[new Date(d + 'T00:00:00Z').getUTCDay()];
@@ -455,7 +477,9 @@ function buildTodos(){
     sub: m.kind === 'MISS' ? t('brkMiss')[m.miss] : t('mealStay')(m.firstIn, m.lastOut, hmTxt(m.stay)), card: 'mealCard',
     open: () => { $('sheetBox').innerHTML = (m.kind === 'MISS' ? missHtml(m) : shortHtml(m)) + `<button class="no wide" onclick="closeSheet()">${esc(t('close'))}</button>`; $('sheet').classList.remove('hidden'); } }));
   (h.missed || []).forEach(m => L.push({ k: 'MISSED', name: m.name, wd: m.workDate, sub: t('stayed')(m.plannedEnd, m.lastOut, m.afterEndMinutes), card: 'missCard',
-    open: () => acceptMissed(m.employeeId, m.workDate, m.afterEndMinutes) }));
+    open: () => openSheet(lateHtml(m) + closeBtn()) }));
+  (h.restAsk || []).forEach(m => L.push({ k: 'REST', name: m.name, wd: m.workDate, sub: t(m.why === 'HOLIDAY' ? 'rdHol' : 'rdStr'), card: 'restCard',
+    open: () => openSheet(restHtml(m) + closeBtn()) }));
   // v1.0.14: 평가 점수가 기준 미만이 된 직원 — 회차마다 한 번 (눌러서 직원 화면을 열면 사라짐)
   const ev = evFlags && evFlags.v, seen = evLowSeen(), cp = ev && ev.periods ? ev.periods[ev.periods.length - 1].from : '';
   if (ev && ev.scores) (h.staff || []).forEach(s => { const sc = ev.scores[s.employeeId], key = s.employeeId + '|' + cp;
@@ -484,13 +508,16 @@ function render(){
   $('reqCard').classList.toggle('hidden', !home.pending.length);
   $('reqList').innerHTML = home.pending.map(o => reqHtml(o)).join('');
   $('ncCard').classList.toggle('hidden', !nc.length);
-  $('ncList').innerHTML = nc.map(m => `<div class="row"><div class="n"><b>${esc(m.name)}</b>
-      <small>${esc(m.workDate.slice(5))} · ${esc(t('inSince')(m.firstIn))}${m.plannedEnd ? ' · ' + esc(t('endAt')(m.plannedEnd)) : ''}</small></div>
-      <button class="small" onclick="fixOut('${esc(m.employeeId)}','${esc(m.workDate)}')">${t('ncBtn')}</button></div>`).join('');
+  $('ncList').innerHTML = nc.map(outHtml).join('');
   $('missCard').classList.toggle('hidden', !home.missed.length);
-  $('missList').innerHTML = home.missed.map(m => `<div class="row"><div class="n"><b>${esc(m.name)}</b>
-      <small>${esc(m.workDate.slice(5))} · ${esc(t('stayed')(m.plannedEnd, m.lastOut, m.afterEndMinutes))}</small></div>
-      <button class="small" onclick="acceptMissed('${esc(m.employeeId)}','${esc(m.workDate)}',${Number(m.afterEndMinutes)})">${t('accept')}</button></div>`).join('');
+  $('missList').innerHTML = home.missed.map(lateHtml).join('');
+  const ra = home.restAsk || [];
+  $('restCard').classList.toggle('hidden', !ra.length);
+  $('restList').innerHTML = ra.map(restHtml).join('');
+  const smOk = smallSeen(), sm = (home.smallLate || []).filter(x => smOk.indexOf(x.employeeId + '|' + x.runFrom + '|' + x.kind) < 0);
+  $('smallCard').classList.toggle('hidden', !sm.length);
+  $('smallList').innerHTML = sm.map(x => `<div class="row"><div class="n"><b>${esc(x.name)}</b><small>${esc(t('smLine')(x.kind, x.n, x.minutes))}</small></div>
+      <button class="mini no" data-smok="${esc(x.employeeId + '|' + x.runFrom + '|' + x.kind)}">${esc(t('smOk'))}</button><button class="small" data-smopen="${esc(x.employeeId)}">${esc(t('smOpen'))}</button></div>`).join('');
   // 오늘 출근 현황: 휴식 중인 직원을 위에 모아 복귀 시각과 함께 (늦으면 빨간색 'n분 늦음')
   // v1.0.13 (12/22 사용자): 직원 한 명 = 한 줄 (이름 · 지각 · 상태 하나 · 짧은 값). 자세한 것은 누르면 나오는 직원 화면 맨 위 '오늘'에
   $('staffList').innerHTML = home.staff.slice().sort((a, b) => staffRank(a) - staffRank(b) || String(a.name).localeCompare(String(b.name)))
@@ -571,6 +598,7 @@ function reqHtml(o, big){
   return `<div class="req"><div class="who">${esc(o.EmployeeName)}</div>
     <div class="what">${esc(t('reqWhat')(o.RequestedMinutes))} · ${esc(o.Reason)}</div>
     <div class="meta">${esc(o.WorkDate.slice(5))} · ${esc(t('endAt')(o.PlannedEnd))} · ${esc(t('asked')(String(o.RequestedAt).slice(11, 16)))}</div>
+    ${o.WorkedMinutes ? `<div class="meta">${esc(t('workedTo')(hmTxt(o.WorkedMinutes)))}</div>` : ''}
     <select class="min" id="m_${esc(o.RequestID)}${big ? '_s' : ''}">${minOptions(o)}</select>
     <div class="btns"><button class="no" onclick="decide('${esc(o.RequestID)}','REJECTED',${big ? 1 : 0})">${t('decline')}</button>
     <button class="yes" onclick="decide('${esc(o.RequestID)}','APPROVED',${big ? 1 : 0})">${t('approve')}</button></div></div>`;
@@ -581,17 +609,65 @@ async function decide(id, d, big){
   catch (e) { toast(e.message); }
 }
 function acceptMissed(emp, wd, after){
-  $('sheetBox').innerHTML = `<div class="big">${t('accept')}</div><p class="muted">${esc(((home && home.missed.find(m => m.employeeId === emp && m.workDate === wd)) || {}).name || emp)} · ${esc(wd)}</p>
+  $('sheetBox').innerHTML = `<div class="big">${esc(t('wkYes'))}</div><p class="muted">${esc(nameOf(emp))} · ${esc(wd)} · ${esc(t('wkYesSub'))}</p>
     <select class="min" id="mx">${`<option value="">${esc(t('allActual')(after))}</option>` + [30, 60, 90, 120].filter(x => x < after).map(x => `<option value="${x}">${t('min')(x)}</option>`).join('')}</select>
-    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="mxGo">${t('accept')}</button></div>`;
+    <div class="btns"><button class="no" onclick="closeSheet()">${esc(t('cancel'))}</button><button class="yes" id="mxGo">${esc(t('save'))}</button></div>`;
   $('sheet').classList.remove('hidden');
-  $('mxGo').onclick = async () => { try { await api('ownerApproveLater', token, emp, wd, $('mx').value); closeSheet(); toast(t('saved') + ' ✓'); afterChange(); } catch (e) { toast(e.message); } };
+  $('mxGo').onclick = async () => { try { await api('ownerApproveLater', token, emp, wd, $('mx').value); closeSheet(); toast(t('wkYesSaved')(nameOf(emp)) + ' ✓'); afterChange(); } catch (e) { toast(e.message); } };
+}
+// v1.0.18 (12/25 Daniel): 늦은 퇴근은 업체 관리자가 [일했어요]/[일 안 했어요](이유) 중 고름
+const openSheet = html => { $('sheetBox').innerHTML = html; $('sheet').classList.remove('hidden'); };
+const closeBtn = () => `<button class="no wide" onclick="closeSheet()">${esc(t('close'))}</button>`;
+const smallSeen = () => { try { return JSON.parse(localStorage.getItem('smallSeen') || '[]'); } catch (e) { return []; } };
+document.addEventListener('click', e => {
+  const k = e.target.closest('[data-smok]'); if (k) { localStorage.setItem('smallSeen', JSON.stringify(smallSeen().concat([k.dataset.smok]).slice(-200))); render(); return; }
+  const o = e.target.closest('[data-smopen]'); if (o) openEval(o.dataset.smopen);
+});
+function lateHtml(m){
+  const a = `'${esc(m.employeeId)}','${esc(m.workDate)}',${Number(m.afterEndMinutes)}`;
+  return `<div class="req"><div class="who">${esc(m.name)} <small class="muted">${esc(m.workDate.slice(5))}</small></div>
+    <div class="what">${esc(m.why === 'OVER' ? t('msOver')(m.cap, m.afterEndMinutes) : t('lateOut')(m.afterEndMinutes) + ' · ' + t(m.why === 'REJECTED' ? 'msNo' : 'noReq'))}</div>
+    <div class="meta">${esc(t('endAt')(m.plannedEnd))} → ${esc(t('outAt')(m.lastOut))}<br>${esc(t(m.paid ? 'msPaid' : 'msUnpaid'))}</div>
+    <div class="btns"><button class="no" onclick="notWorked(${a})">${esc(t('wkNo'))}</button><button class="yes" onclick="acceptMissed(${a})">${esc(t('wkYes'))}</button></div></div>`;
+}
+// v1.0.18 (12/25 Daniel): 공휴일·7일 연속 근무 → 원래 쉬는 날이었나요? [네]/[아니요]. 7일 연속이면 그중 다른 날을 고를 수도 있음
+function restHtml(m){
+  const a = `'${esc(m.employeeId)}','${esc(m.workDate)}'`;
+  return `<div class="req"><div class="who">${esc(m.name)} <small class="muted">${esc(m.workDate.slice(5))}</small></div>
+    <div class="what">${esc(t('rdQ'))}</div>
+    <div class="meta">${esc(t(m.why === 'HOLIDAY' ? 'rdHol' : 'rdStr'))}${m.lastOut ? ' · ' + esc(m.firstIn) + '–' + esc(m.lastOut) : ''}</div>
+    <div class="btns"><button class="no" onclick="restPick(${a},'WORK')">${esc(t('rdNo'))}</button><button class="yes" onclick="restPick(${a},'REST')">${esc(t('rdYes'))}</button></div>
+    ${(m.others || []).length ? `<button class="no wide" onclick="restOther(${a})">${esc(t('rdOther'))}</button>` : ''}</div>`;
+}
+async function restPick(emp, wd, kind){
+  try { const r = await api('ownerRestDay', token, emp, wd, kind); closeSheet();
+        if (home && home.restAsk) { home.restAsk = home.restAsk.filter(x => !(x.employeeId === emp && x.workDate === wd)); render(); }
+        toastUndo(t('rdSaved')(nameOf(emp), kind) + ' ✓', [r.correctionId]); afterChange(); } catch (e) { toast(e.message); }
+}
+function restOther(emp, wd){
+  const m = ((home && home.restAsk) || []).find(x => x.employeeId === emp && x.workDate === wd); if (!m) return;
+  openSheet(`<div class="big">${esc(m.name)} · ${esc(t('rdSec'))}</div><p class="muted">${esc(t('rdPick'))}</p>
+    <div class="chips" style="flex-wrap:wrap">${m.others.map(d => `<button class="chip" onclick="restPick('${esc(emp)}','${esc(d)}','REST')">${esc(d.slice(5))} (${esc(wdTxt(d))})</button>`).join('')}</div>` + closeBtn());
+}
+const nameOf = emp => (((home && home.staff) || []).find(s => s.employeeId === emp) || {}).name || emp;
+function notWorked(emp, wd, after){
+  const W = t('wkWhys'); let why = '';
+  openSheet(`<div class="big">${esc(t('wkNo'))}</div><p class="muted">${esc(nameOf(emp))} · ${esc(wd)} · ${esc(t('lateOut')(after))}</p>
+    <label class="muted">${esc(t('wkWhy'))}</label><div class="chips" id="nwWhy">${W.map((w, i) => `<button class="chip" data-i="${i}">${esc(w)}</button>`).join('')}</div>
+    <input id="nwMemo" maxlength="80" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;margin:10px 0 4px" placeholder="${esc(t('wkMemo'))}"><p class="muted">${esc(t('wkNoSub')(after))}</p>
+    <div class="btns"><button class="no" onclick="closeSheet()">${esc(t('cancel'))}</button><button class="yes" id="nwGo" disabled>${esc(t('save'))}</button></div>`);
+  const ready = () => { $('nwGo').disabled = why === '' || (why === W.length - 1 && !$('nwMemo').value.trim()); };
+  $('nwWhy').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; why = +b.dataset.i;
+    $('nwWhy').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); ready(); };
+  $('nwMemo').oninput = ready;
+  $('nwGo').onclick = async () => { const memo = $('nwMemo').value.trim(), r = [why === W.length - 1 ? '' : W[why], memo].filter(String).join(' · ');
+    try { await api('ownerNotWorked', token, emp, wd, r); closeSheet(); toast(t('wkNoSaved')(nameOf(emp)) + ' ✓'); afterChange(); } catch (e) { toast(e.message); } };
 }
 function closeSheet(){ $('sheet').classList.add('hidden'); }
 /* ---------- v1.0.15 의견 창구 (12/22 사용자: 완성 전까지 늘 띄워 두고 바로 받기) ----------
    종류 누르고 한 줄 → 보내기 (글은 비워도 됨). 화면·버전·시각·오류 문구를 같이 붙임 (PIN·번호·금액은 안 붙임).
    못 보내면 휴대폰에 모아 두었다가 다음에 같이 보냄. 서버 설정 FEEDBACK_ON = N 이면 숨김 */
-const APP_VER = 'v1.0.17';
+const APP_VER = 'v1.0.18';
 let fbKind = '', fbFolded = false, fbLastErr = '';
 const fbQueue = () => { try { return JSON.parse(localStorage.getItem('fbQueue') || '[]'); } catch (e) { return []; } };
 const fbOnNow = () => !!token && !(home && home.feedbackOn === false) && localStorage.getItem('fbOff') !== '1';
@@ -661,7 +737,7 @@ function shortHtml(m){
       <div class="btns"><button class="${m.dflt === 'DEDUCT' ? 'yes' : 'no'}" onclick="mealPick('${esc(m.employeeId)}','${esc(m.workDate)}','DEDUCT')">${esc(t('mealDeduct')(hmTxt(m.meal)))}<br><small>${esc(t('mealPaid')(hmTxt(m.paidDeduct)))}</small></button>
       <button class="${m.dflt === 'FREE' ? 'yes' : 'no'}" onclick="mealPick('${esc(m.employeeId)}','${esc(m.workDate)}','FREE')">${esc(t('mealFree'))}<br><small>${esc(t('mealPaid')(hmTxt(m.paidFree)))}</small></button></div></div>`;
 }
-// v1.0.9 휴식 기록 빠진 날: [1시간 쉰 걸로] 한 번이면 끝, 필요할 때만 [시각 넣기]·[휴식 없이 일함]
+// v1.0.9 휴식 기록 빠진 날: [휴식 1시간 처리] 한 번이면 끝, 필요할 때만 [시각 입력]·[휴식 없이 근무]
 function missHtml(m){
   const ps = (m.pieces || []).map(p => p[0] + '–' + p[1]).concat(m.openAt ? [m.openAt + '–?'] : []).join(' · ');
   return `<div class="req"><div class="who">${esc(m.name)} <small class="muted">${esc(m.workDate.slice(5))}</small></div>
@@ -689,7 +765,7 @@ function breakTimes(emp, wd){
   const inp = (id, lab, v) => `<label class="muted">${esc(lab)}</label><input type="time" id="${id}" value="${esc(v || '')}" style="font-size:26px;font-weight:800;width:100%;padding:8px;margin:4px 0 10px">`;
   $('sheetBox').innerHTML = `<div class="big">${esc(m.name)}</div><p class="muted">${esc(m.workDate)} · ${esc(m.firstIn + '–' + m.lastOut)} · ${esc(t('brkMiss')[m.miss] || '')}</p>
     ${needOut ? inp('btOut', t('brkOutAt'), '') : ''}${needIn ? inp('btIn', t('brkInAt'), '') : ''}
-    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="btGo">${esc(t('save'))}</button></div>`;
+    <div class="btns"><button class="no" onclick="closeSheet()">${esc(t('cancel'))}</button><button class="yes" id="btGo">${esc(t('save'))}</button></div>`;
   $('sheet').classList.remove('hidden');
   $('btGo').onclick = async () => {
     try { const r = await api('ownerBreakTimes', token, emp, wd, needOut ? $('btOut').value : '', needIn ? $('btIn').value : '');
@@ -705,35 +781,76 @@ async function mealPick(emp, wd, choice){
   catch (e) { toast(e.message); }
 }
 
-/* 퇴근 미기록 → 실제 퇴근 시각 넣기 (예정 퇴근과 영업 종료 중 이른 시각을 먼저 넣어 둠, 바꿀 수 있음) */
+/* 퇴근 미기록 (v1.0.18, 12/25 Daniel): [예정대로 퇴근] 한 번이면 끝, 달랐으면 [일찍 퇴근]/[늦게 퇴근] → 시각.
+   문 닫는 시각이 예정 퇴근보다 이르면 예정대로 대신 [영업 종료에 퇴근]. 예정 시각을 모르는 날은 시각만 */
+function outHtml(m){
+  const a = `'${esc(m.employeeId)}','${esc(m.workDate)}'`, base = m.suggest;
+  return `<div class="req"><div class="who">${esc(m.name)} <small class="muted">${esc(m.workDate.slice(5))}</small></div>
+    <div class="meta">${esc([t('inSince')(m.firstIn), m.plannedEnd ? t('endAt')(m.plannedEnd) : ''].filter(String).join(' · '))}</div>
+    ${base ? `<div class="btns"><button class="yes" onclick="saveOut(${a},'${esc(base)}','${base === m.plannedEnd ? 'as scheduled' : 'at closing'}')">${esc(t(base === m.plannedEnd ? 'ncPlan' : 'ncClose')(base))}</button></div>
+    <div class="btns"><button class="no" onclick="outTime(${a},'early')">${esc(t('ncEarly'))}</button><button class="no" onclick="outTime(${a},'late')">${esc(t('ncLate'))}</button></div>`
+    : `<div class="btns"><button class="yes" onclick="outTime(${a},'')">${esc(t('ncEnter'))}</button></div>`}</div>`;
+}
+const ncItem = (emp, wd) => ((home && home.noCheckout) || []).find(x => x.employeeId === emp && x.workDate === wd);
 function fixOut(emp, wd){
-  const m = ((home && home.noCheckout) || []).find(x => x.employeeId === emp && x.workDate === wd);
-  if (!m) { $('sheetBox').innerHTML = `<div class="big">${t('done')}</div><div class="btns"><button class="yes" onclick="closeSheet()">OK</button></div>`; $('sheet').classList.remove('hidden'); return; }
-  const hints = [t('inSince')(m.firstIn)];
+  const m = ncItem(emp, wd);
+  openSheet(m ? outHtml(m) + closeBtn() : `<div class="big">${t('done')}</div><div class="btns"><button class="yes" onclick="closeSheet()">OK</button></div>`);
+}
+async function saveOut(emp, wd, v, how){
+  try { const r = await api('ownerFixCheckout', token, emp, wd, v, how), msg = t('ncSaved')(nameOf(emp), v) + ' ✓' + (r.ot === 'APPROVED' ? ' · ' + t('ncOtDone') : '');
+        closeSheet(); if (home && home.noCheckout) home.noCheckout = home.noCheckout.filter(x => !(x.employeeId === emp && x.workDate === wd)); render();
+        r.ot === 'APPROVED' ? toast(msg) : toastUndo(msg, [r.correctionId]); afterChange(); }
+  catch (e) { toast(e.message); }
+}
+function outTime(emp, wd, mode){
+  const m = ncItem(emp, wd); if (!m) return fixOut(emp, wd);
+  const base = m.suggest, hints = [t('inSince')(m.firstIn)];
   if (m.plannedEnd) hints.push(t('endAt')(m.plannedEnd));
   if (m.closeTime) hints.push(t('closeAt')(m.closeTime));
-  $('sheetBox').innerHTML = `<div class="big">${esc(m.name)}</div><p class="muted">${esc(m.workDate)} · ${esc(hints.join(' · '))}</p>
+  openSheet(`<div class="big">${esc(m.name)}${mode ? ' · ' + esc(t(mode === 'early' ? 'ncEarly' : 'ncLate')) : ''}</div><p class="muted">${esc(m.workDate)} · ${esc(hints.join(' · '))}</p>
     <label class="muted">${esc(t('ncAsk'))}</label>
-    <input type="time" id="ncTime" value="${esc(m.suggest || '')}" style="font-size:28px;font-weight:800;width:100%;padding:10px;margin:6px 0 4px">
+    <input type="time" id="ncTime" style="font-size:28px;font-weight:800;width:100%;padding:10px;margin:6px 0 4px">
     <p class="muted" id="ncHint"></p>
-    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="ncGo">${esc(t('save'))}</button></div>`;
-  $('sheet').classList.remove('hidden');
-  const hm = v => { const x = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return x ? +x[1] * 60 + +x[2] : null; };
-  const show = () => {
-    const v = hm($('ncTime').value), end = hm(m.plannedEnd), inm = hm(m.firstIn);
-    if (v === null) { $('ncHint').textContent = ''; return; }
-    const rel = x => ((x - inm) % 1440 + 1440) % 1440 || 1440;      // 출근 뒤 몇 분 (자정 넘김 처리)
-    const extra = end !== null && inm !== null ? rel(v) - rel(end) : null;
-    const notice = (home && home.otNoticeMinutes) || 5;
-    $('ncHint').textContent = extra !== null && extra > notice ? t('ncOt')(extra) : (m.suggest && $('ncTime').value === m.suggest ? t('ncSug') : '');
+    <div class="btns"><button class="no" onclick="closeSheet()">${esc(t('cancel'))}</button><button class="yes" id="ncGo" disabled>${esc(t('save'))}</button></div>`);
+  const hm = v => { const x = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return x ? +x[1] * 60 + +x[2] : null; }, inm = hm(m.firstIn);
+  const rel = x => ((x - inm) % 1440 + 1440) % 1440 || 1440;      // 출근 뒤 몇 분 (자정 넘김 처리)
+  $('ncTime').oninput = () => {
+    const v = hm($('ncTime').value), end = hm(m.plannedEnd), b = hm(base);
+    let bad = v === null, tx = '';
+    if (!bad && b !== null && mode === 'early' && rel(v) >= rel(b)) { bad = true; tx = t('ncEarlyBad')(base); }
+    if (!bad && b !== null && mode === 'late' && rel(v) <= rel(b)) { bad = true; tx = t('ncLateBad')(base); }
+    const extra = !bad && end !== null ? rel(v) - rel(end) : 0;
+    $('ncHint').textContent = tx || (extra > 0 ? t('ncOt')(extra) : ''); $('ncGo').disabled = bad;
   };
-  $('ncTime').oninput = show; show();
-  $('ncGo').onclick = async () => {
-    const v = $('ncTime').value; if (!v) return toast(t('ncAsk'));
-    try { const r = await api('ownerFixCheckout', token, emp, wd, v, '');
-          closeSheet(); toast(t('saved') + ' ✓' + (r.ot === 'APPROVED' ? ' · ' + t('ncOtDone') : '')); afterChange(); }
-    catch (e) { toast(e.message); }
+  if (mode === 'early') { $('ncGo').textContent = t('ncNext'); $('ncGo').onclick = () => earlySheet(emp, wd, $('ncTime').value); }
+  else $('ncGo').onclick = () => saveOut(emp, wd, $('ncTime').value, mode === 'late' ? 'left late' : '');
+}
+/* 일찍 퇴근 이유 (12/25 Daniel): 조퇴(직원 사정) / 일찍 마감(업체 사정) → 일찍 마감이면 급여를 어디까지, 같은 날 다른 직원도 함께.
+   out = 퇴근 기록이 없던 날에 방금 넣은 시각 (퇴근을 찍은 날은 빈 값) */
+async function earlySheet(emp, wd, out, now){
+  let kind = now ? (now === 'LEAVE' ? 'LEAVE' : 'CLOSED') : '', full = now === 'CLOSED_FULL', others = null; const picked = new Set();
+  openSheet(`<div class="big">${esc(nameOf(emp))} · ${esc(t('ncEarly'))}</div><p class="muted">${esc(wd)}${out ? ' · ' + esc(t('eaOut')(out)) : ''}</p>
+    <label class="muted">${esc(t('eaAsk'))}</label><div class="pick2" id="eaKind">${['LEAVE', 'CLOSED'].map(k => `<button data-k="${k}"><b>${esc(t('eaK')[k])}</b><small>${esc(t('eaS')[k])}</small></button>`).join('')}</div>
+    <div id="eaMore"></div>
+    <div class="btns"><button class="no" onclick="closeSheet()">${esc(t('cancel'))}</button><button class="yes" id="eaGo">${esc(t('save'))}</button></div>`);
+  const draw = () => {
+    $('eaKind').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === kind)); $('eaGo').disabled = !kind;
+    $('eaMore').innerHTML = !kind ? '' : kind === 'LEAVE' ? `<p class="muted">${esc(t('eaLeaveN'))}</p>` : `<p class="muted">${esc(t('eaCloseN'))}</p>
+      <label class="muted">${esc(t('eaPay'))}</label><div class="pick2" id="eaPay">${['CLOSED', 'CLOSED_FULL'].map(k => `<button data-p="${k}" class="${(k === 'CLOSED_FULL') === full ? 'on' : ''}"><b>${esc(t('eaP')[k])}</b></button>`).join('')}</div>
+      ${others && others.length ? `<label class="muted">${esc(t('eaOthers'))}</label>${others.map(o => `<label class="ck"><input type="checkbox" data-o="${esc(o.employeeId)}"${picked.has(o.employeeId) ? ' checked' : ''}${o.out || out ? '' : ' disabled'}> <span><b>${esc(o.name)}</b> <small class="muted">${esc(o.out ? t('eaOut')(o.out) : t('eaNoOut'))}</small></span></label>`).join('')}` : ''}`;
   };
+  const box = $('eaMore');
+  $('eaKind').onclick = async e => { const b = e.target.closest('[data-k]'); if (!b) return; kind = b.dataset.k; draw();
+    if (kind === 'CLOSED' && !others) { try { others = await api('ownerEarlyOthers', token, emp, wd); } catch (x) { others = []; } if ($('eaMore') === box && kind === 'CLOSED') draw(); } };
+  box.onclick = e => { const b = e.target.closest('[data-p]'); if (b) { full = b.dataset.p === 'CLOSED_FULL'; draw(); } };
+  box.onchange = e => { const c = e.target.closest('[data-o]'); if (c) c.checked ? picked.add(c.dataset.o) : picked.delete(c.dataset.o); };
+  $('eaGo').onclick = async () => { const k = kind === 'CLOSED' && full ? 'CLOSED_FULL' : kind; $('eaGo').disabled = true;
+    try { const r = await api('ownerEarly', token, emp, wd, k, out || '', kind === 'CLOSED' ? [...picked] : []);
+          closeSheet(); if (home && home.noCheckout) home.noCheckout = home.noCheckout.filter(x => !(x.workDate === wd && (x.employeeId === emp || picked.has(x.employeeId)) && r.failed.indexOf(x.employeeId) < 0)); render();
+          r.failed.length ? toast(t('eaFail')(r.failed.length)) : toastUndo(t('eaSaved')(nameOf(emp), t('eaK')[kind], r.saved) + ' ✓', r.correctionIds); afterChange(); }
+    catch (e) { toast(e.message); $('eaGo').disabled = false; } };
+  draw();
+  if (kind === 'CLOSED') $('eaKind').querySelector('[data-k="CLOSED"]').click();
 }
 
 /* 알림을 누르고 들어오면 (?ot=…) 그 요청만 크게: [승인] 한 번 */
@@ -790,7 +907,7 @@ function renderAlerts(){
   $('newsList').innerHTML = (recent.map(draw).join('') || (old.length ? '' : `<p class="muted">${t('none')}</p>`))
     + (old.length ? (newsOld ? old.map(draw).join('') : `<button class="link" style="display:block;margin:8px auto 0" data-old="1">${esc(t('older')(old.length))}</button>`) : '');
   const P = home.pushPrefs || {};
-  $('pushPrefs').innerHTML = ['OT_REQUEST', 'NO_CHECKOUT', 'BREAK_LATE', 'BREAK_BACK_LATE', 'BREAK_BACK'].filter(k => k in P)
+  $('pushPrefs').innerHTML = ['OT_REQUEST', 'NO_CHECKOUT', 'BREAK_LATE', 'BREAK_BACK_LATE', 'BREAK_BACK', 'OT_OVER', 'RUN_CHECK'].filter(k => k in P)
     .map(k => `<div class="row"><div class="n"><b>${esc(t('pk')[k])}</b></div><button class="sw${P[k] ? ' on' : ''}" data-pk="${k}" aria-pressed="${P[k] ? 'true' : 'false'}"></button></div>`).join('');
 }
 document.addEventListener('click', async e => {
@@ -911,7 +1028,12 @@ function dayTags(d){
   if (b && b.miss) T_.push(b.fix ? ['ok', t('tagBrkDone')] : ['warnp', t('tagBrkNeed')]);
   if (b && b.over) T_.push(['late', t('tagBrkOver')(b.over)]);
   if (b && b.short && !b.choice) T_.push(['warnp', t('tagShort')]);
-  if (d.ot && d.ot.status) T_.push([d.ot.status === 'APPROVED' ? 'ok' : d.ot.status === 'PENDING' ? 'warnp' : 'out', t('tagOt')[d.ot.status] || d.ot.status]);
+  if (d.earlyKind) T_.push([d.earlyKind === 'LEAVE' ? 'late' : '', t('tagEarly')[d.earlyKind]]);
+  if (d.rest === 'REST') T_.push(['', t('rdTag')]);
+  if (d.ot && d.ot.small) T_.push(['', t('tagSmall')(d.ot.after)]);
+  const nw_ = d.ot && d.ot.status === 'REJECTED' && d.ot.after && d.ot.reqs.some(r => /^Not worked: /.test(r.note || ''));
+  if (nw_) T_.push(['out', t('tagNw')(d.ot.after)]);
+  else if (d.ot && d.ot.status) T_.push([d.ot.status === 'APPROVED' ? 'ok' : d.ot.status === 'PENDING' ? 'warnp' : 'out', t('tagOt')[d.ot.status] || d.ot.status]);
   else if (d.hasOt && d.ot && d.ot.after) T_.push(['warnp', t('tagOtNo')(d.ot.after)]);
   const pts = evActive(d).reduce((s, x) => s + x.points, 0);
   if (evActive(d).length) T_.push([pts < 0 ? 'late' : pts > 0 ? 'pos' : '', t('tagEval')(ptTxt(pts)) + (pts === 0 ? ' (' + evActive(d).length + ')' : '')]);
@@ -934,9 +1056,16 @@ function dayBody(d){
   if (d.in) {
     const nc = d.noOut && ((home && home.noCheckout) || []).some(x => x.employeeId === emp && x.workDate === d.date);
     out.push(`<div class="sec"><b>${esc(t('attHead'))}</b>${esc(t('inAt')(d.in, d.plannedStart))}${d.late ? ` <span class="st bad">${esc(t('lateBadge')(d.late))}</span>` : ''}<br>
-      ${d.out ? esc(t('outAt')(d.out, d.plannedEnd)) : d.noOut ? `<span class="st bad">${esc(t('noOutTxt'))}</span>` : esc(t('working2'))}
+      ${d.out ? esc(t('outAt')(d.out, d.plannedEnd)) : d.noOut ? `<span class="st bad">${esc(t('noOutTxt'))}</span>${nc && d.plannedEnd ? `<br><small class="muted">${esc(t('ncTmp')(d.plannedEnd))}</small>` : ''}` : esc(t('working2'))}
       ${(nc && ed) || (ed && home && home.timeEditOn) ? `<div class="acts">${nc && ed ? A('fixout', t('ncBtn'), 'yes') : ''}${ed && home && home.timeEditOn ? A('tedit', t('tEdit')) : ''}</div>` : ''}</div>`);
   } else if (ed && home && home.timeEditOn) out.push(`<div class="sec"><b>${esc(t('attHead'))}</b><div class="acts">${A('tedit', t('tEdit'))}</div></div>`);
+  // 일찍 퇴근: 조퇴 / 일찍 마감 (v1.0.18)
+  if (d.out && d.earlyOk && !d.earlyKind) out.push(`<div class="sec"><b>${esc(t('ncEarly'))}</b>${esc(ed ? t('eaOk')(d.early) : t('eaMin')(d.early))}</div>`);
+  else if (d.out && (d.early > 0 || d.earlyKind)) out.push(`<div class="sec"><b>${esc(t('ncEarly'))}</b>${esc(t('eaMin')(d.early))}${d.earlyKind ? `<br><span class="st ok">${esc(t('eaDone')[d.earlyKind])}</span>` : ''}
+    ${ed ? `<div class="acts"><button data-act="early" data-kind="${esc(d.earlyKind || '')}" data-wd="${esc(d.date)}">${esc(t(d.earlyKind ? 'eaChange' : 'eaSet'))}</button></div>` : ''}</div>`);
+  // 쉬는 날 근무 (v1.0.18): 물어보지 않은 날도 여기서 바꿀 수 있음
+  if (d.in && (d.rest || (ed && d.out))) { const to = d.rest === 'REST' ? 'WORK' : 'REST';
+    out.push(`<div class="sec"><b>${esc(t('rdSec'))}</b>${d.rest ? `<span class="st ok">${esc(t('rdIs')[d.rest])}</span>` : ''}${ed ? `<div class="acts"><button data-act="rest" data-kind="${to}" data-wd="${esc(d.date)}">${esc(t('rdTo')[to])}</button></div>` : ''}</div>`); }
   // 휴식 (처리 상태 + 원래 기록)
   if (b) {
     const ps = (b.pieces || []).map(p => p[0] + '–' + p[1] + ' ' + t('min')(p[2])).concat(b.open ? [b.open + '– ' + t('onBreak')] : []).join(' · ');
@@ -959,13 +1088,20 @@ function dayBody(d){
     if (ps || tot || st) out.push(`<div class="sec"><b>${esc(t('brkHead'))}</b>${ps ? esc(ps) + '<br>' : ''}${tot ? `<small class="muted">${tot}</small><br>` : ''}${st}${acts ? `<div class="acts">${acts}</div>` : ''}</div>`);
   }
   // 연장
-  if (d.hasOt && d.ot) {
-    const pend = ((home && home.pending) || []).find(o => o.EmployeeID === emp && o.WorkDate === d.date);
-    const missed = ((home && home.missed) || []).find(m => m.employeeId === emp && m.workDate === d.date);
-    const lines = d.ot.reqs.map(r => esc(t('otReqTxt')(Number(r.req) || 0, t('status')[r.status] || r.status, r.status === 'APPROVED' ? r.appr : '')));
-    if (!d.ot.reqs.length && d.ot.after) lines.push(esc(d.ot.status === 'APPROVED' ? t('otAfter')(d.ot.after) + ' · ' + t('status').APPROVED : t('otNoReq')(d.ot.after)));
-    else if (d.ot.after) lines.push(`<small class="muted">${esc(t('otAfter')(d.ot.after))}</small>`);
-    out.push(`<div class="sec"><b>${esc(t('otHead'))}</b>${lines.join('<br>')}${pend ? `<div class="acts">${A('approve', t('goApprove'), 'yes')}</div>` : missed && ed ? `<div class="acts">${A('accept', t('accept'), 'yes')}</div>` : ''}</div>`);
+  if (d.ot && (d.hasOt || d.ot.small)) {
+    const pend = ((home && home.pending) || []).find(o => o.EmployeeID === emp && o.WorkDate === d.date), o = d.ot;
+    const lines = o.reqs.filter(r => !r.late).map(r => esc(t('otReqTxt')(Number(r.req) || 0, t('status')[r.status] || r.status, r.status === 'APPROVED' ? r.appr : '')));
+    const nw = o.reqs.map(r => /^Not worked: (.*?)(?: \(stayed after decline\))?( \(decided after check-out\))?$/.exec(r.note || '')).filter(Boolean).pop(), ov = o.over, off = (o.status === 'REJECTED' && nw) || (ov && ov.pick === 'CAP' && ['', '']);
+    if (o.small) lines.push(esc(ed ? t('smDay')(o.after) : t('lateOut')(o.after)));
+    else if (o.after) lines.push(esc(t('lateOut')(o.after) + (off ? '' : !o.reqs.length ? ' · ' + t('noReq') : o.status === 'APPROVED' && !lines.length ? ' · ' + t('status').APPROVED : '')));
+    if (off) lines.push(`<span class="st ok">${esc(t('wkNoDone')(off[1]))}</span>`);
+    if (ov && ov.why === 'OVER') lines.push(esc(t('msOver')(ov.cap, ov.minutes)));
+    // 고르기·바꾸기: 처음엔 둘 다, 고른 뒤에는 반대쪽만
+    let acts = '';
+    if (pend) acts = A('approve', t('goApprove'), 'yes');
+    else if (ed && o.after && d.out) acts = o.small ? A('notwork', t('wkNo')) : !o.status || (ov && ov.ask) ? A('notwork', t('wkNo')) + A('accept', t('wkYes'), 'yes')
+      : o.status === 'APPROVED' && !(ov && ov.pick === 'CAP') ? A('notwork', t('wkNoNow')) : A('accept', t('wkYesNow'));
+    out.push(`<div class="sec"><b>${esc(t('otHead'))}</b>${lines.join('<br>')}${acts ? `<div class="acts">${acts}</div>` : ''}</div>`);
   }
   // 평가 (취소한 것은 접기)
   if (d.items.length) {
@@ -987,7 +1123,9 @@ document.addEventListener('click', e => {
     if (k === 'hour') mealPick(emp, wd, 'DEDUCT'); else if (k === 'free') mealPick(emp, wd, 'FREE'); else if (k === 'times') breakTimes(emp, wd);
     else if (k === 'fixout') fixOut(emp, wd);
     else if (k === 'tedit') editDay(emp, wd);
-    else if (k === 'accept') { const m = home.missed.find(x => x.employeeId === emp && x.workDate === wd); if (m) acceptMissed(emp, wd, m.afterEndMinutes); }
+    else if (k === 'rest') restPick(emp, wd, a.dataset.kind);
+    else if (k === 'early') earlySheet(emp, wd, '', a.dataset.kind);
+    else if (k === 'accept' || k === 'notwork') { const x = (evNow.days || []).find(y => y.date === wd); if (x && x.ot) (k === 'accept' ? acceptMissed : notWorked)(emp, wd, x.ot.over ? x.ot.over.minutes : x.ot.after); }
     else if (k === 'approve') { const o = home.pending.find(x => x.EmployeeID === emp && x.WorkDate === wd); if (o) { $('sheetBox').innerHTML = reqHtml(o, true); $('sheet').classList.remove('hidden'); } }
     return; }
   const dh = e.target.closest('[data-day]'); if (dh && evNow) { const k = dh.dataset.day; evOpen.has(k) ? evOpen.delete(k) : evOpen.add(k); renderDays(); }
@@ -999,43 +1137,80 @@ async function loadPay(emp){
   try { payCache[emp] = await api('ownerPay', token, emp); } catch (e) { payCache[emp] = { err: e.message }; }
   if (evNow && evNow.employeeId === emp) renderPay();
 }
+// [계산 내역] = 영수증 모양 (12/24 Daniel): 무엇을 왜 뺐는지 줄마다, 위에서 아래로 더하고 빼면 가능 금액과 똑같음
+function payReceipt(p){
+  const old = p.pay === undefined, pay = old ? Math.floor(p.earned * p.pct / 100) : p.pay, rows = [];   // old = 서버가 아직 앞 판일 때
+  if (p.given) rows.push([t('rcGiven'), p.given]);
+  if (old) { if (p.deduct) rows.push([t('rcDed'), p.deduct]); }
+  else {
+    if (p.loan) rows.push([t('rcLoan'), p.loan]);
+    if (p.ins) rows.push([t('rcIns'), p.ins]); else if (p.insRun && p.insRun !== p.run.run) rows.push([t('rcInsLater')(p.insRun), 0]);
+  }
+  if (p.buffer) rows.push([t('rcKeep')(p.bufDays), p.buffer]);
+  const line = (a, b, c) => `<div class="${c || ''}"><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
+  return `<div class="rcpt"><p>${esc(t('payRun')(p.run.run, mdTxt(p.run.from), mdTxt(p.run.to)))}</p>
+    ${line(t('rcEarn')(p.days, Math.round(p.pct)), '₱' + peso(pay))}${rows.map(x => line(x[0], (x[1] ? '− ' : '') + '₱' + peso(x[1]))).join('')}
+    ${line(t('payT'), '₱' + peso(p.avail), 'sum')}
+    <p>${pay - rows.reduce((s, x) => s + Math.round(x[1]), 0) < 0 ? esc(t('rcZero')) + '<br>' : ''}${esc(t('payNote'))}</p></div>`;
+}
+let payHowOpen = false;   // 계산 내역은 금액을 누를 때만
 function renderPay(){
   const box = $('payBox'), emp = evNow ? evNow.employeeId : '', p = payCache[emp];
   if (!p || p.off || p.err || !home || home.advanceOn === false) { box.classList.add('hidden'); return; }
   box.classList.remove('hidden');
-  const md = d => d.slice(5).replace('-', '/');
   if (p.missing) { box.innerHTML = `<div class="ph"><span>${esc(t('payT'))}</span></div><div class="pd">${esc(t('payMissing'))}</div>`; return; }
-  box.innerHTML = `<div class="ph"><span>${esc(t('payT'))}</span><b>₱${esc(peso(p.avail))}</b><span>${esc(t('payRun')(p.run.run, md(p.run.from), md(p.run.to)))} · ${esc(t('payDays')(p.days))}</span></div>
-    <div class="pd">${esc(t('payCalc')(peso(p.earned * p.pct / 100), p.given ? peso(p.given) : '', p.deduct ? peso(p.deduct) : '', p.buffer ? peso(p.buffer) : '', p.bufDays))}<br>${esc(t('payNote'))}</div>
-    <div class="pb"><button class="yes" id="payGive">${esc(t('payGive'))}</button></div>
-    ${p.list.length ? `<div class="pl"><b style="font-size:13px;color:var(--muted)">${esc(t('payList'))}</b>${p.list.map(x => `<div><span>${esc(md(x.date))} · ₱${esc(peso(x.amount))}${x.note ? ' · ' + esc(x.note) : ''}</span>${x.canCancel ? `<button class="link" data-advx="${esc(x.id)}" data-amt="${esc(peso(x.amount))}">${esc(t('payCancel'))}</button>` : ''}</div>`).join('')}</div>` : ''}`;
+  box.innerHTML = `<div class="prow"><button class="pamt" id="payHow" aria-expanded="${payHowOpen}"><span>${esc(t('payT'))}</span><b>₱${esc(peso(p.avail))}</b><small>${esc(t('payHow'))} ${payHowOpen ? '⌃' : '⌄'}</small></button>
+      <button class="yes" id="payGive">${esc(t('payGive'))}</button></div>
+    ${payHowOpen ? payReceipt(p) : ''}
+    <div class="pgiven"><span>${esc(t('payList'))}</span><b>₱${esc(peso(p.given))}${p.list.length ? ` <small>(${esc(t('payCount')(p.list.length))})</small>` : ''}</b></div>`;
   $('payGive').onclick = () => giveSheet(emp);
+  $('payHow').onclick = () => { payHowOpen = !payHowOpen; renderPay(); };
 }
-function giveSheet(emp){
-  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10), p = payCache[emp] || {};
+const mdTxt = d => d.slice(5).replace('-', '/');
+// v1.0.18 [가불 처리] (12/24 Daniel): 한 창에서 이번 회차에 준 가불을 보면서(줄마다 취소) 이번 금액을 적음. 적던 값(keep)은 취소 확인 뒤에도 그대로
+function giveSheet(emp, keep){
+  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10), p = payCache[emp] || {}, k = keep || {}, list = p.list || [];
   $('sheetBox').innerHTML = `<div class="big">${esc(evNow.name)} · ${esc(t('payGive'))}</div>
-    <p class="muted" style="margin:6px 0 0">${esc(t('payT'))} ₱${esc(peso(p.avail))}</p>
-    <input class="amt" id="advAmt" inputmode="decimal" placeholder="${esc(t('payAmt'))}" autocomplete="off">
-    <input type="date" id="advDate" max="${today}" value="${today}">
-    <textarea id="advNote" maxlength="200" placeholder="${esc(t('payMemo'))}"></textarea>
+    <div class="advtop"><span>${esc(t('payT'))}</span><b>₱${esc(peso(p.avail))}</b></div>
+    <div class="advlist"><div class="advh"><span>${esc(t('payList'))}</span>${list.length ? `<b>₱${esc(peso(p.given))}</b>` : ''}</div>
+      ${list.map(x => `<div class="advr"><span>${esc(mdTxt(x.date))} · ₱${esc(peso(x.amount))}${x.note ? ' · ' + esc(x.note) : ''}</span>${x.canCancel ? `<button class="link" data-advx="${esc(x.id)}">${esc(t('payRm'))}</button>` : ''}</div>`).join('') || `<div class="advr muted">${esc(t('payNone'))}</div>`}</div>
+    <label class="advl" for="advAmt">${esc(t('payAmt'))}</label>
+    <input class="amt" id="advAmt" inputmode="decimal" autocomplete="off" value="${esc(k.amount || '')}">
+    <div class="advleft" id="advLeft" role="status"></div>
+    <label class="advl" for="advDate">${esc(t('payDate'))}</label>
+    <input type="date" id="advDate" max="${today}" value="${esc(k.date || today)}">
+    <textarea id="advNote" maxlength="200" placeholder="${esc(t('payMemo'))}">${esc(k.note || '')}</textarea>
     <p class="muted" style="font-size:13px">${esc(t('paySign'))}</p>
-    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="advGo">${esc(t('save'))}</button></div>`;
-  $('sheet').classList.remove('hidden'); setTimeout(() => $('advAmt').focus(), 50);
+    <div class="btns"><button class="no" onclick="closeSheet()">${esc(t('cancel'))}</button><button class="yes" id="advGo">${esc(t('save'))}</button></div>`;
+  $('sheet').classList.remove('hidden');
+  const left = () => {   // 주고 나면 남는 금액 (저장 전 미리 보기, 정확한 값은 저장 뒤 서버 계산)
+    const amt = Number(String($('advAmt').value).replace(/[, ₱]/g, '')), el = $('advLeft');
+    el.className = 'advleft'; el.textContent = '';
+    if (!(amt > 0)) return;
+    if (p.run && $('advDate').value && $('advDate').value < p.run.from) { el.textContent = t('payOldRun'); return; }
+    const rest = Math.floor(p.avail - amt);
+    if (rest < 0) { el.classList.add('bad'); el.textContent = t('payLeftOver')(peso(amt - p.avail)); }
+    else el.innerHTML = `${esc(t('payLeft'))} <b>₱${esc(peso(rest))}</b>`;
+  };
+  $('advAmt').oninput = left; $('advDate').onchange = left; left();
+  $('sheetBox').querySelectorAll('[data-advx]').forEach(b => b.onclick = () => cancelAdvance(emp, list.find(x => x.id === b.dataset.advx),
+    { amount: $('advAmt').value, date: $('advDate').value, note: $('advNote').value }));
   $('advGo').onclick = async () => {
-    const b = $('advGo'); b.disabled = true;
+    const b = $('advGo'), name = evNow.name, amt = Number(String($('advAmt').value).replace(/[, ₱]/g, '')); b.disabled = true;
     try { const r = await api('ownerAdvanceGive', token, emp, $('advAmt').value, $('advDate').value, $('advNote').value);
-          payCache[emp] = r; closeSheet(); renderPay(); toast(r.over ? t('payOver') : t('saved') + ' ✓'); }
+          payCache[emp] = r; closeSheet(); renderPay(); toast(t('paySaved')(name, peso(amt)) + ' ✓' + (r.over ? '\n' + t('payOver') : '')); toastShow(4000); }   // 누구에게 얼마인지 보이게 (12/24 Daniel)
     catch (e) { toast(e.message); b.disabled = false; }
   };
 }
-document.addEventListener('click', async e => {
-  const x = e.target.closest('[data-advx]'); if (!x || !evNow) return;
-  const emp = evNow.employeeId;
-  $('sheetBox').innerHTML = `<div class="big">${esc(t('payCancelQ')(x.dataset.amt))}</div>
-    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="advX">${esc(t('payCancel'))}</button></div>`;
-  $('sheet').classList.remove('hidden');
-  $('advX').onclick = async () => { try { payCache[emp] = await api('ownerAdvanceCancel', token, emp, x.dataset.advx); closeSheet(); renderPay(); toast(t('saved') + ' ✓'); } catch (er) { toast(er.message); } };
-});
+function cancelAdvance(emp, x, keep){
+  if (!x) return;
+  $('sheetBox').innerHTML = `<div class="big">${esc(t('payCancelQ')(peso(x.amount)))}</div><p class="muted">${esc(mdTxt(x.date))}${x.note ? ' · ' + esc(x.note) : ''}</p>
+    <div class="btns"><button class="no" id="advXNo">${esc(t('close'))}</button><button class="yes" id="advX">${esc(t('payCancel'))}</button></div>`;
+  $('advXNo').onclick = () => giveSheet(emp, keep);
+  $('advX').onclick = async () => { const b = $('advX'); b.disabled = true;
+    try { payCache[emp] = await api('ownerAdvanceCancel', token, emp, x.id); renderPay(); giveSheet(emp, keep); toast(t('payCanceled')(evNow.name, peso(x.amount)) + ' ✓'); toastShow(4000); }
+    catch (er) { toast(er.message); b.disabled = false; } };
+}
 
 /* ---------- v1.0.16 출근·퇴근·휴식 시각 고치기 (12/22 Daniel: 업체 관리자도 휴대폰에서) ----------
    숫자만 넣어도 됨 (905·0905 → 09:05). 빈칸 = 그 기록 없음. 원본은 그대로, 고친 내용만 기록 (급여 계산에 그대로 반영) */
@@ -1048,7 +1223,7 @@ function editDayPick(){
   if (!evNow) return;
   const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
   $('sheetBox').innerHTML = `<div class="big">${esc(t('dayPick'))}</div><input type="date" id="edDate" max="${today}" value="${today}">
-    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="edGo">${esc(t('tEdit'))}</button></div>`;
+    <div class="btns"><button class="no" onclick="closeSheet()">${esc(t('cancel'))}</button><button class="yes" id="edGo">${esc(t('tEdit'))}</button></div>`;
   $('sheet').classList.remove('hidden');
   $('edGo').onclick = () => { const d = $('edDate').value; if (d) editDay(evNow.employeeId, d); };
 }
@@ -1068,7 +1243,7 @@ async function editDay(emp, wd, undoOf){
     </div>
     <button class="link" id="tMore">${esc(t('tAddBrk'))}</button>
     <select id="tWhy" style="width:100%;margin-top:8px">${t('tWhys').map(x => `<option>${esc(x)}</option>`).join('')}</select>
-    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="tGo">${esc(t('save'))}</button></div>`;
+    <div class="btns"><button class="no" onclick="closeSheet()">${esc(t('cancel'))}</button><button class="yes" id="tGo">${esc(t('save'))}</button></div>`;
   $('sheet').classList.remove('hidden');
   $('tg').addEventListener('focusout', e => { if (e.target.tagName === 'INPUT') e.target.value = hmFix(e.target.value); });
   $('tMore').onclick = () => { const n = $('tg').querySelectorAll('[data-s="0"]').length;
@@ -1115,7 +1290,7 @@ async function pinCode(reset){
     const r = await api('ownerPinCode', token, v.employeeId, !!reset);
     if (r.needReset) {
       $('sheetBox').innerHTML = `<div class="big">${esc(r.employeeName)}</div><p>${esc(t('pinHas')(r.employeeName))}</p>
-        <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" onclick="pinCode(true)">${esc(t('pinReset'))}</button></div>`;
+        <div class="btns"><button class="no" onclick="closeSheet()">${esc(t('cancel'))}</button><button class="yes" onclick="pinCode(true)">${esc(t('pinReset'))}</button></div>`;
       $('sheet').classList.remove('hidden'); return;
     }
     $('sheetBox').innerHTML = `<div class="big">${esc(r.employeeName)}</div>
@@ -1143,7 +1318,7 @@ function addEvalSheet(keepDate, keepText){
     <button class="no wide" id="itEdit" style="min-height:40px;font-size:14px">${esc(t('itEdit'))}</button>
     <input type="date" id="evDate" max="${today}" value="${esc(keepDate || today)}">
     <textarea id="evText" maxlength="300" placeholder="${esc(t('whatHappened'))}">${esc(keepText || '')}</textarea>
-    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="evGo">${esc(t('save'))}</button></div>`;
+    <div class="btns"><button class="no" onclick="closeSheet()">${esc(t('cancel'))}</button><button class="yes" id="evGo">${esc(t('save'))}</button></div>`;
   const paintStep = () => {
     const neg = pick.points < 0, up = neg ? pts < pick.hi : pts < pick.hi, dn = pts > pick.lo;
     $('stNum').textContent = ptTxt(pts); $('stNum').className = 'num ' + ptCls(pts);
@@ -1220,7 +1395,7 @@ function itemEditSheet(it){
     <div class="row"><div class="n"><b>${esc(t('itStrongL'))}</b><small>${esc(t('itStrongS'))}</small></div><select id="itStrong" style="max-width:110px;margin:0"></select></div>
     <p class="muted" id="itPrev" style="margin:8px 0 0"></p>
     <p class="muted" style="font-size:12px">${esc(t('itNote'))}</p>
-    <div class="btns"><button class="no" id="itCancel">✕</button><button class="yes" id="itSave">${esc(t('save'))}</button></div>`;
+    <div class="btns"><button class="no" id="itCancel">${esc(t('cancel'))}</button><button class="yes" id="itSave">${esc(t('save'))}</button></div>`;
   $('itSign').querySelectorAll('button').forEach(b => b.onclick = () => { neg = b.dataset.s === 'neg'; if (!it) { base = neg ? 5 : 1; weak = 1; strong = neg ? 10 : 5; } draw(); });
   $('itBase').onchange = () => { base = +$('itBase').value; draw(); };
   $('itWeak').onchange = () => { weak = +$('itWeak').value; draw(); };
@@ -1237,7 +1412,7 @@ function itemEditSheet(it){
 function removeEvalSheet(id){
   const v = evNow;
   $('sheetBox').innerHTML = `<div class="big">${esc(t('remove'))}</div><textarea id="rmText" maxlength="300" placeholder="${esc(t('removeWhy'))}"></textarea>
-    <div class="btns"><button class="no" onclick="closeSheet()">✕</button><button class="yes" id="rmGo">${esc(t('remove'))}</button></div>`;
+    <div class="btns"><button class="no" onclick="closeSheet()">${esc(t('close'))}</button><button class="yes" id="rmGo">${esc(t('remove'))}</button></div>`;
   $('sheet').classList.remove('hidden');
   $('rmGo').onclick = async () => {
     if ($('rmText').value.trim().length < 2) return toast(t('needNote'));
