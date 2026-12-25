@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 직원 화면(태블릿) 버전 v1.0.17 (2026-12-22) — 이 줄이 보이면 새 파일이에요 -->
+<!-- 직원 화면(태블릿) 버전 v1.0.18 (2026-12-24) — 이 줄이 보이면 새 파일이에요 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -214,30 +214,30 @@ const T = {
       otTitle:'Request overtime',otSub:e=>'Scheduled end: '+(e||'-'),reason:'Reason',minutes:'Minutes',send:'Send request',
       otSent:'Request sent.\nWait for your manager to approve.\nIf there is no answer, it will be checked later.',otNeedNet:'Overtime request needs internet.',
       pickBoth:'Choose a reason and minutes.',untilOut:'Until I check out (actual time)',untilOutShort:'until check-out',min:m=>m+' min',noticeOut:'Check out anyway',hour:'Hour',minute:'Minute',useTime:'Use this time'},
-  ko:{who:'누구세요?',select:'아래에서 이름을 선택하세요',pin:'개인 PIN을 입력하세요',first:'처음 PIN 만들기',
-      change:'PIN 바꾸기',setupSub:'관리자에게 받은 등록코드를 입력하세요.',emp:'직원',code:'등록코드',
-      newPin:'새 PIN 4자리',newPin2:'새 PIN 한 번 더',curPin:'지금 PIN',back:'뒤로',save:'저장',
-      devTitle:'이 태블릿 등록',devSub:'관리자만. 등록된 태블릿에서만 출퇴근을 기록할 수 있습니다.',
-      adminPw:'관리자 비밀번호',devName:'태블릿 이름 (예: TAB-01)',register:'이 태블릿 등록',devLink:'태블릿 설정',
-      privacy:'출퇴근 확인을 위해 출근·퇴근 때 사진을 촬영합니다.',
+  ko:{who:'직원 선택',select:'아래에서 이름을 선택하세요',pin:'개인 PIN을 입력하세요',first:'처음 PIN 만들기',
+      change:'PIN 바꾸기',setupSub:'업체 관리자에게 받은 등록코드를 입력하세요.',emp:'직원',code:'등록코드',
+      newPin:'새 PIN 4자리',newPin2:'새 PIN 확인',curPin:'현재 PIN',back:'뒤로',save:'저장',
+      devTitle:'이 태블릿 등록',devSub:'Groverse 관리자만. 등록된 태블릿에서만 출퇴근을 기록할 수 있어요.',
+      adminPw:'Groverse 관리자 비밀번호',devName:'태블릿 이름 (예: TAB-01)',register:'이 태블릿 등록',devLink:'태블릿 설정',
+      privacy:'출퇴근 확인을 위해 출근·퇴근 때 사진을 촬영해요.',
       pickName:'먼저 이름을 선택하세요.',pin4:'PIN 4자리를 입력하세요.',checking:'확인 중…',
-      look:'카메라를 봐 주세요',snap:'사진 찍기',usePhoto:'이 사진으로',retake:'다시 찍기',saving:'저장 중…',inDone:'출근 완료',outDone:'퇴근 완료',
-      offlineSaved:'인터넷이 끊겨 태블릿에 저장했습니다.\n연결되면 자동으로 보냅니다.',
-      yes:'네, 기록',no:'취소',camErr:'카메라를 쓸 수 없습니다. 관리자에게 알려 주세요.',
+      look:'카메라를 봐 주세요',snap:'사진 촬영',usePhoto:'이 사진 사용',retake:'다시 촬영',saving:'저장 중…',inDone:'출근 완료',outDone:'퇴근 완료',
+      offlineSaved:'인터넷이 끊겨 태블릿에 저장했어요.\n연결되면 자동으로 보내요.',
+      yes:'기록하기',no:'취소',camErr:'카메라를 쓸 수 없어요. 업체 관리자에게 알려 주세요.',
       queued:n=>'미전송 '+n+'건',online:'온라인',offline:'오프라인',noDevice:'등록 안 된 태블릿',
-      regDone:'등록했습니다. 이제 이 태블릿에서 출퇴근을 기록할 수 있습니다.',setupDone:'PIN을 만들었습니다. 이제 출근할 수 있어요.',openHint:u=>'지금은 등록코드 없이 만들 수 있어요 ('+u+'까지). PIN 4자리만 넣어 주세요.',
-      fbBtn:'💬 의견',fbTitle:'의견 보내기 (Groverse)',fbSub:'하나 고르고 아무 언어로 한 줄 적어 주세요. 비워도 돼요.',fbBroken:'안 돼요',fbHard:'불편해요',fbIdea:'있으면 좋겠어요',fbSend:'보내기',fbPh:'한 줄 (안 적어도 돼요)',fbErrTxt:'방금 난 오류:',fbThanks:'고마워요! Groverse 가 확인할게요.',fbSaved:'태블릿에 저장했어요. 인터넷이 되면 보내요.',fbQueued:n=>'보내지 못한 의견 '+n+'개 — 나중에 보내요',fbPick:'안 돼요 / 불편해요 / 있으면 좋겠어요 중 하나를 골라 주세요',
-      changeDone:'PIN을 바꿨습니다.',mismatch:'두 PIN이 다릅니다.',netErr:'연결 문제입니다. 다시 시도해 주세요.',
+      regDone:'등록했어요. 이제 이 태블릿에서 출퇴근을 기록할 수 있어요.',setupDone:'PIN을 만들었어요. 이제 출근할 수 있어요.',openHint:u=>'지금은 등록코드 없이 만들 수 있어요 ('+u+'까지). PIN 4자리만 넣어 주세요.',
+      fbBtn:'💬 의견',fbTitle:'의견 보내기 (Groverse)',fbSub:'하나 고르고 아무 언어로 한 줄 적어 주세요. 비워도 돼요.',fbBroken:'작동 안 됨',fbHard:'사용 불편',fbIdea:'기능 제안',fbSend:'보내기',fbPh:'한 줄 (안 적어도 돼요)',fbErrTxt:'방금 난 오류:',fbThanks:'고마워요! Groverse 가 확인할게요.',fbSaved:'태블릿에 저장했어요. 인터넷이 되면 보내요.',fbQueued:n=>'보내지 못한 의견 '+n+'개 — 나중에 보내요',fbPick:'작동 안 됨 / 사용 불편 / 기능 제안 중 하나를 골라 주세요',
+      changeDone:'PIN을 바꿨어요.',mismatch:'두 PIN이 달라요.',netErr:'연결 문제예요. 다시 시도해 주세요.',
       bIn:'출근',bInS:'CHECK IN',bOut:'퇴근',bOutS:'CHECK OUT',bMo:'휴식',bMoS:'Break',
-      bMi:'휴식 복귀',bMiS:'Back from break',bOt:'연장 요청',bOtS:'늦게 남기 전에',
-      planTitle:'오늘 예정 출근',planSub:'오늘 정한 출근 시각을 누르세요.',other:'다른 시각',otherNote:'다른 시각은 관리자가 확인합니다.',
+      bMi:'휴식 복귀',bMiS:'Back from break',bOt:'연장 요청',bOtS:'초과 근무 전에 요청',
+      planTitle:'오늘 예정 출근',planSub:'오늘 정한 출근 시각을 누르세요.',other:'다른 시각',otherNote:'다른 시각은 업체 관리자가 확인해요.',
       ok:'확인',cancel:'취소',back:'뒤로',moDone:'휴식 시작',miDone:'휴식 복귀',endAt:e=>'예정 퇴근 '+e,
       doneOk:'확인',backBy:h=>h+'까지 복귀',backNote:m=>'오늘 남은 휴식은 '+m+'분이에요. 이 시각까지 [휴식 복귀]를 눌러 주세요.',
       noLeft:'오늘 휴식 시간을 다 썼어요. 지금부터 쉬는 시간은 급여에서 빠져요.',
       onBreak:'휴식 중',tookMin:m=>'이번 휴식 '+m+'분',leftMin:m=>'오늘 남은 휴식 '+m+'분',overMin:m=>m+'분 지남',
       otTitle:'연장 요청',otSub:e=>'예정 퇴근: '+(e||'-'),reason:'사유',minutes:'연장 시간',send:'요청 보내기',
-      otSent:'요청을 보냈습니다.\n업체 관리자 승인을 기다리세요.\n응답이 없으면 나중에 확인 후 결정합니다.',otNeedNet:'연장 요청은 인터넷이 필요합니다.',
-      pickBoth:'사유와 시간을 고르세요.',untilOut:'퇴근 찍을 때까지 (실제 일한 만큼)',untilOutShort:'퇴근 찍을 때까지',min:m=>m+'분',noticeOut:'그래도 퇴근',hour:'시',minute:'분',useTime:'이 시각으로'}
+      otSent:'요청을 보냈어요.\n업체 관리자 승인을 기다리세요.\n응답이 없으면 나중에 확인 후 결정해요.',otNeedNet:'연장 요청은 인터넷이 필요해요.',
+      pickBoth:'사유와 시간을 고르세요.',untilOut:'퇴근할 때까지 (실제 근무)',untilOutShort:'퇴근할 때까지',min:m=>m+'분',noticeOut:'그래도 퇴근',hour:'시',minute:'분',useTime:'이 시각 선택'}
 };
 let lang = localStorage.getItem('lang') || 'en';
 const t = k => T[lang][k];
